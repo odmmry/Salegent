@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salegent · 对话追踪</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#19263e;font:14px/1.65 system-ui,sans-serif}
+header{background:#152338;color:white;padding:16px 5%;display:flex;align-items:center;gap:16px}header b{font-size:18px}header span{color:#b7c7de;margin-left:auto}
+main{max-width:1220px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:295px 1fr;gap:20px}
+aside,article{background:white;border:1px solid #dee5ef;border-radius:14px;padding:20px;min-width:0}aside{max-height:88vh;overflow:auto}
+button,input{font:inherit;background:white;border:1px solid #cfdaeb;border-radius:8px;padding:7px 12px;color:inherit}button{cursor:pointer}input{width:100%;margin-bottom:12px}
+a{display:block;color:inherit;text-decoration:none;border-radius:8px;padding:11px;margin:4px 0}a:hover,a.active{background:#edf3ff;color:#214eb7}
+small,code{display:block;color:#667994;overflow-wrap:anywhere;font-size:13px}h2{margin:0 0 6px;font-size:21px}section{padding:14px 0 14px 24px;position:relative;border-bottom:1px solid #edf0f6}
+section:before{position:absolute;content:'';background:#5483ed;left:1px;top:21px;width:9px;height:9px;border-radius:50%}
+section.warn:before{background:#ca5214}.warn{color:#ad4212}em{font-style:normal;float:right;font-variant-numeric:tabular-nums;color:#506580}
+summary{cursor:pointer;color:#456498;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fc;padding:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{max-height:240px}header{gap:8px;flex-wrap:wrap}}
+</style>
+<header><b>Salegent / 对话追踪</b><span id="live"></span><button id="latest">跟随最新</button></header>
+<main><aside><input id="filter" placeholder="筛选请求编号或工具名" aria-label="筛选请求"><nav></nav></aside>
+<article></article></main>
+<script>
+const $=s=>document.querySelector(s)
+const names={skill_loaded:'加载操作手册',skill_unavailable:'操作手册不可用',plan_memory:'长期选购方案',salegent_account_read_seconds:'账户查询', read_batch:'合并查询', read_checkpoint:'保存未完成项', read_resumed:'恢复未完成项', read_conflict:'发现状态冲突', calls_grouped:'校验并行调用', token_budget:'本轮 Token 预算',turn_lease:'会话跨进程协调',catalog_source:'读取商品资料',inspection_bound:'绑定唯一商品的实时数据',budget_rechecked:'复核重选预算',plan_restored:'恢复选购条件',joint_checked:'联合筛选软件',inference_retry:'重试模型连接',candidates_ranked:'精简候选集',payment_checked:'核对支付流水',guide_search:'检索厂商资料',guide_cited:'核对引用',software_checked:'软件接口核对',chat_started:'收到对话请求',salegent_lock_wait_seconds:'等待会话锁',session_loaded:'读取会话',history_compacted:'压缩历史',summary_fallback:'摘要降级',receipt_hit:'命中回执 · 复用原结果',model_input:'组装模型输入',salegent_llm_seconds:'调用模型',model_reply:'模型返回',facts_resolved:'绑定商品事实',tool_feedback:'交回模型判断',tool_selected:'选中工具',tool_rejected:'拦截工具调用',salegent_tool_seconds:'工具执行完成',store_request:'访问 Java 商城',catalog_filtered:'筛选商品',category_check:'匹配品类',output_check:'校验回复',display_selected:'确定展示顺序',rendered:'生成回复',turn_finished:'本轮结果',session_revision_conflict:'版本冲突',session_saved:'保存会话',salegent_request_seconds:'请求结束'}
+const labels={skill:'操作手册',fields:'条件数',requirements:'软件数',remaining:'保留',gaps:'未知项',matched:'原候选',retained:'压缩后',mode:'检索模式',verdict:'判定',cited:'有来源',field:'字段',proposed:'模型提议数',display_limit:'展示上限',distinct_models:'按机型去重',diversity:'分组策略',models:'型号数',brands:'品牌数',pages:'页数',preferences:'偏好数',shown:'实际展示数',revision:'会话版本',history_turns:'历史轮数',has_summary:'有摘要',recent_count:'上轮候选数',seen_count:'已展示机型数',removed:'压缩消息数',round:'轮次',dropped_turns:'裁掉轮数',available_tools:'可用工具数',stage:'阶段',input_tokens:'输入 Token',output_tokens:'输出 Token',kind:'类型',tool:'工具',outcome:'结果',reason:'结束原因',route:'接口',status:'HTTP',alternatives:'换款',inspect_only:'仅核对',budget_active:'应用预算',excluded:'排除已见组数',candidates:'候选配置数',source:'回复来源',final_reason:'最终状态',cards:'卡片数',action:'动作',expected_revision:'预期版本',actual_revision:'实际版本',operation:'操作'}
+const dict={retry:'补正结构化结果',failed:'补正失败',normalized:'转换为目录编号',unknown:'品类未识别',true:'是',false:'否',model:'模型原文',program:'程序生成',text:'自然语言',success:'成功',error:'错误',rejected:'已拒绝',acquired:'已获取',answered:'已回答',agent:'购物助手',summary:'历史摘要'}
+const node=(p,tag,text,cls='')=>{const n=document.createElement(tag); n.textContent=text;n.className=cls;p.append(n);return n}
+let rows=[],previous=''
+function render(){
+ const nav=$('nav'),panel=$('article'),q=$('#filter').value.trim().toLowerCase()
+ const list=rows.filter(r=>r.id.includes(q)||r.steps.some(s=>s.tool?.includes(q)))
+ const selected=location.hash.slice(1)||list[0]?.id
+ nav.replaceChildren()
+ for(const r of list){
+  const end=r.steps.find(s=>s.event==='salegent_request_seconds'),tools=r.steps.filter(s=>s.event==='salegent_tool_seconds').map(s=>s.tool)
+  const a=node(nav,'a','',r.id===selected?'active':'');a.href='#'+r.id
+  const when=r.steps.find(s=>s.time)?.time
+  node(a,'b',(when?new Date(when).toLocaleTimeString():'')+' · '+(end? (end.status||dict[end.outcome])+' · '+end.elapsed_ms+' ms':'尚未结束'),end&&end.outcome!=='success'?'warn':'')
+  node(a,'small',tools.join(' → ')||'未记录工具调用');node(a,'code',r.id.slice(0,12))
+ }
+ const r=rows.find(r=>r.id===selected)
+ const key=JSON.stringify(r)
+ if(previous===key)return
+ previous=key;panel.replaceChildren()
+ if(!r){node(panel,'h2',selected?'编号不在最近记录中':'暂无匹配请求');node(panel,'small','在商城发一条消息，或点击跟随最新。只读取本机开发日志末尾 1 MiB 内最近 80 条对话请求。');return}
+ node(panel,'h2',location.hash?'已锁定这次请求':'最新请求');node(panel,'code',r.id)
+ node(panel,'small','按日志顺序展示。工具耗时可能包含商城接口耗时，请勿重复加总。')
+ for(const s of r.steps){
+  const warn=['error','rejected','timeout'].includes(s.outcome)||s.status>=400||['tool_rejected','session_revision_conflict','summary_fallback'].includes(s.event)
+  const row=node(panel,'section','',warn?'warn':'')
+  if(s.elapsed_ms!=null)node(row,'em',s.elapsed_ms+' ms')
+  node(row,'b',names[s.event])
+  node(row,'div',Object.entries(s).filter(([k])=>labels[k]).map(([k,v])=>labels[k]+' '+(Object.hasOwn(dict,v)?dict[v]:v)).join(' · '))
+  const d=node(row,'details');node(d,'summary','查看事件字段');node(d,'pre',JSON.stringify(s,null,2))
+ }
+}
+async function refresh(){
+ try{const response=await fetch('/traces');rows=await response.json();render();$('#live').textContent='本机 · '+rows.length+' 条请求'}
+ catch{$('#live').textContent='读取失败，正在重试'}
+ setTimeout(refresh,2000)
+}
+$('#filter').oninput=()=>{history.replaceState(null,'',location.pathname);render()}
+$('#latest').onclick=()=>{$('#filter').value='';history.replaceState(null,'',location.pathname);previous='';render()}
+window.onhashchange=()=>{previous='';render()};refresh()
+</script></html>

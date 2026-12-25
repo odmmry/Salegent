@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.CatalogMapper">
+    <select id="listCategories" resultType="Category">
+        SELECT category_id AS id, name AS label, template_id AS template
+        FROM category ORDER BY sort_order, category_id
+    </select>
+
+    <select id="listTemplates" resultType="map">
+        SELECT template_id, CAST(fields AS CHAR) AS fields FROM product_type_fields
+    </select>
+
+    <select id="listListedBrands" resultType="map">
+        SELECT DISTINCT p.category_id, p.brand FROM product p
+        WHERE p.status=1 AND EXISTS (
+            SELECT 1 FROM product_sku s WHERE s.spu_id=p.spu_id AND s.status=1
+        )
+        ORDER BY p.category_id, p.brand
+    </select>
+
+    <select id="listModels" resultType="map">
+        SELECT spu_id, category_id, brand, name, CAST(content_version AS CHAR) AS content_version, CAST(images AS CHAR) AS images
+        FROM product ORDER BY sort_order, spu_id
+    </select>
+
+    <select id="listProducts" resultType="map">
+        SELECT sku_id, spu_id, CAST(attributes AS CHAR) AS attributes
+        FROM product_sku ORDER BY sort_order, sku_id
+    </select>
+
+    <!-- 一次关联报价与库存，避免每个配置单独查询。缺失的关联由服务层拦截。 -->
+    <select id="listOffers" resultType="map">
+        SELECT p.sku_id, p.price_fen, p.shipping_fen, i.on_hand, i.reserved
+        FROM sku_price p JOIN inventory i ON i.sku_id = p.sku_id
+    </select>
+    <select id="listHiddenSkuIds" resultType="string">
+        SELECT s.sku_id FROM product_sku s JOIN product p ON p.spu_id = s.spu_id
+        WHERE p.status = 0 OR s.status = 0
+    </select>
+    <!-- 多取一行判断是否还有下一页，不做全表计数。按唯一 SKU 游标翻页。 -->
+    <select id="candidates" resultType="map">
+        SELECT STRAIGHT_JOIN s.sku_id, p.spu_id, p.category_id, p.name, p.brand, p.sort_order AS model_rank,
+               s.sort_order AS variant_rank, CAST(s.attributes AS CHAR) AS attributes,
+               q.price_fen, q.shipping_fen, i.on_hand, i.reserved
+        FROM product_sku s FORCE INDEX (PRIMARY)
+        JOIN product p ON p.spu_id=s.spu_id
+        JOIN sku_price q ON q.sku_id=s.sku_id
+        JOIN inventory i ON i.sku_id=s.sku_id
+        WHERE p.status=1 AND s.status=1
+        <if test="after != null">AND s.sku_id &gt; #{after}</if>
+        <if test="category != null">AND p.category_id=#{category}</if>
+        <if test="brand != null">AND p.brand=#{brand}</if>
+        <if test="budget != null">AND q.price_fen + q.shipping_fen &lt;= #{budget}</if>
+        <choose>
+            <when test="ids != null and ids.size() > 0">
+                AND s.sku_id IN
+                <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+            </when>
+            <otherwise>AND i.on_hand &gt; i.reserved</otherwise>
+        </choose>
+        <!-- 先按同一 SKU 取交集，再分页。参数通过预编译绑定，缺失值不参与匹配。 -->
+        <foreach collection="filters" item="f">
+            AND JSON_TYPE(JSON_EXTRACT(s.attributes,#{f.path})) != 'NULL' AND
+            <choose>
+                <when test="f.numeric">
+                    <choose>
+                      <when test="f.capacity">
+                        CASE WHEN UPPER(TRIM(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path}))))
+                             REGEXP '^[0-9]{1,6}([.][0-9]{1,3})?[[:space:]]*[GT]B$'
+                        THEN NULLIF(CAST(TRIM(LEFT(TRIM(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path}))),
+                            CHAR_LENGTH(TRIM(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path})))) - 2)) AS DECIMAL(12,3)),0)
+                            * IF(RIGHT(UPPER(TRIM(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path})))),2)='TB',1000,1)
+                        END
+                      </when>
+                      <otherwise>
+                    JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path})) REGEXP '^-?[0-9]{1,9}([.][0-9]{1,6})?$' AND
+                    CAST(NULLIF(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path})), '') AS DECIMAL(15,6))
+                      </otherwise>
+                    </choose>
+                    <choose>
+                        <when test="f.operator == 'gte'">&gt;=</when>
+                        <when test="f.operator == 'lte'">&lt;=</when>
+                        <when test="f.operator == 'gt'">&gt;</when>
+                        <when test="f.operator == 'lt'">&lt;</when>
+                        <otherwise>=</otherwise>
+                    </choose>
+                    CAST(#{f.values[0]} AS DECIMAL(15,6))
+                </when>
+                <when test="f.operator == 'starts_with' or f.operator == 'not_starts_with'">
+                    TRIM(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path}))) != ''
+                    AND LOCATE(LOWER(#{f.values[0]}),LOWER(JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path}))))
+                    <choose>
+                        <when test="f.operator == 'starts_with'">= 1</when>
+                        <otherwise>!= 1</otherwise>
+                    </choose>
+                </when>
+                <when test="f.operator == 'contains'">
+                    LOCATE(#{f.values[0]}, JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path}))) &gt; 0
+                </when>
+                <otherwise>
+                    JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{f.path})) IN
+                    <foreach collection="f.values" item="v" open="(" separator="," close=")">#{v}</foreach>
+                </otherwise>
+            </choose>
+        </foreach>
+        ORDER BY s.sku_id LIMIT 129
+    </select>
+</mapper>

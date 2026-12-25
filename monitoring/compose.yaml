@@ -1,0 +1,50 @@
+name: salegent-monitor
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports: ["127.0.0.1:29090:9090"]
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./rules.yml:/etc/prometheus/rules.yml:ro
+      - metrics:/prometheus
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    ports: ["127.0.0.1:29093:9093"]
+    volumes:
+      - ./docker/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alerts:/alertmanager
+
+  receiver:
+    image: python:3.12-alpine
+    command: ["python", "/app/receiver.py"]
+    environment:
+      SALEGENT_RECEIVER_BIND: 0.0.0.0
+    volumes:
+      - ./receiver.py:/app/receiver.py:ro
+    logging:
+      driver: local
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    ports: ["127.0.0.1:23000:3000"]
+    environment:
+      SALEGENT_DASHBOARDS: /etc/salegent/dashboards
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes:
+      - ./docker/datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - ./provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./dashboards:/etc/salegent/dashboards:ro
+      - grafana:/var/lib/grafana
+
+volumes:
+  metrics:
+  alerts:
+  grafana:

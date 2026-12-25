@@ -1,0 +1,23 @@
+sku_id,source_id,family,manufacturer_ref,evidence_level,form,os,cpu,gpu,gpu_boost_w,ram_gb,ssd_label,weight_g,spu_id
+SP-AIR13-1,AIR13,MacBook Air 13 2025,,configured,laptop,macOS,M4 10-core,8-core GPU,,16,256GB,1240,AIR13
+SP-AIR13-2,AIR13,MacBook Air 13 2025,,configured,laptop,macOS,M4 10-core,10-core GPU,,16,512GB,1240,AIR13
+SP-AIR13-3,AIR13,MacBook Air 13 2025,,configured,laptop,macOS,M4 10-core,10-core GPU,,24,512GB,1240,AIR13
+SP-AIR15-1,AIR15,MacBook Air 15 2025,,configured,laptop,macOS,M4 10-core,10-core GPU,,16,256GB,1510,AIR15
+SP-AIR15-2,AIR15,MacBook Air 15 2025,,configured,laptop,macOS,M4 10-core,10-core GPU,,16,512GB,1510,AIR15
+SP-AIR15-3,AIR15,MacBook Air 15 2025,,configured,laptop,macOS,M4 10-core,10-core GPU,,24,512GB,1510,AIR15
+SP-PRO14-1,PRO14,MacBook Pro 14 2024,,configured,laptop,macOS,M4 10-core,10-core GPU,,16,512GB,1550,PRO14
+SP-PRO14-2,PRO14,MacBook Pro 14 2024,,configured,laptop,macOS,M4 10-core,10-core GPU,,16,1TB,1550,PRO14
+SP-PRO14-3,PRO14,MacBook Pro 14 2024,,configured,laptop,macOS,M4 10-core,10-core GPU,,24,1TB,1550,PRO14
+SP-MINI-1,MINI,Mac mini 2024,,configured,desktop,macOS,M4 10-core,10-core GPU,,16,256GB,670,MINI
+SP-MINI-2,MINI,Mac mini 2024,,configured,desktop,macOS,M4 10-core,10-core GPU,,16,512GB,670,MINI
+SP-MINI-3,MINI,Mac mini 2024,,configured,desktop,macOS,M4 10-core,10-core GPU,,24,512GB,670,MINI
+SP-MINI-4,MINI,Mac mini 2024,,configured,desktop,macOS,M4 Pro 12-core,16-core GPU,,24,512GB,730,MINI
+SP-F16-1,F16,天选5 Pro 酷睿版,FX607JI,model,laptop,Windows 11,i9-13980HX,RTX 4070 Laptop,130,16,1TB,2270,F16
+SP-F16-2,F16,天选5 Pro 酷睿版,FX607JU,model,laptop,Windows 11,i7-13650HX,RTX 4050 Laptop,130,16,1TB,2270,F16
+SP-F16-3,F16,天选5 Pro 酷睿版,FX607JIR,model,laptop,Windows 11,i9-14900HX,RTX 4070 Laptop,140,16,1TB,2270,F16
+SP-F16-4,F16,天选5 Pro 酷睿版,FX607JVR,model,laptop,Windows 11,i9-14900HX,RTX 4060 Laptop,130,16,1TB,2270,F16
+SP-G14-1,G14,ROG Zephyrus G14 2024,GA403UI-XS96,part,laptop,Windows 11 Pro,Ryzen 9 8945HS,RTX 4070 Laptop,90,32,1TB,1500,G14
+SP-G14-2,G14,ROG Zephyrus G14 2024,GA403UV-G14.R94060,part,laptop,Windows 11 Home,Ryzen 9 8945HS,RTX 4060 Laptop,90,16,1TB,1500,G14
+SP-G14-3,G14,ROG Zephyrus G14 2024,GA403UI-G14.R94070,part,laptop,Windows 11 Home,Ryzen 9 8945HS,RTX 4070 Laptop,90,32,1TB,1500,G14
+SP-HP1-1,HP1,Pavilion 14-ec0005AX,49U31PA,part,laptop,Windows 10 Home,Ryzen 5 5500U,MX450,,16,512GB,1410,HP1
+SP-HP2-1,HP2,Pavilion Plus 14-eh0201TX,6J7E1PA,part,laptop,Windows 11 Home,i7-1255U,RTX 2050 Laptop,,16,512GB,1400,HP2

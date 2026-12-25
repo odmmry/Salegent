@@ -1,0 +1,44 @@
+{
+  "t14-intel": {
+    "title": "ThinkPad T14 Gen 5 (Intel) 接口图",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_5_Intel/ThinkPad_T14_Gen_5_Intel_Spec.pdf",
+    "pages": 11,
+    "sha256": "341dfdd966087e02aae7f955d1619a89d596794fb4b48f835a21db19b6264167"
+  },
+  "t14-amd": {
+    "title": "ThinkPad T14 Gen 5 (AMD) 接口图",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_5_AMD/ThinkPad_T14_Gen_5_AMD_Spec.pdf",
+    "pages": 10,
+    "sha256": "5a95a907faf4b9490ec507c5a6a428dad4ada193b594e2f4b616814c48a4d221"
+  },
+  "x1-carbon": {
+    "title": "ThinkPad X1 Carbon Gen 12 接口图",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_Spec.pdf",
+    "pages": 11,
+    "sha256": "c4d91141673baa92b280c9a2e5eb7aa6f1c143a7f0601eb2207a2f0ee66f5abe"
+  },
+  "nv3": {
+    "title": "金士顿 Kingston NV3 固态硬盘规格",
+    "url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
+    "pages": 2,
+    "sha256": "0c867c80ac52b042b8c13b965ca18606bb581aeb13d7872a43a91e9428e7843b"
+  },
+  "kc3000": {
+    "title": "金士顿 Kingston KC3000 固态硬盘规格",
+    "url": "https://www.kingston.com/datasheets/KC3000_en.pdf",
+    "pages": 4,
+    "sha256": "d8ed565d3622745b37987f25891c2e22078b466d8c0f1e56fc590e3ad3269aad"
+  },
+  "pi5": {
+    "title": "树莓派 Raspberry Pi 5 功能与结构图",
+    "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+    "pages": 7,
+    "sha256": "f1ca525452e6fa4e9592a6705e41fb811bf12709d0605fd7cc2099c1b25534f3"
+  },
+  "ssd-a400": {
+    "title": "金士顿 Kingston A400 固态硬盘规格",
+    "url": "https://www.kingston.com/datasheets/SA400S37_en.pdf",
+    "pages": 2,
+    "sha256": "d2b0c3d9b30b4f6ee3aeb27034e8dcb3555b7ca658929cb00d018fbb35bd64ec"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  ["b01", "我那台老机器是 Win10 1803，拿来学 Revit 2026 版本够新吗？", ["rvt_os"]],
+  ["b02", "Revit 2026 在 M 系列机器上走 Parallels，16G 是给虚拟系统还是给笔记本的？", ["rvt_mac"]],
+  ["b03", "SOLIDWORKS 2026 看认证清单时还得对驱动的版本吗？", ["sw_gpu"]],
+  ["b04", "MATLAB R2026a 原生 Apple 版做模型时可以用 Bug Finder 吗？", ["mat_poly"]],
+  ["b05", "Inventor 2026 不到四百个部件，只给 16G 会低于下限吗？", ["inv_memory"]],
+  ["b06", "Inventor 2026 准备装到移动固态上，下载的也留着，需要预留几个 G？", ["inv_storage"]],
+  ["b07", "Inventor 2026 要不要装 Excel 才能导出？另外显卡内存有最低要求没？", ["inv_sheet","inv_gpu"]],
+  ["b08", "Inventor 2026 图纸比较复杂，想知道推荐的主频和显存带宽。", ["inv_cpu","inv_gpu"]],
+  ["b09", "想装 Inventor 2026，Win11 行不行？编辑 BOM 时用 LibreOffice 哪个版本起步？", ["inv_platform","inv_sheet"]],
+  ["b10", "Revit 2026 用来升级老模型，Win10 要哪个版本起步，RAM 会吃得更多吗？", ["rvt_os","rvt_ram"]],
+  ["b11", "SOLIDWORKS 2026 我需要在 Mac 上改模型，不光是看图，另外虚拟机里能跑 Composer 吗？", ["sw_platform","sw_vm"]],
+  ["b12", "MATLAB R2026a 的英特尔苹果机还能装吗？换新机后可以用 Simulink Desktop Real-Time 吗？", ["mat_chip","mat_realtime"]],
+  ["b13", "Revit 2026 有双显示器分辨率的建议吗？", []],
+  ["b14", "SOLIDWORKS 2026 推荐多快的 CPU？", []],
+  ["b15", "Inventor 2026 许可证在两台电脑之间切换要等多久？", []],
+  ["b16", "MATLAB R2025a 在苹果芯片上得配 Java 11 吗？", []]
+]

@@ -1,0 +1,35 @@
+{
+  "reviewed_on": "2026-12-14",
+  "api_reviewed_on": "2026-12-19",
+  "scope": "仅判断桌面版接口层面是否支持，不证明具体设备、授权、安装状态或宏运行成功",
+  "sources": {
+    "SYS": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html",
+    "API": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Customization/files/GUID-E6429154-36DF-4D84-8ABC-9FCA15B66158.htm",
+    "MODULE": "https://www.autodesk.com/support/technical/article/caas/tsarticles/ts/3kxk0RyvfWTfSfAIrcmsLQ.html"
+  },
+  "facts": [
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"desktop_edition_exists","supported":true,"source":"SYS"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"desktop_edition_exists","supported":true,"source":"SYS"},
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"VBA","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"VBA","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"Windows","feature":"VBA","supported":false,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"macOS","feature":"VBA","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"AutoLISP","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"Windows","feature":"AutoLISP","supported":true,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"AutoLISP","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"macOS","feature":"AutoLISP","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"ObjectARX","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"Windows","feature":"ObjectARX","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"ObjectARX","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"macOS","feature":"ObjectARX","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"Managed .NET","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"Windows","feature":"Managed .NET","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"Managed .NET","supported":false,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"macOS","feature":"Managed .NET","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"JavaScript","supported":true,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"Windows","feature":"JavaScript","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"macOS","feature":"JavaScript","supported":false,"source":"API"},
+    {"product":"AutoCAD LT","year":2026,"platform":"macOS","feature":"JavaScript","supported":false,"source":"API"},
+    {"product":"AutoCAD","year":2026,"platform":"Windows","feature":"VBA_module_available_64bit","supported":true,"source":"MODULE"}
+  ]
+}

@@ -1,0 +1,30 @@
+name: salegent-infra
+services:
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:${SALEGENT_REDIS_PORT:-16379}:6379"]
+    environment:
+      REDIS_PASSWORD: ${SALEGENT_REDIS_PASSWORD:?use scripts/infra}
+    command: [sh, -c, 'exec redis-server --save "" --appendonly no --maxmemory 128mb --maxmemory-policy noeviction --requirepass "$$REDIS_PASSWORD"']
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  rabbit:
+    image: rabbitmq:4.2-alpine
+    hostname: salegent-rabbit
+    restart: unless-stopped
+    ports: ["127.0.0.1:${SALEGENT_RABBIT_PORT:-15672}:5672"]
+    environment:
+      RABBITMQ_DEFAULT_USER: salegent
+      RABBITMQ_DEFAULT_PASS: ${SALEGENT_RABBIT_PASSWORD:?use scripts/infra}
+    volumes: [rabbit-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, check_port_connectivity]
+      interval: 5s
+      timeout: 4s
+      retries: 18
+volumes:
+  rabbit-data:

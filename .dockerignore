@@ -1,0 +1,11 @@
+**
+!agent/app/**
+!samples/**
+!.tools/stack-deps.txt
+!.tools/models/bge-small-zh-v1.5/*.onnx
+!.tools/models/bge-small-zh-v1.5/*.json
+!gateway/server.py
+!backend/salegent-*/target/*.jar
+!frontend/dist/**
+!infra/stack/**
+**/__pycache__/**

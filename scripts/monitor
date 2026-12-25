@@ -1,0 +1,56 @@
+#!/bin/bash
+# 本地开发监控。业务服务独立运行，Ctrl+C 仅停止本脚本拉起的进程。
+set -eu
+cd "$(dirname "$0")/.."
+root="$PWD/monitoring"
+work="$PWD/.tools/monitor"
+umask 077
+mkdir -p "$work"
+cd "$work"
+if [[ "${1:-}" == "--setup" ]]; then
+  [[ "$(uname -sm)" == "Darwin arm64" ]] || { echo "自动安装脚本仅支持 Apple Silicon Mac"; exit 1; }
+  export HOMEBREW_NO_AUTO_UPDATE=1
+  brew fetch prometheus
+  tar xzf "$(brew --cache prometheus)"
+  curl -fsSL --retry 2 https://dl.grafana.com/oss/release/grafana-13.4.0.darwin-arm64.tar.gz -o grafana.tar.gz
+  echo "254f19bbc0fd3ec8a6b120ae5e5225d3f553b73e3741f1effe825e7b0d6afcf5  grafana.tar.gz" | shasum -a 256 -c -
+  mkdir -p official
+  tar xzf grafana.tar.gz --strip-components=1 -C official
+  curl -fsSL --retry 2 https://github.com/prometheus/alertmanager/releases/download/v0.35.1/alertmanager-0.35.1.darwin-arm64.tar.gz -o am.tar.gz
+  echo "c4d75dabccde271a4cb9d1df07386776070c0c60bc4e3e9888278067bba43455  am.tar.gz" | shasum -a 256 -c -
+  tar xzf am.tar.gz
+fi
+prom=(prometheus/*/bin)
+am=(alertmanager-*.darwin-arm64)
+mkdir -p "$root/provisioning/plugins" "$root/provisioning/alerting"
+for exe in "${prom[0]}/prometheus" "${am[0]}/alertmanager" "official/bin/grafana"; do
+  [[ -x "$exe" ]] || { echo "缺少 $exe，请运行 scripts/monitor --setup"; exit 1; }
+done
+"${prom[0]}/promtool" check config "$root/prometheus.yml"
+"${am[0]}/amtool" check-config "$root/alertmanager.yml"
+pids=()
+cleanup() {
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done
+}
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+export SALEGENT_DASHBOARDS="$root/dashboards"
+export GF_PATHS_BUNDLED_PLUGINS="$work/official/data/plugins-bundled"
+export GF_PATHS_PROVISIONING="$root/provisioning" GF_PATHS_DATA="$work/data" GF_PATHS_LOGS="$work/logs" GF_PATHS_PLUGINS="$work/plugins"
+export GF_SERVER_HTTP_ADDR=127.0.0.1 GF_SERVER_HTTP_PORT=13000 GF_AUTH_ANONYMOUS_ENABLED=true GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+export GF_ANALYTICS_REPORTING_ENABLED=false GF_ANALYTICS_CHECK_FOR_UPDATES=false GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES=false GF_PLUGINS_PREINSTALL_DISABLED=true
+if [[ ! -s admin-password ]]; then openssl rand -hex 24 >admin-password; fi
+export GF_SECURITY_ADMIN_PASSWORD="$(cat admin-password)"
+"official/bin/grafana" server --homepath "$work/official" >grafana.log 2>&1 &
+pids+=($!)
+unset GF_SECURITY_ADMIN_PASSWORD
+python3 "$root/receiver.py" >>alerts.jsonl 2>receiver.log &
+pids+=($!)
+"${am[0]}/alertmanager" --config.file="$root/alertmanager.yml" --web.listen-address=127.0.0.1:19093 --cluster.listen-address= --storage.path=am-data >alertmanager.log 2>&1 &
+pids+=($!)
+"${prom[0]}/prometheus" --config.file="$root/prometheus.yml" --web.listen-address=127.0.0.1:19090 --storage.tsdb.path=prom-data >prometheus.log 2>&1 &
+pids+=($!)
+echo "http://127.0.0.1:13000/d/salegent/agent"
+while sleep 2; do
+  for pid in "${pids[@]}"; do kill -0 "$pid" 2>/dev/null || { echo "监控服务退出，查看 .tools/monitor/*.log"; exit 1; }; done
+done

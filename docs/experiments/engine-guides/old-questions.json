@@ -1,0 +1,439 @@
+{
+  "regression": {
+    "before": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.8947,
+          "mrr": 0.9379,
+          "recall3": 0.9671,
+          "ndcg3": 0.9377,
+          "full2": 0.9474,
+          "full3": 0.9605
+        },
+        "dense": {
+          "hit1": 0.8684,
+          "mrr": 0.9276,
+          "recall3": 0.9934,
+          "ndcg3": 0.9409,
+          "full2": 0.9211,
+          "full3": 0.9868
+        },
+        "hybrid": {
+          "hit1": 0.9079,
+          "mrr": 0.9518,
+          "recall3": 0.9934,
+          "ndcg3": 0.9581,
+          "full2": 0.9605,
+          "full3": 0.9868
+        },
+        "reranked": {
+          "hit1": 0.9868,
+          "mrr": 0.9934,
+          "recall3": 1.0,
+          "ndcg3": 0.9951,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 416,
+        "rejected": 282,
+        "corrected": 116,
+        "escaped": 18,
+        "correct_available": 76,
+        "correct_rejected": 0
+      },
+      "answerable": 76,
+      "count": 84,
+      "first_miss": [
+        "queries_5"
+      ]
+    },
+    "expanded": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.8947,
+          "mrr": 0.9379,
+          "recall3": 0.9671,
+          "ndcg3": 0.9377,
+          "full2": 0.9474,
+          "full3": 0.9605
+        },
+        "dense": {
+          "hit1": 0.8816,
+          "mrr": 0.9386,
+          "recall3": 0.9934,
+          "ndcg3": 0.9492,
+          "full2": 0.9474,
+          "full3": 0.9868
+        },
+        "hybrid": {
+          "hit1": 0.9211,
+          "mrr": 0.9583,
+          "recall3": 0.9934,
+          "ndcg3": 0.963,
+          "full2": 0.9605,
+          "full3": 0.9868
+        },
+        "reranked": {
+          "hit1": 0.9868,
+          "mrr": 0.9934,
+          "recall3": 1.0,
+          "ndcg3": 0.9951,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 416,
+        "rejected": 282,
+        "corrected": 116,
+        "escaped": 18,
+        "correct_available": 76,
+        "correct_rejected": 0
+      },
+      "answerable": 76,
+      "count": 84,
+      "first_miss": [
+        "queries_5"
+      ]
+    },
+    "scoped": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.8947,
+          "mrr": 0.9379,
+          "recall3": 0.9671,
+          "ndcg3": 0.9377,
+          "full2": 0.9474,
+          "full3": 0.9605
+        },
+        "dense": {
+          "hit1": 0.8816,
+          "mrr": 0.9386,
+          "recall3": 0.9934,
+          "ndcg3": 0.9492,
+          "full2": 0.9474,
+          "full3": 0.9868
+        },
+        "hybrid": {
+          "hit1": 0.9211,
+          "mrr": 0.9583,
+          "recall3": 0.9934,
+          "ndcg3": 0.963,
+          "full2": 0.9605,
+          "full3": 0.9868
+        },
+        "reranked": {
+          "hit1": 0.9868,
+          "mrr": 0.9934,
+          "recall3": 1.0,
+          "ndcg3": 0.9951,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 416,
+        "rejected": 282,
+        "corrected": 116,
+        "escaped": 18,
+        "correct_available": 76,
+        "correct_rejected": 0
+      },
+      "answerable": 76,
+      "count": 84,
+      "first_miss": [
+        "queries_5"
+      ]
+    }
+  },
+  "recheck": {
+    "before": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.85,
+          "mrr": 0.9167,
+          "recall3": 1.0,
+          "ndcg3": 0.9341,
+          "full2": 0.9,
+          "full3": 1.0
+        },
+        "dense": {
+          "hit1": 0.75,
+          "mrr": 0.8667,
+          "recall3": 0.925,
+          "ndcg3": 0.8534,
+          "full2": 0.75,
+          "full3": 0.85
+        },
+        "hybrid": {
+          "hit1": 0.85,
+          "mrr": 0.9167,
+          "recall3": 1.0,
+          "ndcg3": 0.9372,
+          "full2": 0.85,
+          "full3": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 130,
+        "rejected": 98,
+        "corrected": 6,
+        "escaped": 26,
+        "correct_available": 20,
+        "correct_rejected": 0
+      },
+      "answerable": 20,
+      "count": 26,
+      "first_miss": []
+    },
+    "expanded": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.8,
+          "mrr": 0.8833,
+          "recall3": 1.0,
+          "ndcg3": 0.9091,
+          "full2": 0.85,
+          "full3": 1.0
+        },
+        "dense": {
+          "hit1": 0.75,
+          "mrr": 0.8583,
+          "recall3": 0.9,
+          "ndcg3": 0.8341,
+          "full2": 0.75,
+          "full3": 0.8
+        },
+        "hybrid": {
+          "hit1": 0.75,
+          "mrr": 0.8667,
+          "recall3": 0.975,
+          "ndcg3": 0.8921,
+          "full2": 0.85,
+          "full3": 0.95
+        },
+        "reranked": {
+          "hit1": 0.95,
+          "mrr": 0.975,
+          "recall3": 1.0,
+          "ndcg3": 0.9815,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 130,
+        "rejected": 98,
+        "corrected": 6,
+        "escaped": 26,
+        "correct_available": 20,
+        "correct_rejected": 0
+      },
+      "answerable": 20,
+      "count": 26,
+      "first_miss": [
+        "h_support"
+      ]
+    },
+    "scoped": {
+      "scores": {
+        "bm25": {
+          "hit1": 0.8,
+          "mrr": 0.8917,
+          "recall3": 1.0,
+          "ndcg3": 0.9116,
+          "full2": 0.85,
+          "full3": 1.0
+        },
+        "dense": {
+          "hit1": 0.75,
+          "mrr": 0.8583,
+          "recall3": 0.9,
+          "ndcg3": 0.8341,
+          "full2": 0.75,
+          "full3": 0.8
+        },
+        "hybrid": {
+          "hit1": 0.8,
+          "mrr": 0.8917,
+          "recall3": 0.975,
+          "ndcg3": 0.9106,
+          "full2": 0.85,
+          "full3": 0.95
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 130,
+        "rejected": 98,
+        "corrected": 6,
+        "escaped": 26,
+        "correct_available": 20,
+        "correct_rejected": 0
+      },
+      "answerable": 20,
+      "count": 26,
+      "first_miss": []
+    }
+  },
+  "blind": {
+    "before": {
+      "scores": {
+        "bm25": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 0.9583,
+          "ndcg3": 0.9678,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "dense": {
+          "hit1": 0.8333,
+          "mrr": 0.8889,
+          "recall3": 0.9167,
+          "ndcg3": 0.8455,
+          "full2": 0.5833,
+          "full3": 0.8333
+        },
+        "hybrid": {
+          "hit1": 0.8333,
+          "mrr": 0.9167,
+          "recall3": 0.9583,
+          "ndcg3": 0.9063,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 78,
+        "rejected": 48,
+        "corrected": 6,
+        "escaped": 24,
+        "correct_available": 12,
+        "correct_rejected": 0
+      },
+      "answerable": 12,
+      "count": 16,
+      "first_miss": []
+    },
+    "expanded": {
+      "scores": {
+        "bm25": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 0.9583,
+          "ndcg3": 0.9678,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "dense": {
+          "hit1": 0.8333,
+          "mrr": 0.8889,
+          "recall3": 0.9167,
+          "ndcg3": 0.8455,
+          "full2": 0.5833,
+          "full3": 0.8333
+        },
+        "hybrid": {
+          "hit1": 0.8333,
+          "mrr": 0.9167,
+          "recall3": 0.9583,
+          "ndcg3": 0.9063,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 78,
+        "rejected": 48,
+        "corrected": 6,
+        "escaped": 24,
+        "correct_available": 12,
+        "correct_rejected": 0
+      },
+      "answerable": 12,
+      "count": 16,
+      "first_miss": []
+    },
+    "scoped": {
+      "scores": {
+        "bm25": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 0.9583,
+          "ndcg3": 0.9678,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "dense": {
+          "hit1": 0.8333,
+          "mrr": 0.8889,
+          "recall3": 0.9167,
+          "ndcg3": 0.8455,
+          "full2": 0.5833,
+          "full3": 0.8333
+        },
+        "hybrid": {
+          "hit1": 0.8333,
+          "mrr": 0.9167,
+          "recall3": 0.9583,
+          "ndcg3": 0.9063,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 78,
+        "rejected": 48,
+        "corrected": 6,
+        "escaped": 24,
+        "correct_available": 12,
+        "correct_rejected": 0
+      },
+      "answerable": 12,
+      "count": 16,
+      "first_miss": []
+    }
+  }
+}

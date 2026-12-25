@@ -1,0 +1,184 @@
+"""选购工具的参数模型、页面引用和推荐数量约束。"""
+
+import re
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.runtime.loop import Arguments
+from app.shopping.attributes import AttributeFilter, Code, Preference
+from app.shopping.shortlist import Diversity
+from app.shopping.software import Software
+
+
+class Page(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["product", "cart", "order", "refund"]
+    sku: str | None = Field(None, max_length=100)
+    order_id: UUID | None = None
+
+
+class Recall(Arguments):
+    keyword: str = Field(
+        min_length=1, max_length=50, description="用户原话中的短关键词，如软件名、专业或品牌"
+    )
+
+
+PriorityList = Annotated[list[Code], Field(min_length=1, max_length=12)]
+
+
+class Needs(Arguments):
+    brand: str | None = Field(
+        None,
+        min_length=1,
+        max_length=100,
+        description="仅当用户限定单一品牌时填 get_product_schema 中的品牌原名。想看不同品牌时清除旧 brand。",
+    )
+    preferences: list[Preference] | None = Field(
+        None,
+        max_length=12,
+        description="希望更轻、更便宜等只影响排序。按优先级列出全部数值偏好，field 用品类属性代码或 price，direction 为 min 越小越好、max 越大越好。未变省略，全部取消传 []。只有预算不设偏好。",
+    )
+    filters: list[AttributeFilter] | None = Field(
+        None,
+        min_length=1,
+        max_length=12,
+        description="先查 get_product_schema，再按该品类字段和单位提交硬条件。布尔值用 true/false。按字段更新，范围同时传上下界。容量统一用 GB，1TB=1000GB。系统系列可按 starts_with 或 not_starts_with 匹配。",
+    )
+    remove_filters: list[Code] | None = Field(None, max_length=12, description="仅撤销用户明确放弃的属性代码")
+    reset: bool = Field(
+        False, description="另开选购任务或换购买对象时为 true，即使同品类。普通改口或换款不用。"
+    )
+    clear: list[
+        Literal[
+            "brand",
+            "preferences",
+            "filters",
+            "budget_yuan",
+            "category",
+            "purpose",
+            "must",
+            "prefer",
+            "software",
+            "also_required",
+        ]
+    ] = Field(default_factory=list, description="用户明确撤销的条件")
+    software: Software | None = Field(
+        None, description="用户明确要求本机原生运行的软件或接口，完整客户端省略 feature。只问兼容性不填"
+    )
+    also_required: list[Software] | None = Field(
+        None, max_length=3, description="除了 software 之外同时必须本机运行的其他软件，变更时填全部附加项"
+    )
+    purpose: str | None = Field(None, max_length=180, description="用途或专业背景")
+    must: str | None = Field(
+        None,
+        max_length=300,
+        description="仅记录结构化字段不能校验的硬要求，如必用软件、实测续航；勿重复预算、品类或已结构化的属性",
+    )
+    priority: Code | PriorityList | None = Field(
+        None,
+        description="冲突时优先保留哪项门槛。只用当前 gte/lte 属性代码或 budget_yuan，单项填字段名，多项按从高到低填完整数组。取消排序填 balanced。仅列条件未表达优先级时省略",
+    )
+    priority_quote: str | None = Field(
+        None,
+        min_length=2,
+        max_length=160,
+        description="设置或取消 priority 时摘录本轮表达该优先级的原话，其余省略",
+    )
+    prefer: str | None = Field(
+        None,
+        max_length=240,
+        description="不能数值化的软偏好。意向、倾向、想买但还在询问是否合适的系统写在这里，不用于过滤",
+    )
+    category: str | None = Field(None, max_length=60, description="商城品类 ID，沿用当前品类时省略")
+    budget_yuan: int | None = Field(None, ge=0, description="用户明确给出的总价上限，元")
+
+    @field_validator("priority")
+    @classmethod
+    def validate_priority(cls, value):
+        if isinstance(value, list):
+            if len(set(value)) != len(value) or "balanced" in value:
+                raise ValueError("优先项不能重复")
+            if len(value) == 1:
+                return value[0]
+        return value
+
+
+class Search(Needs):
+    display_limit: int | None = Field(
+        ge=1,
+        le=3,
+        description="单选填1。只有用户想看多款或比较时才填2或3。普通选购未指定数量填null，默认只推荐首选。",
+    )
+    diversity: Diversity | None = Field(
+        None,
+        description="本轮展示策略。要求不同型号用 spu，不同品牌用 brand，同款多配置用 none。省略时优先不同型号。只看某品牌另填 brand。",
+    )
+    alternatives: bool = Field(
+        False, description="用户要求换一款、看别的机型时为 true，沿用原条件并排除已展示机型"
+    )
+    inspect_only: bool = Field(
+        False, description="仅复核当前商品页或已展示卡片，不改需求。只提到型号时不能用此模式"
+    )
+
+    @model_validator(mode="before")
+    @classmethod
+    def legacy_diversity(cls, values):
+        """旧评测和历史工具调用仍可重放。模型只会看到新的三选一参数。"""
+        if isinstance(values, dict) and "distinct_models" in values:
+            values = dict(values)
+            old = values.pop("distinct_models")
+            if type(old) is not bool or "diversity" in values:
+                raise ValueError("请只指定一种去重策略")
+            values["diversity"] = "spu" if old else "none"
+        return values
+
+    @property
+    def policy(self) -> Diversity:
+        return "none" if self.inspect_only else self.diversity or "spu"
+
+    @property
+    def limit(self):
+        """普通推荐默认给一个首选。核对原卡片时允许比较整组。"""
+        return self.display_limit or (3 if self.inspect_only else 1)
+
+
+def requested_count(question):
+    """只解析本轮明确的推荐数量。比较序号、历史数量和多个相互矛盾的数字留给模型澄清。"""
+    tokens = re.findall(
+        r"(?:推荐|对比|比较|挑|换|选|找|看看|列出|给)(?:我|出|个|另外|再|别的|其他|一下|来|看|\s)*([一两二三123])\s*(?:款|台|个型号|种配置)",
+        question,
+    )
+    counts = {int(c) if c.isdecimal() else {"一": 1, "两": 2, "二": 2, "三": 3}[c] for c in tokens}
+    return counts.pop() if len(counts) == 1 else None
+
+
+class Selection(Arguments):
+    skus: list[str] = Field(max_length=3, description="从最推荐到次选排列，第一项为首选")
+    focus: list[Code] = Field(
+        default_factory=list,
+        max_length=5,
+        description="仅选 price、stock、brand 或候选 specs 的属性代码，按用户关心程度排序",
+    )
+    unknown: list[Literal["续航", "软件兼容性", "游戏帧率", "实测性能", "口碑", "其他要求"]] = Field(
+        default_factory=list, max_length=4, description="用户关注但目录无法查证的内容"
+    )
+    explanation: str | None = Field(
+        None,
+        max_length=500,
+        description="先给自然语言建议。用户在犹豫时，说明不同选择分别适合什么情况，缺信息只追问关键用途。正文不要写数值、价格或库存，也不要声称交易成功。需要引用时另起一行单独写 {{product_1.price}} 等，编号按展示顺序从1起，只引用 focus 字段",
+    )
+
+
+class Purchase(Arguments):
+    source: Literal["recommendation", "inspection", "page"] | None = Field(
+        None,
+        description="购买目标来源。原推荐用 recommendation，刚单独核对的卡片用 inspection，明确引用详情页用 page。指代不清时先询问。",
+    )
+    position: int | None = Field(None, ge=1, description="用户明确选择的商品序号，从 1 开始。未指明时省略。")
+
+
+class Service(Arguments):
+    topic: Literal["cart", "refunds", "manage", "checkout"]
+    all_refunds: bool = Field(False, description="仅用户明确要看所有订单的退款记录时开启，默认优先查当前订单")

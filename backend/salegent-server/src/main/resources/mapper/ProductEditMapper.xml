@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.ProductEditMapper">
+    <insert id="insertProduct">
+        INSERT INTO product(spu_id, category_id, brand, name, images, sort_order, status)
+        VALUES (#{form.spuId}, #{form.category}, #{form.brand}, #{form.name}, #{images}, 10000, 0)
+    </insert>
+    <update id="updateProduct">
+        UPDATE product SET name = #{form.name}, brand = #{form.brand}, images = #{images},
+            content_version = content_version + 1
+        WHERE spu_id = #{form.spuId} AND category_id = #{form.category}
+            AND content_version = #{form.contentVersion}
+    </update>
+    <select id="listSkuIds" resultType="string">
+        SELECT sku_id FROM product_sku WHERE spu_id = #{spuId}
+    </select>
+    <insert id="insertSku">
+        INSERT INTO product_sku(sku_id, spu_id, attributes, sort_order, status)
+        VALUES (#{skuId}, #{spuId}, #{attributes}, #{position}, #{status})
+    </insert>
+    <update id="updateSku">
+        UPDATE product_sku SET attributes = JSON_MERGE_PATCH(attributes, #{attributes})
+        WHERE sku_id = #{skuId} AND spu_id = #{spuId}
+    </update>
+    <insert id="insertPrice">
+        INSERT INTO sku_price(sku_id, price_fen, shipping_fen, quote_version)
+        VALUES (#{skuId}, #{priceFen}, #{shippingFen}, 1)
+    </insert>
+    <insert id="insertInventory">
+        INSERT INTO inventory(sku_id, on_hand, reserved) VALUES (#{skuId}, #{stock}, 0)
+    </insert>
+    <insert id="insertImage">
+        INSERT INTO product_image(image_id, mime_type, content) VALUES (#{imageId}, #{mimeType}, #{content})
+    </insert>
+    <select id="getImage" resultType="ProductImage">
+        SELECT image_id, mime_type, content FROM product_image WHERE image_id = #{id}
+    </select>
+</mapper>

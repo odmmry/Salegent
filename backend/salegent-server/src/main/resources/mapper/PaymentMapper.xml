@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.PaymentMapper">
+    <select id="attempts" resultType="Payment">
+        SELECT payment_id,order_id,status,transaction_id,currency,amount_fen
+        FROM payment_attempt WHERE order_id=#{orderId} ORDER BY payment_id
+    </select>
+    <select id="previous" resultType="Payment">
+        SELECT * FROM payment_attempt WHERE order_id=#{orderId} AND request_id=#{requestId} FOR UPDATE
+    </select>
+    <update id="accept">
+        UPDATE sale_order SET status='PAYMENT_VERIFYING'
+        WHERE order_id=#{orderId} AND status='PENDING_PAYMENT' AND deadline &gt; UNIX_TIMESTAMP()
+    </update>
+    <insert id="record">
+        INSERT INTO payment_attempt(payment_id, order_id, request_id, amount_fen, status, created_at, check_at, scenario)
+        VALUES(#{paymentId},#{orderId},#{requestId},#{amountFen},'PROCESSING',UNIX_TIMESTAMP(),UNIX_TIMESTAMP(),#{scenario})
+    </insert>
+    <select id="lookup" resultType="Payment">
+        SELECT a.*,p.customer_id,o.deadline FROM payment_attempt a JOIN sale_order o ON o.order_id=a.order_id
+        JOIN checkout_proposal p ON p.proposal_id=o.proposal_id WHERE a.payment_id=#{paymentId}
+    </select>
+    <select id="overdue" resultType="string">
+        SELECT payment_id FROM payment_attempt WHERE status='PROCESSING' AND check_at &lt;= UNIX_TIMESTAMP()
+        ORDER BY check_at LIMIT 100
+    </select>
+    <update id="defer">
+        UPDATE payment_attempt SET check_at=UNIX_TIMESTAMP()+10 WHERE payment_id=#{paymentId} AND status='PROCESSING'
+    </update>
+    <update id="finish">
+        UPDATE payment_attempt SET status=#{status},transaction_id=#{transactionId}
+        WHERE payment_id=#{paymentId} AND status='PROCESSING'
+    </update>
+    <update id="resolve">
+        UPDATE sale_order SET status=#{state} WHERE order_id=#{orderId} AND status='PAYMENT_VERIFYING'
+    </update>
+</mapper>

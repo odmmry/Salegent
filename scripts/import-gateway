@@ -1,0 +1,7 @@
+#!/bin/bash
+# 切换独立网关时导入旧数据。重复执行不会覆盖已经结算的流水。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+scripts/mysql-local sql -Nse "SELECT JSON_ARRAY(m.payment_id,m.order_id,m.amount_fen,m.currency,
+    m.scenario,o.deadline,m.status,m.settle_at,m.transaction_id)
+    FROM mock_payment m JOIN sale_order o ON m.order_id=o.order_id" | scripts/gateway --import

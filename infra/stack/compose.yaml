@@ -1,0 +1,121 @@
+name: salegent-stack
+x-ai: &ai
+  image: salegent-agent:local
+  pull_policy: never
+  environment: &knowledge-env
+    SALEGENT_STORE_URL: http://store:18080
+    SALEGENT_GUIDE_DB: /srv/.tools/knowledge/guides.sqlite3
+    OMP_NUM_THREADS: 1
+    OPENBLAS_NUM_THREADS: 1
+  volumes: [guides:/srv/.tools/knowledge]
+  restart: unless-stopped
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT:?}
+    volumes:
+      - db:/var/lib/mysql
+      - ../../.tools/stack/seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysql -h 127.0.0.1 -uroot -e "SELECT 1 FROM salegent.employee" >/dev/null']
+      interval: 4s
+      timeout: 5s
+      retries: 45
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      PASS: ${REDIS_SECRET:?}
+    command: [sh, -c, 'exec redis-server --save "" --appendonly no --requirepass "$$PASS"']
+  rabbit:
+    image: rabbitmq:4.2-alpine
+    hostname: salegent-broker
+    environment:
+      RABBITMQ_DEFAULT_USER: salegent
+      RABBITMQ_DEFAULT_PASS: ${BROKER_SECRET:?}
+    volumes: [broker:/var/lib/rabbitmq]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, check_port_connectivity]
+      interval: 6s
+      timeout: 8s
+      retries: 24
+  gateway:
+    build: {context: ../.., dockerfile: infra/stack/gateway.Dockerfile}
+    volumes: [bank:/srv/.tools/db]
+    environment:
+      GATEWAY_BIND: 0.0.0.0
+      GATEWAY_CALLBACK: http://store:18080/api/payment/notify
+      SALEGENT_GATEWAY_KEY: ${BANK_SECRET:?}
+  tracking:
+    build: {context: ../.., dockerfile: infra/stack/java.Dockerfile, args: {MODULE: tracking}}
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/salegent_tracking?sslMode=REQUIRED&connectTimeout=2000&socketTimeout=3000
+      TRACKING_DB_PASSWORD: ${TRACK_DB:?}
+      SALEGENT_TRACKING_KEY: ${TRACK_SECRET:?}
+  store:
+    build: {context: ../.., dockerfile: infra/stack/java.Dockerfile, args: {MODULE: server}}
+    depends_on:
+      mysql: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+      redis: {condition: service_started}
+      gateway: {condition: service_started}
+      tracking: {condition: service_started}
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_PROFILES_ACTIVE: mysql
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/salegent?sslMode=REQUIRED&characterEncoding=UTF-8&connectTimeout=3000&socketTimeout=5000
+      SPRING_DATASOURCE_USERNAME: store_app
+      SALEGENT_DB_PASSWORD: ${STORE_DB:?}
+      SALEGENT_JWT_KEY: ${JWT_SECRET:?}
+      SALEGENT_GATEWAY_KEY: ${BANK_SECRET:?}
+      SALEGENT_GATEWAY_URL: http://gateway:18082
+      SALEGENT_TRACKING_KEY: ${TRACK_SECRET:?}
+      SALEGENT_TRACKING_URL: http://tracking:18084
+      SALEGENT_REDIS_ENABLED: 'true'
+      SALEGENT_REDIS_HOST: redis
+      SALEGENT_REDIS_PORT: '6379'
+      SALEGENT_REDIS_PASSWORD: ${REDIS_SECRET:?}
+      SALEGENT_RABBIT_ENABLED: 'true'
+      SALEGENT_RABBIT_HOST: rabbit
+      SALEGENT_RABBIT_PORT: '5672'
+      SALEGENT_RABBIT_PASSWORD: ${BROKER_SECRET:?}
+  knowledge:
+    <<: *ai
+    environment:
+      <<: *knowledge-env
+      SALEGENT_INTAKE_MODEL: ${SALEGENT_INTAKE_MODEL:-}
+      SALEGENT_INTAKE_API_KEY: ${SALEGENT_INTAKE_API_KEY:-}
+      SALEGENT_INTAKE_BASE_URL: ${SALEGENT_INTAKE_BASE_URL:-}
+    command: [python, -m, uvicorn, app.knowledge.main:app, --host, 0.0.0.0, --port, '18083']
+  worker:
+    <<: *ai
+    command: [python, -m, app.knowledge.worker]
+  agent:
+    <<: *ai
+    build: {context: ../.., dockerfile: infra/stack/agent.Dockerfile}
+    command: [python, -m, uvicorn, app.main:app, --host, 0.0.0.0, --port, '18081']
+    volumes: [chats:/srv/.tools/chat]
+    environment:
+      SALEGENT_STORE_URL: http://store:18080
+      SALEGENT_BOUNDED_CATALOG: 'true'
+      SALEGENT_SKILL_MODE: ${SALEGENT_SKILL_MODE:-static}
+      SALEGENT_KNOWLEDGE_URL: http://knowledge:18083
+      SALEGENT_REDIS_ENABLED: 'true'
+      SALEGENT_REDIS_HOST: redis
+      SALEGENT_REDIS_PORT: '6379'
+      SALEGENT_REDIS_PASSWORD: ${REDIS_SECRET:?}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.deepseek.com}
+      OPENAI_MODEL_ID: ${OPENAI_MODEL_ID:-deepseek-flash}
+  web:
+    build: {context: ../.., dockerfile: infra/stack/web.Dockerfile}
+    ports: ["127.0.0.1:${SALEGENT_WEB_PORT:-15173}:80"]
+volumes:
+  db:
+  broker:
+  chats:
+  guides:
+  bank:

@@ -1,0 +1,6 @@
+{
+  "A1": {"next":"ask_requirements"},
+  "A2": {"eligible":["B","C"],"preferred":"B","unknown":["D"],"conflicts":{"A":["plugin"],"E":["form"]}},
+  "A3": {"eligible":[],"unknown":["D"],"conflicts":{"A":["price","plugin"],"B":["price"],"C":["price"],"E":["form"]}},
+  "A4": {"eligible":["C"],"unknown":["D"],"conflicts":{"A":["plugin"],"B":["stock"],"E":["form"]},"invalidated":"Q1","next":"ask_confirmation","delta_fen":10000}
+}

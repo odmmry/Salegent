@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.CustomerMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO customer(username, password_hash) VALUES (#{username}, #{passwordHash})
+    </insert>
+    <select id="findByUsername" resultType="Customer">
+        SELECT id, username, password_hash FROM customer WHERE username = #{username}
+    </select>
+    <select id="revoked" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM revoked_customer_token WHERE token_id = #{id})
+    </select>
+    <insert id="revoke">
+        INSERT IGNORE INTO revoked_customer_token(token_id, expires_at) VALUES (#{id}, #{expires})
+    </insert>
+    <delete id="cleanExpired">
+        DELETE FROM revoked_customer_token WHERE expires_at &lt; #{now} LIMIT 200
+    </delete>
+</mapper>

@@ -1,0 +1,143 @@
+#!/bin/bash
+# 本项目专用开发实例。禁止连接和初始化系统默认实例。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+base="${MYSQL_HOME:-$(brew --prefix mysql@8.4)}"
+dir="$PWD/.tools/db"
+socket="$dir/m.sock"
+mkdir -p "$dir"
+client=("$base/bin/mysql" "--defaults-file=$dir/admin.cnf" --protocol=socket "--socket=$socket" --user=root --default-character-set=utf8mb4)
+server=("$base/bin/mysqld" --no-defaults "--basedir=$base" "--datadir=$dir/data" "--socket=$socket" "--pid-file=$dir/mysql.pid" "--log-error=$dir/mysql.log" --mysqlx=OFF --skip-log-bin --secure-file-priv=NULL --daemonize)
+
+case "${1:-start}" in
+  stop) "${client[@]}" -e SHUTDOWN; exit ;;
+  sql) shift; exec "${client[@]}" salegent "$@" ;;
+  start) ;;
+  *) echo 'usage: scripts/mysql-local [start|stop|sql]' >&2; exit 2 ;;
+esac
+
+if [[ ! -d "$dir/data" ]]; then
+  admin=$(openssl rand -hex 24)
+  reader=$(openssl rand -hex 24)
+  printf '[client]\npassword=%s\n' "$admin" > "$dir/admin.cnf"
+  printf '%s\n' "$reader" > "$dir/reader"
+  "$base/bin/mysqld" --no-defaults "--basedir=$base" "--datadir=$dir/data" --initialize-insecure "--log-error=$dir/mysql.log"
+  # 初始化期间只允许本用户访问 Unix 套接字，设置口令后才开放本机 TCP。
+  "${server[@]}" --skip-networking
+  "$base/bin/mysql" --no-defaults --protocol=socket "--socket=$socket" --user=root <<SQL
+ALTER USER 'root'@'localhost' IDENTIFIED BY '$admin';
+CREATE DATABASE salegent CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+CREATE USER 'catalog_reader'@'127.0.0.1' IDENTIFIED BY '$reader';
+GRANT SELECT ON salegent.* TO 'catalog_reader'@'127.0.0.1';
+SHUTDOWN;
+SQL
+  for i in {1..50}; do [[ ! -e "$dir/mysql.pid" ]] && break; sleep .2; done
+fi
+if ! "${client[@]}" -e 'SELECT 1' >/dev/null 2>&1; then
+  "${server[@]}" --bind-address=127.0.0.1 --port=13306 --skip-name-resolve
+fi
+"${client[@]}" salegent <backend/sql/001_catalog.sql
+if [[ $("${client[@]}" salegent -Nse 'SELECT COUNT(*) FROM spec_template') == 0 ]]; then
+  python3 scripts/data/seed_catalog.py | "${client[@]}" salegent
+fi
+"${client[@]}" salegent -e 'SELECT @@port AS port, (SELECT COUNT(*) FROM product) AS models, COUNT(*) AS configurations, SUM(on_hand > reserved) AS in_stock FROM inventory'
+
+# 仅为本地价格管理实例授予所需的列更新权限。原只读账号继续保留。
+"${client[@]}" salegent <backend/sql/002_price_history.sql
+if [[ ! -s "$dir/editor" ]]; then openssl rand -hex 24 > "$dir/editor"; fi
+editor=$(cat "$dir/editor")
+[[ "$editor" =~ ^[a-f0-9]{48}$ ]] || exit 1
+"${client[@]}" salegent <<SQL
+CREATE USER IF NOT EXISTS 'catalog_editor'@'127.0.0.1' IDENTIFIED BY '$editor';
+GRANT SELECT ON salegent.* TO 'catalog_editor'@'127.0.0.1';
+GRANT UPDATE(price_fen, quote_version) ON salegent.sku_price TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.price_history TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/003_listing.sql
+"${client[@]}" salegent <<SQL
+GRANT UPDATE(status, listing_version) ON salegent.product TO 'catalog_editor'@'127.0.0.1';
+GRANT UPDATE(status, listing_version) ON salegent.product_sku TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.listing_history TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/004_product_edit.sql
+"${client[@]}" salegent <<SQL
+GRANT INSERT, UPDATE(name, brand, images, content_version) ON salegent.product TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT, UPDATE(attributes) ON salegent.product_sku TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.sku_price TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.inventory TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.product_image TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/005_customer.sql
+"${client[@]}" salegent -e "GRANT INSERT(username, password_hash) ON salegent.customer TO 'catalog_editor'@'127.0.0.1'"
+
+"${client[@]}" salegent <backend/sql/006_revoked_token.sql
+"${client[@]}" salegent -e "GRANT INSERT, DELETE ON salegent.revoked_customer_token TO 'catalog_editor'@'127.0.0.1'"
+if [[ ! -s "$dir/jwt-key" ]]; then openssl rand -base64 32 > "$dir/jwt-key"; fi
+
+"${client[@]}" salegent <backend/sql/007_cart.sql
+"${client[@]}" salegent -e "GRANT INSERT, UPDATE(quantity), DELETE ON salegent.cart_item TO 'catalog_editor'@'127.0.0.1'"
+
+"${client[@]}" salegent <backend/sql/008_order.sql
+"${client[@]}" salegent <<SQL
+GRANT INSERT, DELETE ON salegent.checkout_proposal TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT, UPDATE(status, close_reason) ON salegent.sale_order TO 'catalog_editor'@'127.0.0.1';
+GRANT UPDATE(reserved) ON salegent.inventory TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/009_payment.sql
+"${client[@]}" salegent <<SQL
+GRANT INSERT, UPDATE(status,transaction_id,check_at) ON salegent.payment_attempt TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT, UPDATE(status,transaction_id) ON salegent.mock_payment TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/010_gateway.sql
+if [[ ! -s "$dir/gateway-key" ]]; then openssl rand -hex 32 > "$dir/gateway-key"; fi
+
+"${client[@]}" salegent <backend/sql/011_shipment.sql
+"${client[@]}" salegent <<SQL
+GRANT INSERT, UPDATE ON salegent.shipment TO 'catalog_editor'@'127.0.0.1';
+GRANT UPDATE(on_hand) ON salegent.inventory TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/012_refund.sql
+"${client[@]}" salegent -e "GRANT INSERT, UPDATE(status,return_no,receipt,check_at) ON salegent.refund_case TO 'catalog_editor'@'127.0.0.1'"
+
+"${client[@]}" salegent <backend/sql/016_exchange.sql
+"${client[@]}" salegent -e "GRANT INSERT, UPDATE ON salegent.exchange_detail TO 'catalog_editor'@'127.0.0.1'"
+"${client[@]}" salegent <backend/sql/013_employee.sql
+"${client[@]}" salegent -e "GRANT INSERT, UPDATE(role,enabled,token_version,password_hash) ON salegent.employee TO 'catalog_editor'@'127.0.0.1'"
+if [[ $("${client[@]}" salegent -Nse 'SELECT COUNT(*) FROM employee') == 0 ]]; then
+  python3 scripts/data/seed_employees.py | "${client[@]}" salegent
+fi
+
+"${client[@]}" salegent <backend/sql/014_payment_inquiry.sql
+"${client[@]}" salegent -e "GRANT INSERT, UPDATE(reply,replied_at,employee_id) ON salegent.payment_inquiry TO 'catalog_editor'@'127.0.0.1'"
+
+"${client[@]}" salegent <backend/sql/015_middleware.sql
+"${client[@]}" salegent <<SQL
+GRANT UPDATE(generation) ON salegent.catalog_generation TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT, UPDATE ON salegent.expiry_outbox TO 'catalog_editor'@'127.0.0.1';
+SQL
+
+# 独立库与最小权限账号。商城用户不能读取轨迹库，承运方不能访问订单表。
+if [[ ! -s "$dir/tracking-key" ]]; then openssl rand -hex 32 > "$dir/tracking-key"; fi
+if [[ ! -s "$dir/tracking-password" ]]; then openssl rand -hex 24 > "$dir/tracking-password"; fi
+"${client[@]}" -e 'CREATE DATABASE IF NOT EXISTS salegent_tracking'
+"${client[@]}" salegent_tracking <backend/salegent-tracking/schema.sql
+"${client[@]}" <<SQL
+CREATE USER IF NOT EXISTS 'tracking_app'@'127.0.0.1' IDENTIFIED BY '$(cat "$dir/tracking-password")';
+GRANT SELECT, INSERT, UPDATE ON salegent_tracking.carrier_track TO 'tracking_app'@'127.0.0.1';
+SQL
+
+"${client[@]}" salegent <backend/sql/017_product_attributes.sql
+"${client[@]}" salegent <backend/sql/018_capacity_attribute.sql
+"${client[@]}" salegent <<SQL
+GRANT INSERT ON salegent.spec_template TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.category TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.attribute_definition TO 'catalog_editor'@'127.0.0.1';
+GRANT INSERT ON salegent.product_type_attribute TO 'catalog_editor'@'127.0.0.1';
+SQL

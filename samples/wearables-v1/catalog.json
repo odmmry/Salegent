@@ -1,0 +1,44 @@
+{
+  "type": {
+    "id": "smart_watch", "label": "智能手表",
+    "fields": [
+      {"key":"watch_finish","label":"款式","dataType":"STRING","required":true,"filterable":true},
+      {"key":"case_weight_g","label":"表体重量（约，不含表带）","dataType":"NUMBER","unit":"g","required":true,"filterable":true},
+      {"key":"screen_size","required":true,"filterable":true},
+      {"key":"typical_days","label":"常规使用续航可达","dataType":"INTEGER","unit":"天","required":true,"filterable":true},
+      {"key":"aod_days","label":"常亮显示续航可达","dataType":"INTEGER","unit":"天","required":true,"filterable":true},
+      {"key":"heart_rate","label":"光学心率监测","dataType":"BOOLEAN","required":true,"filterable":true},
+      {"key":"strap_material","label":"表带材质","dataType":"ENUM","options":["氟橡胶","尼龙"],"required":true,"filterable":true},
+      {"key":"wrist_min_mm","label":"适配腕围下限","dataType":"INTEGER","unit":"mm","required":true,"filterable":true},
+      {"key":"wrist_max_mm","label":"适配腕围上限","dataType":"INTEGER","unit":"mm","required":true,"filterable":true},
+      {"key":"android_min","label":"配对最低 Android 主版本","dataType":"INTEGER","required":true,"filterable":true},
+      {"key":"ios_min","label":"配对最低 iOS 主版本","dataType":"INTEGER","required":true,"filterable":true}
+    ]
+  },
+  "models":[
+    {
+      "spuId":"HW-FIT4","name":"HUAWEI WATCH FIT 4","slug":"watch-fit4",
+      "common":{"case_weight_g":27,"screen_size":1.82,"typical_days":7,"aod_days":4,"heart_rate":true,"android_min":8,"ios_min":13},
+      "variants":[
+        {"skuId":"HW-FIT4-PURPLE","image":"specs/purple.png","price":"749","stock":"8","attributes":{"watch_finish":"风信紫","strap_material":"氟橡胶","wrist_min_mm":120,"wrist_max_mm":190}},
+        {"skuId":"HW-FIT4-SILVER","image":"specs/grey.png","price":"799","stock":"5","attributes":{"watch_finish":"幻影银","strap_material":"尼龙","wrist_min_mm":130,"wrist_max_mm":210}}
+      ]
+    },
+    {
+      "spuId":"HW-FIT4-PRO","name":"HUAWEI WATCH FIT 4 Pro","slug":"watch-fit4-pro",
+      "common":{"case_weight_g":30.4,"screen_size":1.82,"typical_days":7,"aod_days":4,"heart_rate":true,"android_min":8,"ios_min":13,"strap_material":"氟橡胶","wrist_min_mm":130,"wrist_max_mm":210},
+      "variants":[
+        {"skuId":"HW-FIT4-PRO-BLACK","image":"specs/black.png","price":"1099","stock":"6","attributes":{"watch_finish":"曜石黑"}},
+        {"skuId":"HW-FIT4-PRO-BLUE","image":"specs/blue.png","price":"1099","stock":"0","attributes":{"watch_finish":"海岛蓝"}}
+      ]
+    },
+    {
+      "spuId":"HW-GT6","name":"HUAWEI WATCH GT 6","slug":"watch-gt6",
+      "common":{"heart_rate":true,"android_min":9,"ios_min":13,"strap_material":"氟橡胶"},
+      "variants":[
+        {"skuId":"HW-GT6-41","image":"list/41-black.png","price":"1399","stock":"4","attributes":{"watch_finish":"41 mm 魅影黑","case_weight_g":37.5,"screen_size":1.32,"typical_days":7,"aod_days":5,"wrist_min_mm":120,"wrist_max_mm":190}},
+        {"skuId":"HW-GT6-46","image":"list/46-black.png","price":"1499","stock":"7","attributes":{"watch_finish":"46 mm 雅丹黑","case_weight_g":51.3,"screen_size":1.47,"typical_days":12,"aod_days":7,"wrist_min_mm":140,"wrist_max_mm":210}}
+      ]
+    }
+  ]
+}

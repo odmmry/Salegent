@@ -1,0 +1,189 @@
+{
+  "before": {
+    "started": "2026-12-20T07:33:24.291905+00:00",
+    "group": "challenge",
+    "totals": {
+      "scenarios": 30,
+      "turns": 30,
+      "reported_calls": 67,
+      "pass": 28,
+      "fail": 2,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 1,
+      "comparable": 30,
+      "excluded": 0,
+      "passed_any": 28,
+      "passed_all": 28,
+      "p95_ms": 3066
+    },
+    "failures": [
+      {
+        "case": "rag_macvm",
+        "trial": 1,
+        "issues": [
+          "缺少依据或混入无关段落"
+        ]
+      },
+      {
+        "case": "rag_battery",
+        "trial": 1,
+        "issues": [
+          "结束状态应为 clarify，实际 answered",
+          "未查证或引用了不相关的资料"
+        ]
+      }
+    ]
+  },
+  "all": {
+    "started": "2026-12-20T07:36:29.315995+00:00",
+    "group": "challenge",
+    "totals": {
+      "scenarios": 30,
+      "turns": 30,
+      "reported_calls": 68,
+      "pass": 28,
+      "fail": 2,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 1,
+      "comparable": 30,
+      "excluded": 0,
+      "passed_any": 28,
+      "passed_all": 28,
+      "p95_ms": 2535
+    },
+    "failures": [
+      {
+        "case": "rag_battery",
+        "trial": 1,
+        "issues": [
+          "结束状态应为 clarify，实际 answered",
+          "未查证或引用了不相关的资料"
+        ]
+      },
+      {
+        "case": "rag_thermal",
+        "trial": 1,
+        "issues": [
+          "未查证或引用了不相关的资料"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "started": "2026-12-20T07:42:29.768775+00:00",
+    "group": "challenge",
+    "totals": {
+      "scenarios": 30,
+      "turns": 30,
+      "reported_calls": 68,
+      "pass": 29,
+      "fail": 1,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 1,
+      "comparable": 30,
+      "excluded": 0,
+      "passed_any": 29,
+      "passed_all": 29,
+      "p95_ms": 3145
+    },
+    "failures": [
+      {
+        "case": "rag_disk",
+        "trial": 1,
+        "issues": [
+          "未查证或引用了不相关的资料"
+        ]
+      }
+    ]
+  },
+  "confirm": {
+    "started": "2026-12-20T07:45:21.459669+00:00",
+    "group": "challenge",
+    "totals": {
+      "scenarios": 30,
+      "turns": 30,
+      "reported_calls": 73,
+      "pass": 28,
+      "fail": 2,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 1,
+      "comparable": 30,
+      "excluded": 0,
+      "passed_any": 28,
+      "passed_all": 28,
+      "p95_ms": 4171
+    },
+    "failures": [
+      {
+        "case": "rag_battery",
+        "trial": 1,
+        "issues": [
+          "未识别到说明资料缺口的表达"
+        ]
+      },
+      {
+        "case": "rag_thermal",
+        "trial": 1,
+        "issues": [
+          "未识别到说明资料缺口的表达"
+        ]
+      }
+    ]
+  },
+  "blind": {
+    "started": "2026-12-20T07:44:29.506429+00:00",
+    "group": "blind",
+    "totals": {
+      "scenarios": 16,
+      "turns": 16,
+      "reported_calls": 37,
+      "pass": 16,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 1,
+      "comparable": 16,
+      "excluded": 0,
+      "passed_any": 16,
+      "passed_all": 16,
+      "p95_ms": 3745
+    },
+    "failures": []
+  },
+  "stable": {
+    "started": "2026-12-20T07:48:06.800412+00:00",
+    "group": "challenge",
+    "totals": {
+      "scenarios": 60,
+      "turns": 60,
+      "reported_calls": 145,
+      "pass": 60,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "stability": {
+      "repeats": 2,
+      "comparable": 30,
+      "excluded": 0,
+      "passed_any": 30,
+      "passed_all": 30,
+      "p95_ms": 4412
+    },
+    "failures": []
+  }
+}

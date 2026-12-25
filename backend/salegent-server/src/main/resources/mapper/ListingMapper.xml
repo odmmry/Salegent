@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.ListingMapper">
+    <!-- 整款开关只改父记录，避免覆盖子配置独立停售的决定。 -->
+    <update id="updateSpu">
+        UPDATE product SET status = #{status}, listing_version = listing_version + 1
+        WHERE spu_id = #{id} AND listing_version = #{version} AND status != #{status}
+    </update>
+    <update id="updateSku">
+        UPDATE product_sku SET status = #{status}, listing_version = listing_version + 1
+        WHERE sku_id = #{id} AND listing_version = #{version} AND status != #{status}
+    </update>
+    <insert id="insertHistory">
+        INSERT INTO listing_history(target_type,target_id,listing_version,old_status,new_status)
+        VALUES (#{type}, #{id}, #{version} + 1, 1 - #{status}, #{status})
+    </insert>
+</mapper>

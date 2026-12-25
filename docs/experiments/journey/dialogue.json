@@ -1,0 +1,76 @@
+{
+  "started": "2026-12-20T06:39:35.406726+00:00",
+  "jobs": 2,
+  "totals": {
+    "scenarios": 142,
+    "turns": 208,
+    "reported_calls": 395,
+    "pass": 142,
+    "fail": 0,
+    "blocked": 0,
+    "error": 0
+  },
+  "groups": {
+    "base": {
+      "scenarios": 14,
+      "turns": 28,
+      "reported_calls": 46,
+      "pass": 14,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "customers": {
+      "scenarios": 38,
+      "turns": 60,
+      "reported_calls": 111,
+      "pass": 38,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "knowledge": {
+      "scenarios": 56,
+      "turns": 70,
+      "reported_calls": 139,
+      "pass": 56,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "guides": {
+      "scenarios": 22,
+      "turns": 36,
+      "reported_calls": 77,
+      "pass": 22,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "journeys": {
+      "scenarios": 12,
+      "turns": 14,
+      "reported_calls": 22,
+      "pass": 12,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    }
+  },
+  "stability": {
+    "repeats": 2,
+    "comparable": 71,
+    "excluded": 0,
+    "passed_any": 71,
+    "passed_all": 71,
+    "p95_ms": 3526
+  },
+  "p50_ms": 1760,
+  "usage": {
+    "turns_with_usage": 208,
+    "measured_turns": 208,
+    "retries_seen": 1,
+    "median_reported_tokens": 9226.0
+  },
+  "failures": []
+}

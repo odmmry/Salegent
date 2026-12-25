@@ -1,0 +1,19 @@
+#!/bin/bash
+# 本地回归检查，任何一步失败即停止。
+set -eu
+cd "$(dirname "$0")/.."
+scripts/maven -q test
+if [[ "${1:-}" == "--mysql" ]]; then
+  scripts/mysql-local start
+  export SALEGENT_GATEWAY_KEY="$(cat .tools/db/gateway-key)"
+  export SALEGENT_GATEWAY_WORKER=false
+  export SALEGENT_JWT_KEY="${SALEGENT_JWT_KEY:-$(cat .tools/db/jwt-key)}"
+  SPRING_DATASOURCE_USERNAME=catalog_editor \
+    SALEGENT_DB_PASSWORD="$(cat .tools/db/editor)" SPRING_PROFILES_ACTIVE=mysql \
+    scripts/maven -q -Dtest=ProductControllerTest,PriceAdminIT,ListingAdminIT,ProductEditIT,CustomerIT,CartIT,OrderIT,PaymentIT -Dsurefire.failIfNoSpecifiedTests=false test
+fi
+(cd agent && uv run --frozen python -m pytest -q)
+agent/.venv/bin/python -m pytest -q monitoring evaluation
+python3 samples/selection-v1/check_samples.py
+python3 samples/compatibility-v1/check.py
+(cd frontend && npm run build)

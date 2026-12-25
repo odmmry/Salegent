@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+tools="$PWD/.tools"
+if [[ -d "$tools/amazon-corretto-21.jdk" ]]; then
+  export JAVA_HOME="$tools/amazon-corretto-21.jdk/Contents/Home"
+fi
+export PATH="$tools/apache-maven-3.9.11/bin:$PATH"
+cd backend
+exec mvn "$@"

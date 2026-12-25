@@ -1,0 +1,84 @@
+{
+  "scope": "synthetic read executor only",
+  "delay_ms": {
+    "delivery": 40,
+    "eligibility": 60,
+    "refunds": 50,
+    "cart": 30
+  },
+  "equal_pairs": 20,
+  "serial": {
+    "median_ms": 184.7,
+    "p95_ms": 185.19
+  },
+  "parallel": {
+    "median_ms": 61.34,
+    "p95_ms": 61.79
+  },
+  "median_reduction_pct": 66.8,
+  "schemas": {
+    "guest": {
+      "names": [
+        "check_software",
+        "update_needs",
+        "catalog",
+        "request_login",
+        "search_guide"
+      ],
+      "count": 5,
+      "estimated_tokens": 5820
+    },
+    "signed": {
+      "names": [
+        "list_my_orders",
+        "find_purchases",
+        "check_software",
+        "update_needs",
+        "catalog",
+        "service",
+        "search_guide"
+      ],
+      "count": 7,
+      "estimated_tokens": 7065
+    },
+    "order": {
+      "names": [
+        "list_my_orders",
+        "get_fulfillment",
+        "inspect_order",
+        "review_cancel",
+        "list_payment_records",
+        "query_payment_status",
+        "find_purchases",
+        "check_refund",
+        "check_software",
+        "update_needs",
+        "catalog",
+        "service",
+        "search_guide"
+      ],
+      "count": 13,
+      "estimated_tokens": 8412
+    },
+    "retry": {
+      "names": [
+        "list_my_orders",
+        "get_fulfillment",
+        "inspect_order",
+        "retry_order_checks",
+        "review_cancel",
+        "list_payment_records",
+        "query_payment_status",
+        "find_purchases",
+        "check_refund",
+        "check_software",
+        "update_needs",
+        "catalog",
+        "service",
+        "search_guide"
+      ],
+      "count": 14,
+      "estimated_tokens": 8571
+    }
+  }
+}

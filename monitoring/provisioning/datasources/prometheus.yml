@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Salegent
+    type: prometheus
+    uid: salegent-prom
+    access: proxy
+    url: http://127.0.0.1:19090
+    isDefault: true
+    jsonData: {timeInterval: 5s}

@@ -1,0 +1,72 @@
+package com.salegent.controller;
+
+import com.salegent.service.*;
+import com.salegent.dto.CustomerLoginDTO;
+import com.salegent.vo.OrderVO;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** 使用事务回滚测试商品、账号和订单数据。 */
+@SpringBootTest
+@Transactional(isolation = Isolation.READ_COMMITTED)
+class OrderIT {
+    @Autowired CustomerService customers;
+    @Autowired CartService cart;
+    @Autowired OrderService orders;
+    @Autowired JdbcTemplate jdbc;
+
+    private long buyer(String name) {
+        CustomerLoginDTO form = new CustomerLoginDTO();
+        form.setUsername(name);
+        form.setPassword("order-test-only");
+        return customers.register(form).id();
+    }
+
+    private int reserved() {
+        return jdbc.queryForObject("SELECT reserved FROM inventory WHERE sku_id='SP-AIR13-1'", Integer.class);
+    }
+
+    @Test
+    void confirmAndCancelOnce() {
+        long owner = buyer("order_test_a");
+        cart.add(owner,"SP-AIR13-1");
+        int before = reserved();
+        OrderVO draft = orders.preview(owner);
+        assertEquals(before, reserved());
+        OrderVO order = orders.confirm(owner, draft.proposalId());
+        assertEquals(order, orders.confirm(owner, draft.proposalId()));
+        assertEquals(0, cart.list(owner).count());
+        assertEquals(before + 1, reserved());
+        assertEquals(order, orders.close(owner, order.orderId(), true));
+        OrderVO closed = orders.close(owner, order.orderId(), false);
+        assertEquals("CLOSED", closed.status());
+        assertEquals(closed, orders.close(owner, order.orderId(), false));
+        assertEquals(closed, orders.confirm(owner, draft.proposalId()));
+        assertEquals(before, reserved());
+    }
+
+    @Test
+    void rejectChangedPriceAndOtherCustomer() {
+        long owner = buyer("order_test_b");
+        long other = buyer("order_test_c");
+        cart.add(owner,"SP-AIR13-1");
+        OrderVO draft = orders.preview(owner);
+        assertTrue(orders.history(other).isEmpty());
+        assertThrows(ResponseStatusException.class, () -> orders.confirm(other, draft.proposalId()));
+        jdbc.update("UPDATE sku_price SET price_fen=price_fen+1 WHERE sku_id='SP-AIR13-1'");
+        // 清除本测试事务内的 MyBatis 缓存，模拟下一次 HTTP 请求。
+        session.clearCache();
+        assertThrows(ResponseStatusException.class, () -> orders.confirm(owner, draft.proposalId()));
+        assertEquals(1, cart.list(owner).count());
+        assertTrue(orders.history(owner).isEmpty());
+    }
+
+    @Autowired org.apache.ibatis.session.SqlSession session;
+}

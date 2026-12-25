@@ -1,0 +1,18 @@
+#!/bin/bash
+# 显式准备本地中文检索模型。应用启动和处理用户请求时不会下载模型。
+set -eu
+cd "$(dirname "$0")/.."
+dir=.tools/models/bge-small-zh-v1.5
+mkdir -p "$dir"
+base=https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781
+tmp=$(mktemp -d "$dir/.download.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+fetch_verified() {
+  local target="${1##*/}"
+  if [ -f "$dir/$target" ] && echo "$2  $dir/$target" | shasum -a 256 -c -; then return; fi
+  curl --fail --location --max-time 180 --retry 2 "$base/$1" -o "$tmp/$target"
+  echo "$2  $tmp/$target" | shasum -a 256 -c -
+  mv "$tmp/$target" "$dir/$target"
+}
+fetch_verified tokenizer.json 48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26
+fetch_verified onnx/model_quantized.onnx 15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.CartMapper">
+    <!-- 同一用户多次添加同一配置时由数据库累加。并发请求按该行的写锁顺序执行。 -->
+    <insert id="add">
+        INSERT INTO cart_item(customer_id, sku_id, quantity)
+        SELECT #{customerId}, sku_id, 1 FROM product_sku WHERE sku_id = #{skuId}
+        ON DUPLICATE KEY UPDATE quantity = quantity + 1
+    </insert>
+    <update id="subtract">
+        UPDATE cart_item SET quantity = quantity - 1
+        WHERE customer_id = #{customerId} AND sku_id = #{skuId} AND quantity > 1
+    </update>
+    <delete id="remove">
+        DELETE FROM cart_item WHERE customer_id = #{customerId} AND sku_id = #{skuId}
+    </delete>
+    <!-- 保留下架行以便顾客移除。只读取当前用户所选的配置。 -->
+    <select id="list" resultType="CartRow">
+        SELECT i.sku_id, i.quantity, p.name, p.images->>'$[0]' AS image,
+               CAST(s.attributes AS CHAR) AS attributes, CAST(t.fields AS CHAR) AS fields,
+               (p.status = 1 AND s.status = 1) AS listed, v.on_hand - v.reserved AS available,
+               q.price_fen + q.shipping_fen AS unit_fen
+        FROM cart_item i JOIN product_sku s ON i.sku_id = s.sku_id
+        JOIN product p ON s.spu_id = p.spu_id
+        JOIN category c ON c.category_id = p.category_id
+        JOIN product_type_fields t ON t.template_id = c.template_id
+        JOIN sku_price q ON q.sku_id = i.sku_id
+        JOIN inventory v ON v.sku_id = i.sku_id
+        WHERE i.customer_id = #{customerId} ORDER BY i.added_at DESC, i.sku_id
+    </select>
+</mapper>

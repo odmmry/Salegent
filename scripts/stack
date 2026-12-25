@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+stack_compose() { docker compose --env-file .tools/stack/local.env -f infra/stack/compose.yaml "$@"; }
+if [[ "${1:-up}" != up || $# -gt 1 ]]; then stack_compose "$@"; exit; fi
+scripts/fetch-embeddings
+scripts/maven -q package -DskipTests
+(cd frontend
+ if [[ ! -x node_modules/.bin/vite || package-lock.json -nt node_modules/.package-lock.json ]]; then npm ci; fi
+ npm run build)
+(cd agent && uv export --no-dev --frozen --no-emit-project --no-header > ../.tools/stack-deps.txt)
+python3 scripts/data/stack_seed.py
+stack_compose build
+# 已有 MySQL 数据卷不会重跑首次初始化脚本，启动新版商城前同样应用幂等迁移。
+stack_compose up -d --wait mysql
+stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/017_product_attributes.sql
+stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/018_capacity_attribute.sql
+stack_compose up -d
+for i in {1..90}; do
+  if curl -fsS "http://127.0.0.1:${SALEGENT_WEB_PORT:-15173}/api/user/product/storefront" >/dev/null 2>&1; then
+    echo "Salegent http://127.0.0.1:${SALEGENT_WEB_PORT:-15173}/"
+    exit 0
+  fi
+  sleep 1
+done
+stack_compose ps
+exit 1

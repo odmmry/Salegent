@@ -1,0 +1,48 @@
+# 仅供本机隔离实验。两个进程执行工作区的同一份 Agent 代码，共享独立卷。
+x-agent: &agent
+  image: salegent-agent:local
+  pull_policy: never
+  command: [python, -m, uvicorn, app.main:app, --host, 0.0.0.0, --port, "18081"]
+  environment:
+    OPENAI_BASE_URL: http://model:8000/v1
+    OPENAI_API_KEY: local-test-only
+    OPENAI_MODEL_ID: simulated
+    SALEGENT_REDIS_ENABLED: ${LAB_REDIS:-true}
+    SALEGENT_REDIS_HOST: redis
+    SALEGENT_REDIS_PORT: "6379"
+    SALEGENT_REDIS_PASSWORD: isolated-test
+  volumes:
+    - ../../agent/app:/srv/agent/app:ro
+    - ../../samples:/srv/samples:ro
+    - chats:/srv/.tools/chat
+  networks: [isolated]
+
+services:
+  agent-a: *agent
+  agent-b: *agent
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --requirepass, isolated-test, --save, "", --appendonly, "no"]
+    environment:
+      REDISCLI_AUTH: isolated-test
+    networks: [isolated]
+  model:
+    image: salegent-agent:local
+    pull_policy: never
+    command: [python, -m, uvicorn, fixture:app, --app-dir, /lab, --host, 0.0.0.0, --port, "8000"]
+    volumes:
+      - ./fixture.py:/lab/fixture.py:ro
+      - chats:/data:ro
+    networks: [isolated]
+  proxy:
+    image: nginx:alpine
+    depends_on: [model, agent-a, agent-b]
+    ports: ["127.0.0.1::80"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    networks: [isolated, default]
+
+volumes:
+  chats:
+networks:
+  isolated:
+    internal: true

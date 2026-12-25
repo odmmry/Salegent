@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.PriceMapper">
+    <sql id="priceView">
+        SELECT s.sku_id, p.spu_id, p.status AS spu_status, s.status AS sku_status,
+               p.listing_version AS spu_version, s.listing_version AS sku_version,
+               p.name, p.brand, q.price_fen, q.shipping_fen, q.quote_version,
+               i.on_hand - i.reserved AS available
+        FROM product_sku s
+        JOIN product p ON p.spu_id = s.spu_id
+        JOIN sku_price q ON q.sku_id = s.sku_id
+        JOIN inventory i ON i.sku_id = s.sku_id
+    </sql>
+
+    <select id="list" resultType="com.salegent.vo.PriceVO">
+        <include refid="priceView"/>
+        ORDER BY p.sort_order, s.sort_order, s.sku_id
+    </select>
+
+    <select id="getById" resultType="com.salegent.vo.PriceVO">
+        <include refid="priceView"/>
+        WHERE s.sku_id = #{skuId}
+    </select>
+
+    <!-- 乐观锁。即使两个请求同时读到旧价格，也只允许一个提交。 -->
+    <update id="updatePrice">
+        UPDATE sku_price
+        SET price_fen = #{priceFen}, quote_version = quote_version + 1
+        WHERE sku_id = #{skuId} AND quote_version = #{version}
+    </update>
+
+    <insert id="insertHistory">
+        INSERT INTO price_history (sku_id, quote_version, old_price_fen, new_price_fen)
+        VALUES (#{before.skuId}, #{before.quoteVersion} + 1, #{before.priceFen}, #{priceFen})
+    </insert>
+</mapper>

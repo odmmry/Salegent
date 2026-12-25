@@ -1,0 +1,27 @@
+{
+  "synthetic": 10000,
+  "available": 10018,
+  "pages": 79,
+  "workers": 4,
+  "product/storefront": {
+    "requests": 96,
+    "bytes": 1716179,
+    "p50_ms": 126.77,
+    "p95_ms": 279.52,
+    "requests_per_second": 24.0
+  },
+  "product/candidates": {
+    "requests": 96,
+    "bytes": 23628,
+    "p50_ms": 6.44,
+    "p95_ms": 10.06,
+    "requests_per_second": 563.3
+  },
+  "product/candidates?ids=ZZ-10000": {
+    "requests": 96,
+    "bytes": 503,
+    "p50_ms": 4.68,
+    "p95_ms": 8.2,
+    "requests_per_second": 769.1
+  }
+}

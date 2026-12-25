@@ -1,0 +1,377 @@
+[
+  {
+    "product": "Unreal Engine",
+    "release": "5.6",
+    "platform": "windows",
+    "reviewed": "2026-12-20",
+    "title": "Epic · UE 5.6 Windows 开发配置与渲染功能",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.6",
+    "sections": [
+      [
+        "ue_win_os",
+        "Windows 版本与位数",
+        "UE 5.6 在 Windows 上开发可用 Windows 11。推荐的 64 位 Windows 10 包括 1909 修订号至少 .1350，或 2004、20H2 修订号至少 .789。UE5 已移除 32 位平台支持。"
+      ],
+      [
+        "ue_win_cpu",
+        "开发处理器与本地源码编译",
+        "UE 5.6 的 Windows 开发推荐 2.5 GHz 或以上的 Intel 或 AMD 四核处理器。不使用分布式构建、经常本地编译引擎源码时，Epic 建议从 12 到 16 核考虑。"
+      ],
+      [
+        "ue_win_ram",
+        "推荐主机内存",
+        "UE 5.6 的 Windows 开发推荐 32 GB 运行内存。具体工程的资源规模仍会影响用量。"
+      ],
+      [
+        "ue_win_gpu",
+        "显存与图形接口",
+        "UE 5.6 在 Windows 上开发推荐至少 8 GB 显存、支持 DirectX 11 或 12 的显卡及最新稳定驱动。一般开发配置不能保证所有高级渲染功能可用。"
+      ],
+      [
+        "ue_win_ide",
+        "Windows 编程工具",
+        "UE 5.6 在 Windows 上编程开发推荐 Visual Studio 2022，也支持 VS Code 和 Rider。"
+      ],
+      [
+        "ue_win_redist",
+        "运行库与安装途径",
+        "通过 Epic Games Launcher 安装 UE 5.6 会自动安装运行所需依赖。Windows 源码构建可能需要手动运行 Engine/Extras/Redist/en-us 下的安装程序，包括 VC++ 2015–2022 运行库。"
+      ],
+      [
+        "ue_win_lumen",
+        "Lumen、MegaLights 与硬件光追",
+        "UE 5.6 的 Windows 版 Lumen 与 MegaLights 需要 Windows 10 1909.1350 或更新、DirectX 12 和启用 SM6。显卡范围包括 AMD RX 6000、Intel Arc A 或 NVIDIA RTX 2000 系列及更新型号。"
+      ],
+      [
+        "ue_win_nanite",
+        "Nanite 与虚拟阴影贴图",
+        "UE 5.6 在 Windows 上启用 Nanite 或虚拟阴影贴图，需核对系统版本、最新驱动和 SM6。图形接口要求 DX12 支持 SM 6.6 原子操作，或 Vulkan 支持 VK_KHR_shader_atomic_int64。"
+      ],
+      [
+        "ue_win_tsr",
+        "TSR 时间超分辨率",
+        "UE 5.6 在 Windows 上使用 TSR 可从 Shader Model 5 显卡起步，但单个着色器 8 个 UAV 的限制可能影响性能。"
+      ]
+    ]
+  },
+  {
+    "product": "Unreal Engine",
+    "release": "5.6",
+    "platform": "mac",
+    "reviewed": "2026-12-20",
+    "title": "Epic · UE 5.6 macOS 开发条件与功能限制",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.6",
+    "sections": [
+      [
+        "ue_mac_os",
+        "macOS 系统要求",
+        "UE 5.6 在 Mac 上最低要求 macOS Sonoma 14.0，建议使用 Sonoma 14 的最新更新。"
+      ],
+      [
+        "ue_mac_ide",
+        "Xcode 开发版本",
+        "UE 5.6 在 Mac 上开发最低要求 Xcode 15.2，推荐 15.4 或更新版本。"
+      ],
+      [
+        "ue_mac_ram",
+        "Mac 最低内存和建议内存",
+        "UE 5.6 在 Mac 上最低要求 16 GB 内存，推荐 32 GB 以上。"
+      ],
+      [
+        "ue_mac_chip",
+        "Apple 芯片与 Metal",
+        "UE 5.6 在 Mac 上推荐 Apple M3，最低芯片为 M1 或 M2，取决于需要的渲染功能。显卡需兼容 Metal 1.2。"
+      ],
+      [
+        "ue_mac_lumen",
+        "Lumen 光照、反射和 MegaLights",
+        "按 Epic 的 UE 5.6 Mac 要求，Apple 芯片 M1 起可用 Lumen 软件光追。硬件光追和 MegaLights 从 M2 起为实验性支持，不能承诺生产项目稳定可用。"
+      ],
+      [
+        "ue_mac_nanite",
+        "Nanite 与虚拟阴影贴图",
+        "UE 5.6 在 Mac 上的 Nanite 和虚拟阴影贴图从 Apple M2 起提供 Beta 支持。M1 不在标注范围内。"
+      ],
+      [
+        "ue_mac_tsr",
+        "TSR 时间超分辨率",
+        "Epic 的 UE 5.6 Mac 说明列出 Apple M1 及更新芯片可以使用 TSR，启用会产生运行开销。"
+      ]
+    ]
+  },
+  {
+    "product": "Unreal Engine",
+    "release": "5.5",
+    "platform": "mac",
+    "reviewed": "2026-12-20",
+    "title": "Epic · macOS 开发版本历史中 UE 5.5 的条目",
+    "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine?application_version=5.6",
+    "sections": [
+      [
+        "ue55_mac_os",
+        "UE 5.5 系统版本历史",
+        "Epic 版本历史中，UE 5.5 在 Mac 上最低要求 macOS Ventura 13.5，推荐 Ventura 13 的最新更新。"
+      ],
+      [
+        "ue55_mac_ide",
+        "UE 5.5 编程工具版本历史",
+        "Epic 版本历史中，UE 5.5 在 Mac 上最低要求 Xcode 15.2，推荐 15.4 或更新版本。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.0",
+    "platform": "all",
+    "reviewed": "2026-12-20",
+    "title": "Unity 6.0 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity_ram",
+        "编辑器主机内存",
+        "Unity 6.0 桌面编辑器建议至少 8 GB 内存。大型或复杂工程需要更多内存，该数值不保证项目能流畅运行。"
+      ],
+      [
+        "unity_io",
+        "构建时的磁盘读写",
+        "Unity 6.0 构建项目会频繁读写小文件，建议选用 IOPS 较高的磁盘。此建议没有给出固定的安装空间门槛。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.0",
+    "platform": "windows",
+    "reviewed": "2026-12-20",
+    "title": "Unity 6.0 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity_win_os",
+        "Windows x64 和 Arm64",
+        "Unity 6.0 编辑器在 x64 上要求 Windows 10 21H1（19043）或更新，在 Arm64 上要求 Windows 11 21H2（22000）或更新。"
+      ],
+      [
+        "unity_win_gpu",
+        "Windows 图形 API",
+        "Unity 6.0 的 Windows 编辑器列出 DX10、DX11、DX12 或 Vulkan 图形支持，需要厂商支持的驱动。Windows on Arm 不支持 Vulkan。"
+      ],
+      [
+        "unity_win_arm",
+        "Windows on Arm 的烘焙与二进制依赖",
+        "Unity 6.0 在 Windows on Arm 上只支持 GPU 光照贴图烘焙。第三方二进制依赖若没有原生 Arm 支持，相关包不受官方支持，模拟运行也无法保证兼容。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.0",
+    "platform": "mac",
+    "reviewed": "2026-12-20",
+    "title": "Unity 6.0 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity_mac_os",
+        "macOS 与 Rosetta",
+        "Unity 6.0 编辑器要求 macOS Big Sur 11 或以上。Intel 需支持 SSE2，Apple 芯片从 M1 起。Apple 芯片设备上即使用原生编辑器，文档也要求安装 Rosetta 2。"
+      ],
+      [
+        "unity_mac_bake",
+        "Apple 芯片光照烘焙",
+        "Unity 6.0 在 Apple 芯片设备上只支持 GPU 光照贴图烘焙，不支持 CPU 烘焙。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.0",
+    "platform": "linux",
+    "reviewed": "2026-12-20",
+    "title": "Unity 6.0 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity_linux_os",
+        "Ubuntu 系统与桌面环境",
+        "Unity 6.0 Linux 编辑器列出 Ubuntu 22.04、24.04，要求 x64 处理器支持 SSE2，桌面环境为 GNOME 搭配 X11 或 Wayland。"
+      ],
+      [
+        "unity_linux_gpu",
+        "Linux 显卡与驱动",
+        "Unity 6.0 Linux 编辑器列出支持 OpenGL 3.2 以上或 Vulkan 的 NVIDIA 或 AMD 显卡，使用 NVIDIA 官方专有驱动或 AMD Mesa 驱动。"
+      ],
+      [
+        "unity_linux_wayland",
+        "Wayland 与 NVIDIA",
+        "Unity 6.0 的 Ubuntu 22.04 环境列出 AMD 显卡支持 Wayland。24.04 还列出了使用 550 及以上专有驱动的 NVIDIA 显卡。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.2",
+    "platform": "all",
+    "reviewed": "2026-12-21",
+    "title": "Unity 6.2 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity62_ram",
+        "编辑器主机内存",
+        "Unity 6.2 桌面编辑器建议至少 8 GB 内存。大型或复杂工程需要更多内存，该数值不保证项目能流畅运行。"
+      ],
+      [
+        "unity62_io",
+        "构建时的磁盘读写",
+        "Unity 6.2 构建项目会频繁读写小文件，建议选用 IOPS 较高的磁盘。此建议没有给出固定的安装空间门槛。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.2",
+    "platform": "windows",
+    "reviewed": "2026-12-21",
+    "title": "Unity 6.2 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity62_win_os",
+        "Windows x64 和 Arm64",
+        "Unity 6.2 编辑器在 x64 上要求 Windows 10 21H1（19043）或更新，在 Arm64 上要求 Windows 11 21H2（22000）或更新。"
+      ],
+      [
+        "unity62_win_gpu",
+        "Windows 图形 API",
+        "Unity 6.2 的 Windows 编辑器列出 DX10、DX11、DX12 或 Vulkan 图形支持，需要厂商支持的驱动。Windows on Arm 不支持 Vulkan。"
+      ],
+      [
+        "unity62_win_arm",
+        "Windows on Arm 的烘焙与二进制依赖",
+        "Unity 6.2 在 Windows on Arm 上只支持 GPU 光照贴图烘焙。第三方二进制依赖若没有原生 Arm 支持，相关包不受官方支持，模拟运行也无法保证兼容。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.2",
+    "platform": "mac",
+    "reviewed": "2026-12-21",
+    "title": "Unity 6.2 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity62_mac_os",
+        "macOS 与 Rosetta",
+        "Unity 6.2 编辑器要求 macOS Big Sur 11 或以上。Intel 需支持 SSE2，Apple 芯片从 M1 起。Apple 芯片设备上即使用原生编辑器，文档也要求安装 Rosetta 2。"
+      ],
+      [
+        "unity62_mac_bake",
+        "Apple 芯片光照烘焙",
+        "Unity 6.2 在 Apple 芯片设备上只支持 GPU 光照贴图烘焙，不支持 CPU 烘焙。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "6.2",
+    "platform": "linux",
+    "reviewed": "2026-12-21",
+    "title": "Unity 6.2 · 编辑器系统要求与平台限制",
+    "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity62_linux_os",
+        "Ubuntu 系统与桌面环境",
+        "Unity 6.2 Linux 编辑器列出 Ubuntu 22.04、24.04，要求 x64 处理器支持 SSE2，桌面环境为 GNOME 搭配 X11 或 Wayland。"
+      ],
+      [
+        "unity62_linux_gpu",
+        "Linux 显卡与驱动",
+        "Unity 6.2 Linux 编辑器列出支持 OpenGL 3.2 以上或 Vulkan 的 NVIDIA 或 AMD 显卡，使用 NVIDIA 官方专有驱动或 AMD Mesa 驱动。"
+      ],
+      [
+        "unity62_linux_wayland",
+        "Wayland 与 NVIDIA",
+        "Unity 6.2 的 Ubuntu 22.04 环境列出 AMD 显卡支持 Wayland。24.04 还列出了使用 550 及以上专有驱动的 NVIDIA 显卡。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "2022.3",
+    "platform": "all",
+    "reviewed": "2026-12-21",
+    "title": "Unity 2022.3 · 编辑器配置及平台限制",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity22_ram",
+        "主机内存",
+        "Unity 2022.3 桌面编辑器建议至少 8 GB 内存。大型项目还需根据规模与复杂度增加。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "2022.3",
+    "platform": "windows",
+    "reviewed": "2026-12-21",
+    "title": "Unity 2022.3 · 编辑器配置及平台限制",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity22_win_os",
+        "Windows 版本与处理器",
+        "Unity 2022.3 编辑器列出 64 位 Windows 7 SP1 及以上补丁、Windows 10 或 11，要求支持 SSE2 的 x64 处理器。微软已结束 Windows 7 支持，旧版本资料不代表当前安全更新承诺。"
+      ],
+      [
+        "unity22_win_gpu",
+        "Windows 图形接口",
+        "Unity 2022.3 Windows 编辑器列出的显卡接口为 DX10、DX11、DX12，需硬件厂商正式支持的驱动。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "2022.3",
+    "platform": "mac",
+    "reviewed": "2026-12-21",
+    "title": "Unity 2022.3 · 编辑器配置及平台限制",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity22_mac_os",
+        "macOS、处理器和 Rosetta",
+        "Unity 2022.3 Intel Mac 需要支持 SSE2 的 x64 处理器、macOS Mojave 10.14 或以上；Apple 芯片从 M1 起，文档列出 Big Sur 11.0。Apple 芯片上两个版本的编辑器都要求 Rosetta 2。"
+      ],
+      [
+        "unity22_mac_bake",
+        "光照贴图限制",
+        "Unity 2022.3 在 Apple 芯片设备上仅支持 GPU 光照贴图烘焙，不支持 CPU 烘焙。"
+      ]
+    ]
+  },
+  {
+    "product": "Unity",
+    "release": "2022.3",
+    "platform": "linux",
+    "reviewed": "2026-12-21",
+    "title": "Unity 2022.3 · 编辑器配置及平台限制",
+    "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/system-requirements.html",
+    "sections": [
+      [
+        "unity22_linux_os",
+        "Ubuntu 版本和桌面环境",
+        "Unity 2022.3 Linux 编辑器列出 Ubuntu 18.04 和 20.04，要求支持 SSE2 的 x64 处理器以及运行在 X11 上的 GNOME 桌面。"
+      ],
+      [
+        "unity22_linux_gpu",
+        "Linux 图形接口与驱动",
+        "Unity 2022.3 Linux 编辑器要求 NVIDIA 或 AMD 显卡支持 OpenGL 3.2 及以上或 Vulkan，驱动为 NVIDIA 官方专有驱动或 AMD Mesa。"
+      ]
+    ]
+  }
+]

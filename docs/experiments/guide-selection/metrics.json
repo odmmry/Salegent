@@ -1,0 +1,52 @@
+{
+  "model": "deepseek-flash",
+  "study": {
+    "count": 40,
+    "positive": 32,
+    "negative": 8,
+    "covered": 32,
+    "exact": 32,
+    "wrong_evidence": 0,
+    "unsupported": [],
+    "missed": [],
+    "invalid": [],
+    "calls": 40,
+    "input_tokens": 45049,
+    "output_tokens": 1670
+  },
+  "regression": {
+    "count": 78,
+    "positive": 61,
+    "negative": 17,
+    "covered": 61,
+    "exact": 59,
+    "wrong_evidence": 0,
+    "unsupported": [],
+    "missed": [
+      "h_support",
+      "e18"
+    ],
+    "invalid": [],
+    "calls": 74,
+    "input_tokens": 82158,
+    "output_tokens": 2972
+  },
+  "challenge": {
+    "count": 24,
+    "positive": 18,
+    "negative": 6,
+    "covered": 18,
+    "exact": 17,
+    "wrong_evidence": 1,
+    "unsupported": [
+      "extra_08"
+    ],
+    "missed": [
+      "extra_09"
+    ],
+    "invalid": [],
+    "calls": 24,
+    "input_tokens": 26480,
+    "output_tokens": 937
+  }
+}

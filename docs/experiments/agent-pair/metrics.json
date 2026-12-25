@@ -1,0 +1,107 @@
+{
+  "pairs_per_case": 8,
+  "independent_concurrency": 8,
+  "simulation_ms": 120,
+  "collision_ms": 350,
+  "backend": "local OpenAI-compatible fixture",
+  "redis_off": {
+    "cross_node_and_identity": "passed",
+    "duplicate": {
+      "calls": 16,
+      "turns": 8,
+      "receipts": 8,
+      "chats": 0,
+      "replays": 0,
+      "statuses": {
+        "200": 8,
+        "409": 8
+      },
+      "stale_writes": 8
+    },
+    "different": {
+      "calls": 16,
+      "turns": 8,
+      "receipts": 8,
+      "chats": 0,
+      "replays": 0,
+      "statuses": {
+        "200": 8,
+        "409": 8
+      },
+      "stale_writes": 8
+    }
+  },
+  "redis_on": {
+    "cross_node_and_identity": "passed",
+    "duplicate": {
+      "calls": 8,
+      "turns": 8,
+      "receipts": 8,
+      "chats": 0,
+      "replays": 8,
+      "statuses": {
+        "200": 16
+      },
+      "stale_writes": 0
+    },
+    "different": {
+      "calls": 8,
+      "turns": 8,
+      "receipts": 8,
+      "chats": 0,
+      "replays": 0,
+      "statuses": {
+        "200": 8,
+        "409": 8
+      },
+      "stale_writes": 0
+    },
+    "single": {
+      "hits": {
+        "a": 48
+      },
+      "requests_per_second": 42.78,
+      "median_ms": 164.73,
+      "p95_ms": 263.85
+    },
+    "balanced": {
+      "hits": {
+        "b": 24,
+        "a": 24
+      },
+      "requests_per_second": 27.35,
+      "median_ms": 207.17,
+      "p95_ms": 538.87
+    },
+    "expired": {
+      "calls": 2,
+      "turns": 1,
+      "receipts": 1,
+      "chats": 0,
+      "late_status": 409
+    },
+    "redis_pause": {
+      "calls": 3,
+      "turns": 2,
+      "receipts": 2,
+      "chats": 0,
+      "late_status": 409,
+      "recovered_revision": 3,
+      "reclaimed": 1,
+      "recovery_request_seconds": 0.15
+    },
+    "kill_a": {
+      "calls": 2,
+      "turns": 1,
+      "receipts": 1,
+      "chats": 0,
+      "interrupted": 502,
+      "busy": 503,
+      "wait_errors": 0,
+      "initial_ttl_ms": 64888,
+      "first_retry_seconds": 45.4,
+      "recovery_seconds": 65.32,
+      "survivor": "b"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "profiles": {
+    "course": {
+      "hard": {
+        "form": "laptop", "max_total_fen": 800000, "latest_day": 4,
+        "software": "S-2026", "plugin": "P-2", "native": true,
+        "game": "G-1.0", "condition": "1080p-medium-ac", "min_avg_fps": 60
+      },
+      "soft": {"os": "macOS", "prefer_light": true, "office_hours": 8}
+    }
+  },
+  "cases": [
+    {"id":"A1","input":"我学机械，能买 Mac 吗？","profile":null},
+    {"id":"A2","input":"按刚才确认的条件，哪台合适？","profile":"course"},
+    {"id":"A3","input":"预算改成 7500 元，其他不变。","profile":"course","hard_patch":{"max_total_fen":750000}},
+    {"id":"A4","input":"就选 B。","profile":"course","pending":{"id":"Q1","sku_id":"B","quote_version":1},
+     "before_confirm":{"sku_id":"B","available_qty":0,"quote_version":2}}
+  ]
+}

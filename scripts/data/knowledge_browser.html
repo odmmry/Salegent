@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salegent · 候选资料浏览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182439;background:#f5f7fb;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1370px;margin:auto;padding:30px 4vw}header,.tools,.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:23px;line-height:1.35;margin:0}h2{margin:10px 0;line-height:1.45;font-size:24px;overflow-wrap:anywhere}small,.muted{color:#586a82;font-size:13px}
+header b{font-size:21px;color:#214acc;letter-spacing:-.7px}header span{background:#fff0cf;color:#7d540e;padding:3px 11px;border-radius:24px;font-size:13px}
+.stats{margin:14px 0 22px;gap:18px}.stats b{font-size:21px;margin-right:5px;font-variant-numeric:tabular-nums}
+input,select,button,.list,article{background:white;color:inherit;font:inherit;border-radius:12px;border:1px solid #dce3ee;padding:11px 15px}
+input{flex:1;min-width:200px}button,select{cursor:pointer}button:hover{background:#f1f5ff}input:focus,select:focus,button:focus-visible{outline:2px solid #2859ec;outline-offset:-2px}
+.grid{display:grid;grid-template-columns:minmax(250px,32%) minmax(0,1fr);align-items:start;margin-top:14px;gap:18px}
+.list{padding:0;max-height:calc(100vh - 226px);overflow:auto}.list button{display:block;border:none;border-bottom:1px solid #edf0f5;border-radius:0;width:100%;text-align:left;overflow-wrap:anywhere;padding:13px 17px}
+.list [aria-pressed=true]{background:#eaf0ff;color:#173fab;box-shadow:inset 3px 0 #2153ee}
+article{padding:24px;min-width:0}p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.pill{font-size:13px;font-weight:600;color:#224ebc}
+aside{padding:12px 15px;background:#f3f6fa;color:#475a71;border-radius:8px;margin:16px 0;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:15px 0}td,th{padding:10px;border-bottom:1px solid #e7ecf4;overflow-wrap:anywhere}th{background:#f3f6fa}td:first-child{width:23%;font-weight:500}td:nth-child(2){min-width:7em}
+a{display:inline-block;color:#224ebc;margin:4px 14px 0 0;text-decoration:underline;text-underline-offset:4px;font-size:14px;overflow-wrap:anywhere;max-width:100%}
+footer{border-top:1px solid #e7ecf4;margin-top:22px;padding-top:14px}h3{font-size:15px;margin:10px 0 4px}
+@media(max-width:760px){main{padding:20px 14px}.grid{grid-template-columns:1fr;gap:12px}.list{max-height:195px}article{padding:15px}input{flex-basis:100%}td,th{padding:7px 4px}td:nth-child(2){min-width:4em}.stats{gap:10px}.stats b{font-size:17px}h2{font-size:20px}}
+</style></head>
+<body><main>
+<header><b>Salegent</b><h1>候选资料库</h1><span>待审核 · 未对顾客发布</span></header>
+<div class="stats" id="stats"></div>
+<div class="tools"><input id="q" aria-label="搜索资料" type="search" placeholder="搜索标题和正文，例如 4060 Laptop、黑神话、重复扣款"><select id="kind" aria-label="资料分类"><option value="">全部分类</option></select><button id="clear">清空筛选</button><small id="hits" aria-live="polite"></small></div>
+<div class="grid"><div id="list" class="list"></div><article id="detail"></article></div>
+</main>
+<script type="application/json" id="data">__CORPUS__</script>
+<script>
+const $=id=>document.getElementById(id),{rows,labels}=JSON.parse($('data').textContent)
+const add=(el,tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;el.append(n);return n}
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·：:（）()《》—-]/g,'')
+const notes={
+blender:'每行对应一个 Blender 版本与计算方式。请在相同条件下对照。测试次数不等于独立用户数，分数不能换算为游戏帧率。',
+game:'摘录自商店配置栏，可能缺少附注。推荐配置不保证具体帧率，未列平台也不能据此判定不兼容。',
+hardware:'同一资料页可能包含多种配置。各项可选值不能随意组合，库存和实际配置请另查商城。',
+case:'为回归测试编写的模拟案例，不包含真实客户订单。此处的原因和处理结果只适用于这个示例。',
+faq:'根据项目现有流程整理的问答草稿。查询个人订单请核对本人交易记录。',
+policy:'仅描述 Salegent 模拟商城已实现的流程。实际资格以提交时的业务校验为准。'}
+const list=$('list'),detail=$('detail')
+let active
+for(const [label,v] of [['份资料',rows.length],['个检索片段',rows.reduce((s,r)=>s+r.count,0)],['份合成案例',rows.filter(r=>r.category==='case').length]]){
+const span=add($('stats'),'span','');add(span,'b',v.toLocaleString());span.append(label)}
+add($('stats'),'small','采集快照 · '+rows[0].snapshot+'　离线关键词搜索')
+for(const [key,label] of Object.entries(labels))$('kind').add(new Option(label+' ('+rows.filter(r=>r.category===key).length+')',key))
+function show(row,b){
+ if(active)active.setAttribute('aria-pressed','false')
+ active=b;b.setAttribute('aria-pressed','true');detail.replaceChildren()
+ add(detail,'div',labels[row.category]+'　/　'+row.count+' 个检索片段','pill')
+ add(detail,'h2',row.title)
+ add(detail,'small',row.key+'　·　'+row.snapshot)
+ add(detail,'aside',notes[row.category]||'软件要求会随版本、操作系统和插件变化。请核对原文、版本及未列出的条件。')
+ if(row.kind==='table'){
+ const table=add(detail,'table','')
+ row.body.split('\n').forEach((line,i)=>{const tr=add(table,'tr','');for(const col of line.split('|'))add(tr,i?'td':'th',col.trim())})
+ }else for(const line of row.body.split('\n'))if(line.trim())add(detail,line.startsWith('## ')?'h3':'p',line.replace(/^## /,''))
+ const f=add(detail,'footer','')
+ add(f,'strong','来源与核对');add(f,'br','')
+ for(const source of row.sources){
+ const local=source.url.startsWith('docs/')
+ const link=add(f,'a',local?source.url.slice(5):source.version?'Blender '+source.version+' ↗':new URL(source.url).hostname+' ↗')
+ link.href=local?'../../'+source.url:source.url;link.target='_blank';link.rel='noreferrer noopener';link.title='SHA-256  '+source.sha256
+ }
+}
+const index=rows.map(r=>[r,norm(r.title),norm(r.body)])
+function render(){
+ const tokens=$('q').value.trim().split(/\s+/).map(norm).filter(Boolean)
+ const kind=$('kind').value
+ const scored=index.filter(([r,t,b])=>(!kind||r.category===kind)&&tokens.every(x=>t.includes(x)||b.includes(x)))
+ const score=t=>tokens.reduce((n,x)=>n+Number(t.includes(x)),0)
+ scored.sort((a,b)=>score(b[1])-score(a[1]))
+ $('hits').textContent=scored.length+' 份匹配'
+ list.replaceChildren();list.scrollTop=0;detail.replaceChildren()
+ if(!scored.length)add(detail,'p','没有匹配的资料，试试缩短关键词或清空分类。')
+ for(const [r] of scored){
+ const b=add(list,'button','');add(b,'small',labels[r.category]+' · '+r.count+' 段');add(b,'div',r.title)
+ b.onclick=()=>show(r,b)
+ if(!active||!active.isConnected)show(r,b)
+ }
+}
+$('q').oninput=render;$('kind').onchange=render;$('clear').onclick=()=>{$('q').value='';$('kind').value='';render()}
+render()
+</script></body></html>

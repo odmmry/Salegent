@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.OrderMapper">
+    <insert id="saveProposal">
+        INSERT INTO checkout_proposal(proposal_id, customer_id, items, total_fen, expires_at)
+        VALUES(#{proposalId}, #{customerId}, #{items}, #{totalFen}, #{expiresAt})
+    </insert>
+    <sql id="snapshot">
+        p.proposal_id, p.customer_id, CAST(p.items AS CHAR) AS items, p.total_fen, p.expires_at
+    </sql>
+    <select id="lockProposal" resultType="OrderRow">
+        SELECT <include refid="snapshot"/> FROM checkout_proposal p
+        WHERE p.proposal_id=#{id} AND p.customer_id=#{owner} FOR UPDATE
+    </select>
+    <sql id="orders">
+        SELECT <include refid="snapshot"/>, o.order_id, o.status, o.created_at, o.deadline, o.close_reason,
+            s.tracking_no,s.packing_at,s.shipped_at,s.transit_at,s.delivered_at,s.completed_at,
+            (SELECT transaction_id FROM payment_attempt a WHERE a.paid_order=o.order_id) AS transaction_id,
+            EXISTS(SELECT 1 FROM payment_attempt a WHERE a.order_id=o.order_id AND a.status='FAILED') AS had_failure
+        FROM sale_order o JOIN checkout_proposal p ON p.proposal_id=o.proposal_id
+        LEFT JOIN shipment s ON s.order_id=o.order_id
+    </sql>
+    <select id="existing" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.proposal_id=#{id}
+    </select>
+    <select id="history" resultType="OrderRow">
+        <include refid="orders"/> WHERE p.customer_id=#{owner} ORDER BY o.created_at DESC, o.order_id DESC
+    </select>
+    <select id="findOwned" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.order_id=#{id} AND p.customer_id=#{owner}
+    </select>
+    <select id="lockOrder" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.order_id=#{id} AND p.customer_id=#{owner} FOR UPDATE
+    </select>
+    <select id="lockQuantity" resultType="int">
+        SELECT quantity FROM cart_item WHERE customer_id=#{owner} AND sku_id=#{sku} FOR UPDATE
+    </select>
+    <select id="lockListing" resultType="string">
+        SELECT s.sku_id FROM product_sku s JOIN product p ON p.spu_id=s.spu_id
+        JOIN sku_price q ON q.sku_id=s.sku_id
+        WHERE s.sku_id=#{sku} AND p.status=1 AND s.status=1 FOR SHARE
+    </select>
+    <!-- 判断可售数量和增加预占在同一条 SQL 内完成。 -->
+    <update id="reserve">
+        UPDATE inventory SET reserved=reserved+#{quantity}
+        WHERE sku_id=#{skuId} AND on_hand-reserved &gt;= #{quantity}
+    </update>
+    <update id="release">
+        UPDATE inventory SET reserved=reserved-#{quantity}
+        WHERE sku_id=#{skuId} AND reserved &gt;= #{quantity}
+    </update>
+    <insert id="insert">
+        INSERT INTO sale_order(order_id,proposal_id,status,created_at,deadline)
+        VALUES(#{orderId},#{proposalId},'PENDING_PAYMENT',#{createdAt},#{deadline})
+    </insert>
+    <update id="close">
+        UPDATE sale_order SET status='CLOSED',close_reason=#{reason}
+        WHERE order_id=#{id} AND status='PENDING_PAYMENT'
+    </update>
+    <select id="due" resultType="OrderRow">
+        SELECT o.order_id,p.customer_id FROM sale_order o JOIN checkout_proposal p ON p.proposal_id=o.proposal_id
+        WHERE o.status='PENDING_PAYMENT' AND o.deadline &lt;= #{now} ORDER BY o.deadline LIMIT 100
+    </select>
+    <delete id="discardExpired">
+        DELETE FROM checkout_proposal WHERE expires_at &lt; #{now}
+        AND NOT EXISTS (SELECT 1 FROM sale_order o WHERE o.proposal_id=checkout_proposal.proposal_id)
+        LIMIT 100
+    </delete>
+    <select id="warehouse" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.status IN ('PAID','SHIPPING','SHIPPED','IN_TRANSIT','DELIVERED','COMPLETED')
+        ORDER BY o.created_at DESC, o.order_id DESC
+    </select>
+    <select id="forTracking" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.order_id=#{id}
+    </select>
+    <select id="orderByTracking" resultType="string">
+        SELECT order_id FROM shipment WHERE tracking_no=#{number}
+    </select>
+    <update id="fillEvents">
+        UPDATE shipment SET transit_at=COALESCE(transit_at,#{transit}),
+            delivered_at=COALESCE(delivered_at,#{delivery}) WHERE order_id=#{id}
+    </update>
+    <select id="lockShipment" resultType="OrderRow">
+        <include refid="orders"/> WHERE o.order_id=#{id} FOR UPDATE
+    </select>
+    <update id="advance">
+        UPDATE sale_order SET status=#{target} WHERE order_id=#{id} AND status=#{expected}
+    </update>
+    <insert id="pack">
+        INSERT INTO shipment(order_id,packing_at) VALUES(#{id},UNIX_TIMESTAMP())
+    </insert>
+    <update id="track">
+        UPDATE shipment SET
+        <choose>
+            <when test="target == 'SHIPPED'">tracking_no=#{tracking}, shipped_at=UNIX_TIMESTAMP()</when>
+            <otherwise>completed_at=UNIX_TIMESTAMP()</otherwise>
+        </choose>
+        WHERE order_id=#{id}
+    </update>
+    <update id="dispatch">
+        UPDATE inventory SET on_hand=on_hand-#{quantity}, reserved=reserved-#{quantity}
+        WHERE sku_id=#{skuId} AND on_hand &gt;= #{quantity} AND reserved &gt;= #{quantity}
+    </update>
+</mapper>

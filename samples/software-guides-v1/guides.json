@@ -1,0 +1,51 @@
+[
+  {
+    "native_filter":{"os":["Windows 11"],"min_ram_gb":16,"sources":["sw_windows","sw_memory","sw_gpu"],"pending":"系统位数、显卡与驱动认证"},
+    "product":"SOLIDWORKS", "release":"2026", "reviewed":"2026-12-19",
+    "title":"SOLIDWORKS 系统要求与支持周期",
+    "url":"https://www.solidworks.com/support/system-requirements",
+    "sections":[
+      ["sw_platform","Mac 原生建模和看图的区别","需要在自己的电脑上用 SOLIDWORKS 2026 桌面客户端建模时，厂商列出的客户端系统是 Windows。Mac 上单列的是 eDrawings 看图工具。不能据此认定 macOS 能原生运行完整建模客户端。"],
+      ["sw_windows","版本升级与操作系统","SOLIDWORKS 2026 桌面客户端应核对 64 位 Windows 11 环境。厂商列出的 Windows 10 支持截止到 SOLIDWORKS 2025 SP5，升级前请同时核对系统。"],
+      ["sw_memory","运行内存最低配置和推荐配置","SOLIDWORKS 2026 常规桌面工作站的内存要求为 16 GB，建议 32 GB。大型装配的实际占用还取决于模型复杂度。"],
+      ["sw_vm","虚拟机、图形加速和 Composer","在虚拟环境中使用 SOLIDWORKS 或 eDrawings 时，厂商建议配备 GPU 以获得较好性能。SOLIDWORKS Composer 不支持虚拟化环境。不能只凭虚拟机软件名称保证工作流可用。"],
+      ["sw_gpu","显卡与驱动认证","选 SOLIDWORKS 2026 工作站时应对照厂商的认证显卡和驱动列表。只知道显存容量或游戏显卡系列，无法确认具体配置通过认证。"]
+    ]
+  },
+  {
+    "native_filter":{"os":["Windows 10","Windows 11"],"min_ram_gb":16,"sources":["inv_platform","inv_memory","inv_gpu"],"pending":"系统位数、显卡要求和装配规模"},
+    "product":"Inventor", "release":"2026", "reviewed":"2026-12-19",
+    "title":"Autodesk Inventor 2026 系统要求",
+    "url":"https://help.autodesk.com/view/INVNTOR/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-Autodesk-Inventor-2026.html",
+    "sections":[
+      ["inv_platform","原生操作系统和 Mac","Inventor 2026 的系统要求列出 64 位 Windows 10 和 Windows 11。若必须在本机原生使用，请按 Windows 环境选购，不能据此承诺 macOS 原生支持。"],
+      ["inv_memory","内存与装配体零部件数量","Inventor 2026 对少于 500 个零件的装配体列出 16 GB 最低内存，通常建议 32 GB 以上。复杂模型或大型装配体（通常超过 1000 个零件）建议至少 64 GB。"],
+      ["inv_gpu","图形显卡与显存带宽","Inventor 2026 的最低显卡要求含 2 GB 显存、29 GB/s 带宽和 DirectX 11 支持，建议配置为 8 GB 显存、106 GB/s 带宽并支持 DirectX 11。"],
+      ["inv_storage","安装包和硬盘空间","Inventor 2026 的安装包和完整安装共需 40 GB 磁盘空间。还需要为项目文件留出空间。"],
+      ["inv_sheet","电子表格和 Excel 授权","Inventor 2026 创建或编辑表格时要求本机完整安装 Excel 2016 及以上或 LibreOffice 7.2 及以上。只读取或导出表格时不要求安装表格编辑器。"],
+      ["inv_cpu","处理器与核心数量","Inventor 2026 的常规推荐处理器为至少 3 GHz、4 核。复杂模型和大型装配的建议提高到至少 3.30 GHz、4 核。"]
+    ]
+  },
+  {
+    "native_filter":{"os":["Windows 10","Windows 11"],"min_ram_gb":16,"sources":["rvt_os","rvt_ram"],"pending":"系统版本与位数、模型规模"},
+    "product":"Revit", "release":"2026", "reviewed":"2026-12-19",
+    "title":"Autodesk Revit 2026 系统要求",
+    "url":"https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2026-products.html",
+    "sections":[
+      ["rvt_mac","苹果芯片 Mac 原生与虚拟机方案","Revit 2026 的 Apple 芯片 Mac 方案通过 Parallels Desktop 运行 Windows 11 虚拟机，虚拟机内存列为 16 GB。这不能证明 macOS 原生支持，也不能把虚拟机内存当成整机内存建议。"],
+      ["rvt_ram","Windows 桌面内存与旧模型升级","Revit 2026 的 Windows 入门配置列出 16 GB 内存，均衡配置建议至少 32 GB。升级旧版本模型时可能需要额外内存。"],
+      ["rvt_os","Windows 版本和位数","Revit 2026 的 Windows 桌面系统要求列出 64 位 Windows 10（1809 或更新）或 Windows 11，另需核对厂商支持周期。"]
+    ]
+  },
+  {
+    "product":"MATLAB", "release":"R2026a", "reviewed":"2026-12-19",
+    "title":"MathWorks · Apple 芯片 Mac 上的 MATLAB",
+    "url":"https://www.mathworks.com/support/requirements/apple-silicon.html",
+    "sections":[
+      ["mat_chip","苹果芯片原生安装与旧 Intel Mac","MATLAB 从 R2023b 开始提供 Apple 芯片原生版。Intel Mac 最后支持的版本为 R2025b，不能使用 R2026a。选购前还要核对具体工具箱。"],
+      ["mat_java","启动依赖和 Java 运行环境","Apple 芯片原生版 MATLAB 需要安装 Java 运行环境。MathWorks 列出的选项包括 Amazon Corretto 11。"],
+      ["mat_realtime","Simulink 实时控制组件","MathWorks 将 Simulink Desktop Real-Time 列为 Apple 芯片原生版 MATLAB 不可用的产品。请先确认课程是否必须用这个组件，普通 Simulink 任务不能一概而论。"],
+      ["mat_poly","代码验证与 Polyspace","MathWorks 将 Polyspace Bug Finder、Polyspace Code Prover 和 Polyspace Test 列为 Apple 芯片原生版 MATLAB 不可用的产品。"]
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Salegent
+    type: file
+    options:
+      path: $SALEGENT_DASHBOARDS

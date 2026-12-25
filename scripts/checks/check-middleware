@@ -1,0 +1,19 @@
+#!/bin/bash
+# 专属测试容器，端口随机。仅停止本次启动的服务，清理本次临时数据卷。
+set -eu
+cd "$(dirname "$0")/../.."
+project="salegent-test-$(openssl rand -hex 6)"
+export TEST_PROJECT="$project"
+test_compose() {
+  SALEGENT_REDIS_PORT=0 SALEGENT_RABBIT_PORT=0 scripts/infra -p "$project" "$@"
+}
+trap 'test_compose down -v' EXIT
+test_compose up -d --wait
+set -a
+source .tools/middleware.env
+set +a
+export SALEGENT_REDIS_PORT="$(test_compose port redis 6379 | awk -F: '{print $NF}')"
+export SALEGENT_RABBIT_PORT="$(test_compose port rabbit 5672 | awk -F: '{print $NF}')"
+[[ "$SALEGENT_REDIS_PORT" =~ ^[1-9][0-9]+$ && "$SALEGENT_RABBIT_PORT" =~ ^[1-9][0-9]+$ ]]
+export SALEGENT_MIDDLEWARE_TEST=1
+PYTHONPATH="$PWD/agent" agent/.venv/bin/python -u scripts/checks/check-gateway.py

@@ -1,0 +1,6 @@
+sku_id,model_id,form,os,arch,ram_gb,ssd_gb,gpu_profile,weight_g
+A,Air-14,laptop,macOS,arm64,16,512,M,1320
+B,Pro-14,laptop,Windows,x86_64,32,1024,G2,1550
+C,Plus-15,laptop,Windows,x86_64,16,1024,G1,1750
+D,Lite-15,laptop,Windows,x86_64,16,512,G0,1600
+E,Tower,desktop,Windows,x86_64,32,1024,G2,

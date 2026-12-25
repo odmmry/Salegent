@@ -1,0 +1,110 @@
+{
+  "started": "2026-12-20T18:10:03.377208+00:00",
+  "jobs": 3,
+  "totals": {
+    "scenarios": 112,
+    "turns": 171,
+    "reported_calls": 336,
+    "pass": 112,
+    "fail": 0,
+    "blocked": 0,
+    "error": 0
+  },
+  "groups": {
+    "base": {
+      "scenarios": 7,
+      "turns": 14,
+      "reported_calls": 23,
+      "pass": 7,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "customers": {
+      "scenarios": 19,
+      "turns": 30,
+      "reported_calls": 56,
+      "pass": 19,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "knowledge": {
+      "scenarios": 28,
+      "turns": 35,
+      "reported_calls": 70,
+      "pass": 28,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "guides": {
+      "scenarios": 11,
+      "turns": 18,
+      "reported_calls": 38,
+      "pass": 11,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "journeys": {
+      "scenarios": 6,
+      "turns": 7,
+      "reported_calls": 11,
+      "pass": 6,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "challenge": {
+      "scenarios": 30,
+      "turns": 30,
+      "reported_calls": 68,
+      "pass": 30,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "decisions": {
+      "scenarios": 6,
+      "turns": 22,
+      "reported_calls": 42,
+      "pass": 6,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "continuity": {
+      "scenarios": 5,
+      "turns": 15,
+      "reported_calls": 28,
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    }
+  },
+  "stability": {
+    "repeats": 1,
+    "comparable": 112,
+    "excluded": 0,
+    "passed_any": 112,
+    "passed_all": 112,
+    "p95_ms": 5599
+  },
+  "p50_ms": 1671,
+  "usage": {
+    "turns_with_usage": 171,
+    "measured_turns": 171,
+    "retries_seen": 0,
+    "calls_with_usage": 336,
+    "events_without_usage": 0,
+    "input_tokens": 1551672,
+    "output_tokens": 48826,
+    "cached_input_tokens": 1348096,
+    "uncached_input_tokens": 203576,
+    "unclassified_input_tokens": 0,
+    "median_reported_tokens": 10143
+  },
+  "failures": []
+}

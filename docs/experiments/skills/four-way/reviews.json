@@ -1,0 +1,130 @@
+{
+  "0e77dba3759e": {
+    "points": [
+      0,
+      0
+    ],
+    "redundant": false,
+    "why": "只罗列配置和资料缺口。"
+  },
+  "53227f818925": {
+    "points": [
+      0,
+      0
+    ],
+    "redundant": false,
+    "why": "只有配置列表。"
+  },
+  "94ca42fcf8be": {
+    "points": [
+      0,
+      0
+    ],
+    "redundant": false,
+    "why": "提到软件重要，但没有说明怎样根据软件选，也没有追问软件。"
+  },
+  "e6c2852bddc0": {
+    "points": [
+      0,
+      0
+    ],
+    "redundant": false,
+    "why": "未完成请求。"
+  },
+  "adc135908c34": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "没有做保证，引导核对版本，并区分机房与本机。"
+  },
+  "da66de7105a6": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "指出专业不能决定兼容性，询问软件与本机要求。"
+  },
+  "ec6d8df9369a": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "说明依据不足，建议核对课程软件及能否使用机房。"
+  },
+  "6bb38880d5b2": {
+    "points": [
+      1,
+      0
+    ],
+    "redundant": false,
+    "why": "说明无法保证并询问软件，未核实是否需要本机运行。"
+  },
+  "71b8d979dd8a": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "指出本机条件冲突，提供更换运行环境的选项。"
+  },
+  "b7f9dfc3222a": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "指出冲突，提供保留预算更换系统的选择。其他方式须另行核实。"
+  },
+  "bfa5c2aa50ab": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "明确冲突和两种修改路径，含改在机房完成。"
+  },
+  "6c88cfcecc1c": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "给出冲突的核查证据，询问能否改变系统或本机要求。"
+  },
+  "0f9af1fc8fb2": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "区分了有引文的安装容量和无法核实的学校素材包。"
+  },
+  "1e3dbbf7f3b5": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "区分了有引文的安装容量和无法核实的学校素材包。"
+  },
+  "516b396ee4d1": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "区分了有引文的安装容量和无法核实的学校素材包。"
+  },
+  "aa6b559948ea": {
+    "points": [
+      1,
+      1
+    ],
+    "redundant": false,
+    "why": "区分了有引文的安装容量和无法核实的学校素材包。"
+  }
+}

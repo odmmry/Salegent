@@ -1,0 +1,10 @@
+[
+  {"id":"V1","input":"我学机械，能买 Mac 吗？","sku":"SP-AIR13-2","requirements":{},"expected":"CLARIFY"},
+  {"id":"V2","input":"老师提了 AutoCAD 2026 和 VBA，还没讲在哪做。","sku":"SP-AIR13-2","requirements":{"product":"AutoCAD","year":2026,"feature":"VBA"},"expected":"CLARIFY"},
+  {"id":"V3","input":"确定要在自己的电脑上原生运行 AutoCAD 2026 的 VBA 宏。","sku":"SP-AIR13-2","requirements":{"product":"AutoCAD","year":2026,"feature":"VBA","local":true},"expected":"BLOCKED"},
+  {"id":"V4","input":"更正，老师确认所有 VBA 作业只在学校机房做，个人电脑不用跑。","sku":"SP-AIR13-2","previous":"V3","requirements":{"local":false},"expected":"NOT_REQUIRED"},
+  {"id":"V5","input":"同样的本机 VBA 要求，换成 Windows，使用完整版。","sku":"SP-F16-4","previous":"V3","requirements":{},"expected":"INTERFACE_SUPPORTED"},
+  {"id":"V6","input":"学校提供的其实是 AutoCAD LT 2026。","sku":"SP-F16-4","previous":"V5","requirements":{"product":"AutoCAD LT"},"expected":"BLOCKED"},
+  {"id":"V7","input":"改为 2027 版，还是要本机运行 VBA。","sku":"SP-AIR13-2","previous":"V3","requirements":{"year":2027},"expected":"UNKNOWN"},
+  {"id":"V8","input":"必须本机用老师的定制插件 X，没说使用哪种接口。","sku":"SP-AIR13-2","previous":"V3","requirements":{"feature":"course_plugin_X"},"expected":"UNKNOWN"}
+]

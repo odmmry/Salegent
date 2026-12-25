@@ -1,0 +1,106 @@
+{
+  "model": "deepseek-flash",
+  "study": {
+    "count": 40,
+    "positives": 32,
+    "negative": 8,
+    "reason": {
+      "small_pool": 10,
+      "covered": 20,
+      "unclear": 5,
+      "extra_question": 3,
+      "missing_topic": 2
+    },
+    "windows": {
+      "fixed3": {
+        "expanded": 0,
+        "covered": 31,
+        "selected": 31,
+        "accepted": 24,
+        "abstain": 8,
+        "no_candidates": 0,
+        "wrong_evidence": 0,
+        "lost_at_check": 7,
+        "input_tokens": 28765
+      },
+      "dynamic": {
+        "expanded": 10,
+        "covered": 32,
+        "selected": 32,
+        "accepted": 24,
+        "abstain": 8,
+        "no_candidates": 0,
+        "wrong_evidence": 0,
+        "lost_at_check": 8,
+        "input_tokens": 30505
+      },
+      "fixed6": {
+        "expanded": 30,
+        "covered": 32,
+        "selected": 32,
+        "accepted": 24,
+        "abstain": 8,
+        "no_candidates": 0,
+        "wrong_evidence": 0,
+        "lost_at_check": 8,
+        "input_tokens": 34787
+      }
+    },
+    "recall": {
+      "original": 30,
+      "rewrite": 31,
+      "combined": 31,
+      "split": 32,
+      "original_split": 32
+    }
+  },
+  "regression": {
+    "count": 78,
+    "positives": 61,
+    "negative": 17,
+    "reason": {
+      "small_pool": 25,
+      "covered": 37,
+      "unclear": 10,
+      "missing_topic": 6
+    },
+    "windows": {
+      "fixed3": {
+        "expanded": 0,
+        "covered": 61,
+        "selected": 59,
+        "accepted": 60,
+        "abstain": 12,
+        "no_candidates": 4,
+        "wrong_evidence": 0,
+        "lost_at_check": 0,
+        "input_tokens": 53013
+      },
+      "dynamic": {
+        "expanded": 16,
+        "covered": 61,
+        "selected": 59,
+        "accepted": 60,
+        "abstain": 12,
+        "no_candidates": 4,
+        "wrong_evidence": 0,
+        "lost_at_check": 0,
+        "input_tokens": 56249
+      },
+      "fixed6": {
+        "expanded": 53,
+        "covered": 61,
+        "selected": 59,
+        "accepted": 60,
+        "abstain": 12,
+        "no_candidates": 4,
+        "wrong_evidence": 0,
+        "lost_at_check": 0,
+        "input_tokens": 63186
+      }
+    },
+    "recall": {
+      "original": 61
+    }
+  }
+}

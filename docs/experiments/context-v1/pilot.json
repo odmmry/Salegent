@@ -1,0 +1,631 @@
+{
+  "documents": 104,
+  "chunks": 710,
+  "pools": {
+    "technical": 594,
+    "staff_cases": 72,
+    "public": 44
+  },
+  "questions_sha256": "366226c7a979faaa22e99cd777cf84be29ab1d53ad0c512f5eacffd67f1a3e76",
+  "repetitions": 3,
+  "bge": "afa4f917c0a0a2696380b867fff57cef2dcbb951c0e770b5e725dc755e66a1e3",
+  "arms": {
+    "A": {
+      "n": 154,
+      "recall5": 0.538961,
+      "mrr": 0.408327,
+      "top1": 41,
+      "complete5": 81,
+      "index_tokens": 22343,
+      "max_length": 64,
+      "p50_ms": 2.464,
+      "p95_ms": 2.895,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 0.15625,
+          "mrr": 0.160241,
+          "top1": 1,
+          "complete5": 2
+        },
+        "case": {
+          "n": 18,
+          "recall5": 0.944444,
+          "mrr": 0.849495,
+          "top1": 14,
+          "complete5": 17
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.766667,
+          "mrr": 0.464748,
+          "top1": 8,
+          "complete5": 23
+        },
+        "game": {
+          "n": 22,
+          "recall5": 0.295455,
+          "mrr": 0.241271,
+          "top1": 2,
+          "complete5": 6
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 0.65,
+          "mrr": 0.515877,
+          "top1": 7,
+          "complete5": 13
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.357143,
+          "mrr": 0.16404,
+          "top1": 0,
+          "complete5": 5
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 0.857143,
+          "top1": 5,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 0.5,
+          "mrr": 0.416667,
+          "top1": 1,
+          "complete5": 2
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.295455,
+          "mrr": 0.230899,
+          "top1": 3,
+          "complete5": 6
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.25,
+          "mrr": 0.36,
+          "top1": 4,
+          "complete5": 2
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.363636,
+          "mrr": 0.279283,
+          "top1": 14,
+          "complete5": 34
+        }
+      }
+    },
+    "B": {
+      "n": 154,
+      "recall5": 0.847403,
+      "mrr": 0.742333,
+      "top1": 98,
+      "complete5": 129,
+      "index_tokens": 29776,
+      "max_length": 76,
+      "p50_ms": 2.688,
+      "p95_ms": 3.189,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 0.875,
+          "mrr": 0.579808,
+          "top1": 6,
+          "complete5": 14
+        },
+        "case": {
+          "n": 18,
+          "recall5": 0.944444,
+          "mrr": 0.921296,
+          "top1": 16,
+          "complete5": 17
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.9,
+          "mrr": 0.73041,
+          "top1": 18,
+          "complete5": 27
+        },
+        "game": {
+          "n": 22,
+          "recall5": 0.954545,
+          "mrr": 0.856061,
+          "top1": 17,
+          "complete5": 21
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 1.0,
+          "mrr": 0.916667,
+          "top1": 17,
+          "complete5": 20
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.75,
+          "mrr": 0.635913,
+          "top1": 7,
+          "complete5": 10
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 1.0,
+          "top1": 7,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 1.0,
+          "mrr": 0.8,
+          "top1": 3,
+          "complete5": 5
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.409091,
+          "mrr": 0.430786,
+          "top1": 7,
+          "complete5": 8
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.84375,
+          "mrr": 0.769345,
+          "top1": 10,
+          "complete5": 12
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.80303,
+          "mrr": 0.695188,
+          "top1": 57,
+          "complete5": 78
+        }
+      }
+    },
+    "C": {
+      "n": 154,
+      "recall5": 0.938312,
+      "mrr": 0.787954,
+      "top1": 103,
+      "complete5": 143,
+      "index_tokens": 36365,
+      "max_length": 85,
+      "p50_ms": 2.783,
+      "p95_ms": 3.339,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 1.0,
+          "mrr": 0.590625,
+          "top1": 6,
+          "complete5": 16
+        },
+        "case": {
+          "n": 18,
+          "recall5": 1.0,
+          "mrr": 0.927778,
+          "top1": 16,
+          "complete5": 18
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.9,
+          "mrr": 0.711429,
+          "top1": 16,
+          "complete5": 27
+        },
+        "game": {
+          "n": 22,
+          "recall5": 1.0,
+          "mrr": 0.857576,
+          "top1": 17,
+          "complete5": 22
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 1.0,
+          "mrr": 0.891667,
+          "top1": 16,
+          "complete5": 20
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.821429,
+          "mrr": 0.610799,
+          "top1": 6,
+          "complete5": 11
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 1.0,
+          "top1": 7,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 0.9,
+          "mrr": 0.8,
+          "top1": 3,
+          "complete5": 4
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.840909,
+          "mrr": 0.800039,
+          "top1": 16,
+          "complete5": 18
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.90625,
+          "mrr": 0.885417,
+          "top1": 13,
+          "complete5": 13
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.934343,
+          "mrr": 0.770728,
+          "top1": 64,
+          "complete5": 91
+        }
+      }
+    },
+    "D": {
+      "n": 154,
+      "recall5": 0.655844,
+      "mrr": 0.563986,
+      "top1": 69,
+      "complete5": 97,
+      "index_tokens": 43477,
+      "max_length": 137,
+      "p50_ms": 2.811,
+      "p95_ms": 3.348,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 0.15625,
+          "mrr": 0.174772,
+          "top1": 1,
+          "complete5": 2
+        },
+        "case": {
+          "n": 18,
+          "recall5": 0.944444,
+          "mrr": 0.925926,
+          "top1": 16,
+          "complete5": 17
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.9,
+          "mrr": 0.584338,
+          "top1": 11,
+          "complete5": 27
+        },
+        "game": {
+          "n": 22,
+          "recall5": 0.318182,
+          "mrr": 0.324313,
+          "top1": 5,
+          "complete5": 6
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 0.75,
+          "mrr": 0.587044,
+          "top1": 9,
+          "complete5": 15
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.464286,
+          "mrr": 0.368552,
+          "top1": 3,
+          "complete5": 6
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 1.0,
+          "top1": 7,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 0.5,
+          "mrr": 0.553333,
+          "top1": 2,
+          "complete5": 2
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.75,
+          "mrr": 0.729935,
+          "top1": 15,
+          "complete5": 15
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.4375,
+          "mrr": 0.627541,
+          "top1": 9,
+          "complete5": 3
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.505051,
+          "mrr": 0.461183,
+          "top1": 35,
+          "complete5": 46
+        }
+      }
+    },
+    "E": {
+      "n": 154,
+      "recall5": 0.873377,
+      "mrr": 0.738698,
+      "top1": 95,
+      "complete5": 132,
+      "index_tokens": 57499,
+      "max_length": 149,
+      "p50_ms": 3.063,
+      "p95_ms": 3.633,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 0.8125,
+          "mrr": 0.450595,
+          "top1": 3,
+          "complete5": 13
+        },
+        "case": {
+          "n": 18,
+          "recall5": 0.944444,
+          "mrr": 0.953704,
+          "top1": 17,
+          "complete5": 17
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.9,
+          "mrr": 0.71254,
+          "top1": 17,
+          "complete5": 27
+        },
+        "game": {
+          "n": 22,
+          "recall5": 0.909091,
+          "mrr": 0.73447,
+          "top1": 13,
+          "complete5": 19
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 1.0,
+          "mrr": 0.876667,
+          "top1": 16,
+          "complete5": 20
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.678571,
+          "mrr": 0.582823,
+          "top1": 6,
+          "complete5": 9
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 0.928571,
+          "top1": 6,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 0.9,
+          "mrr": 0.666667,
+          "top1": 2,
+          "complete5": 4
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.75,
+          "mrr": 0.741937,
+          "top1": 15,
+          "complete5": 16
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.84375,
+          "mrr": 0.90625,
+          "top1": 13,
+          "complete5": 11
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.843434,
+          "mrr": 0.694108,
+          "top1": 55,
+          "complete5": 81
+        }
+      }
+    },
+    "P": {
+      "n": 154,
+      "recall5": 0.909091,
+      "mrr": 0.796294,
+      "top1": 106,
+      "complete5": 139,
+      "index_tokens": 31343,
+      "max_length": 80,
+      "p50_ms": 2.707,
+      "p95_ms": 3.213,
+      "groups": {
+        "blender": {
+          "n": 16,
+          "recall5": 0.875,
+          "mrr": 0.63589,
+          "top1": 7,
+          "complete5": 14
+        },
+        "case": {
+          "n": 18,
+          "recall5": 0.944444,
+          "mrr": 0.921296,
+          "top1": 16,
+          "complete5": 17
+        },
+        "faq": {
+          "n": 30,
+          "recall5": 0.833333,
+          "mrr": 0.712211,
+          "top1": 17,
+          "complete5": 25
+        },
+        "game": {
+          "n": 22,
+          "recall5": 0.954545,
+          "mrr": 0.878788,
+          "top1": 18,
+          "complete5": 21
+        },
+        "hardware": {
+          "n": 20,
+          "recall5": 1.0,
+          "mrr": 0.883333,
+          "top1": 16,
+          "complete5": 20
+        },
+        "ide": {
+          "n": 14,
+          "recall5": 0.857143,
+          "mrr": 0.665675,
+          "top1": 7,
+          "complete5": 12
+        },
+        "policy": {
+          "n": 7,
+          "recall5": 1.0,
+          "mrr": 1.0,
+          "top1": 7,
+          "complete5": 7
+        },
+        "software": {
+          "n": 5,
+          "recall5": 0.9,
+          "mrr": 0.8,
+          "top1": 3,
+          "complete5": 4
+        },
+        "tool": {
+          "n": 22,
+          "recall5": 0.886364,
+          "mrr": 0.781177,
+          "top1": 15,
+          "complete5": 19
+        },
+        "multi": {
+          "n": 16,
+          "recall5": 0.9375,
+          "mrr": 0.854167,
+          "top1": 12,
+          "complete5": 14
+        },
+        "technical": {
+          "n": 99,
+          "recall5": 0.919192,
+          "mrr": 0.784642,
+          "top1": 66,
+          "complete5": 90
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "B-A": {
+      "delta": 0.308442,
+      "win": 52,
+      "loss": 2,
+      "tie": 100,
+      "interval95": [
+        0.229927,
+        0.387417
+      ]
+    },
+    "C-B": {
+      "delta": 0.090909,
+      "win": 15,
+      "loss": 1,
+      "tie": 138,
+      "interval95": [
+        0.040741,
+        0.147239
+      ]
+    },
+    "C-P": {
+      "delta": 0.029221,
+      "win": 6,
+      "loss": 2,
+      "tie": 146,
+      "interval95": [
+        -0.003247,
+        0.067114
+      ]
+    },
+    "E-B": {
+      "delta": 0.025974,
+      "win": 12,
+      "loss": 9,
+      "tie": 133,
+      "interval95": [
+        -0.027211,
+        0.080645
+      ]
+    },
+    "D-B": {
+      "delta": -0.191558,
+      "win": 12,
+      "loss": 43,
+      "tie": 99,
+      "interval95": [
+        -0.295031,
+        -0.088757
+      ]
+    },
+    "E-C": {
+      "delta": -0.064935,
+      "win": 1,
+      "loss": 12,
+      "tie": 141,
+      "interval95": [
+        -0.107143,
+        -0.026316
+      ]
+    },
+    "E-P": {
+      "delta": -0.035714,
+      "win": 4,
+      "loss": 11,
+      "tie": 139,
+      "interval95": [
+        -0.077381,
+        0.006494
+      ]
+    }
+  },
+  "generation": {
+    "input": 309378,
+    "output": 20664,
+    "truncated": 7
+  }
+}

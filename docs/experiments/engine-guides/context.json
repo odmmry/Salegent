@@ -1,0 +1,938 @@
+{
+  "model": "deepseek-flash",
+  "sections": 46,
+  "count": 24,
+  "answerable": 18,
+  "digests": {
+    "engine_cases.json": "da770e580dd72d04d6cf2f756337756b1fbbe7b6415335e84bd85e6f602fddde",
+    "engines.json": "4076031660b87e5a3d8d65b614be3c0fbb38ad4305c828201d926abd88dc1c84",
+    "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+    "topics.json": "ddb231ff4db5f82c7b7ab181c903d7d169c5d001c6f23836006615b9a05263d4",
+    "eval_guide_context.py": "9f462d026f533c81606bfc5bc8de4252ce5ce7ba68ba9c446ef5e1d9f8d74183",
+    "guide_index.py": "0a7d76073f67e67358896c3d3918a081b5182844b0ff043274b47c248897df0e",
+    "guide_policy.py": "ba76aa5de1cb6bd9b7ccaab5c291c05fbfecb79d8fc45b90463263741e558105",
+    "guide_scope.py": "cae086122319ff1b5743f2dd7a33ef4fcf070c239960ea3075f55b0602cafda0",
+    "consult.py": "a045b89ed0e50e2bf0c47bf48593cad566aa52e29aed706242411e9351c7f90e",
+    "retrieval.py": "4185868eb5c6e1e4d5e333074a860ecd1ffd8e2532e653dd98338eaf440af1d8"
+  },
+  "totals": {
+    "full": {
+      "covered": 18,
+      "characters": 244498,
+      "input_tokens": 106501,
+      "correct": 22,
+      "correct_abstentions": 5
+    },
+    "scoped": {
+      "covered": 18,
+      "characters": 31283,
+      "input_tokens": 22683,
+      "correct": 23,
+      "correct_abstentions": 6
+    },
+    "top3": {
+      "covered": 18,
+      "characters": 16226,
+      "input_tokens": 16631,
+      "correct": 23,
+      "correct_abstentions": 6
+    }
+  },
+  "results": [
+    {
+      "case": "e01",
+      "target": [
+        "ue_win_os"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10176,
+          "input_tokens": 4431,
+          "selected": [
+            "ue_win_os"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 9,
+          "characters": 2256,
+          "input_tokens": 1328,
+          "selected": [
+            "ue_win_os"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 825,
+          "input_tokens": 768,
+          "selected": [
+            "ue_win_os"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e02",
+      "target": [
+        "ue_win_cpu"
+      ],
+      "results": {
+        "scoped": {
+          "count": 9,
+          "characters": 2268,
+          "input_tokens": 1335,
+          "selected": [
+            "ue_win_cpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 798,
+          "input_tokens": 737,
+          "selected": [
+            "ue_win_cpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10188,
+          "input_tokens": 4438,
+          "selected": [
+            "ue_win_cpu"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e03",
+      "target": [
+        "ue_win_ram",
+        "ue_win_gpu"
+      ],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 765,
+          "input_tokens": 738,
+          "selected": [
+            "ue_win_ram",
+            "ue_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10187,
+          "input_tokens": 4440,
+          "selected": [
+            "ue_win_ram",
+            "ue_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 9,
+          "characters": 2267,
+          "input_tokens": 1337,
+          "selected": [
+            "ue_win_ram",
+            "ue_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e04",
+      "target": [
+        "ue_win_ide",
+        "ue_win_redist"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4439,
+          "selected": [
+            "ue_win_ide",
+            "ue_win_redist"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 9,
+          "characters": 2269,
+          "input_tokens": 1336,
+          "selected": [
+            "ue_win_ide",
+            "ue_win_redist"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 762,
+          "input_tokens": 707,
+          "selected": [
+            "ue_win_ide",
+            "ue_win_redist"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e05",
+      "target": [
+        "ue_win_lumen",
+        "ue_win_nanite"
+      ],
+      "results": {
+        "scoped": {
+          "count": 9,
+          "characters": 2280,
+          "input_tokens": 1339,
+          "selected": [
+            "ue_win_lumen",
+            "ue_win_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 943,
+          "input_tokens": 813,
+          "selected": [
+            "ue_win_lumen",
+            "ue_win_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10200,
+          "input_tokens": 4442,
+          "selected": [
+            "ue_win_lumen",
+            "ue_win_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e06",
+      "target": [
+        "ue_win_tsr"
+      ],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 864,
+          "input_tokens": 779,
+          "selected": [
+            "ue_win_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4439,
+          "selected": [
+            "ue_win_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 9,
+          "characters": 2269,
+          "input_tokens": 1336,
+          "selected": [
+            "ue_win_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e07",
+      "target": [
+        "ue_mac_os",
+        "ue_mac_ide"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4444,
+          "selected": [
+            "ue_mac_os",
+            "ue_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 7,
+          "characters": 1537,
+          "input_tokens": 1053,
+          "selected": [
+            "ue_mac_os",
+            "ue_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 669,
+          "input_tokens": 697,
+          "selected": [
+            "ue_mac_os",
+            "ue_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e08",
+      "target": [
+        "ue_mac_ram",
+        "ue_mac_chip"
+      ],
+      "results": {
+        "scoped": {
+          "count": 7,
+          "characters": 1536,
+          "input_tokens": 1046,
+          "selected": [
+            "ue_mac_ram",
+            "ue_mac_chip"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 689,
+          "input_tokens": 700,
+          "selected": [
+            "ue_mac_ram",
+            "ue_mac_chip"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10188,
+          "input_tokens": 4437,
+          "selected": [
+            "ue_mac_ram",
+            "ue_mac_chip"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e09",
+      "target": [
+        "ue_mac_nanite"
+      ],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 747,
+          "input_tokens": 727,
+          "selected": [
+            "ue_mac_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4441,
+          "selected": [
+            "ue_mac_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 7,
+          "characters": 1537,
+          "input_tokens": 1050,
+          "selected": [
+            "ue_mac_nanite"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e10",
+      "target": [
+        "ue_mac_lumen",
+        "ue_mac_tsr"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10195,
+          "input_tokens": 4448,
+          "selected": [
+            "ue_mac_lumen",
+            "ue_mac_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 7,
+          "characters": 1543,
+          "input_tokens": 1057,
+          "selected": [
+            "ue_mac_lumen",
+            "ue_mac_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 785,
+          "input_tokens": 753,
+          "selected": [
+            "ue_mac_lumen",
+            "ue_mac_tsr"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e11",
+      "target": [
+        "ue55_mac_os",
+        "ue55_mac_ide"
+      ],
+      "results": {
+        "scoped": {
+          "count": 2,
+          "characters": 528,
+          "input_tokens": 648,
+          "selected": [
+            "ue55_mac_os",
+            "ue55_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 2,
+          "characters": 528,
+          "input_tokens": 648,
+          "selected": [
+            "ue55_mac_os",
+            "ue55_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4441,
+          "selected": [
+            "ue55_mac_os",
+            "ue55_mac_ide"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e12",
+      "target": [
+        "ue55_mac_os"
+      ],
+      "results": {
+        "top3": {
+          "count": 2,
+          "characters": 521,
+          "input_tokens": 638,
+          "selected": [
+            "ue55_mac_os"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10182,
+          "input_tokens": 4431,
+          "selected": [
+            "ue55_mac_os"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 2,
+          "characters": 521,
+          "input_tokens": 638,
+          "selected": [
+            "ue55_mac_os"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e13",
+      "target": [
+        "unity_ram",
+        "unity_io"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4437,
+          "selected": [
+            "unity_ram",
+            "unity_io"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 2,
+          "characters": 474,
+          "input_tokens": 611,
+          "selected": [
+            "unity_ram",
+            "unity_io"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 2,
+          "characters": 474,
+          "input_tokens": 611,
+          "selected": [
+            "unity_ram",
+            "unity_io"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e14",
+      "target": [
+        "unity_win_os",
+        "unity_win_gpu"
+      ],
+      "results": {
+        "scoped": {
+          "count": 5,
+          "characters": 1184,
+          "input_tokens": 885,
+          "selected": [
+            "unity_win_os",
+            "unity_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 772,
+          "input_tokens": 723,
+          "selected": [
+            "unity_win_os",
+            "unity_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10191,
+          "input_tokens": 4441,
+          "selected": [
+            "unity_win_os",
+            "unity_win_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e15",
+      "target": [
+        "unity_win_arm"
+      ],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 769,
+          "input_tokens": 716,
+          "selected": [
+            "unity_win_arm"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10182,
+          "input_tokens": 4433,
+          "selected": [
+            "unity_win_arm"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 5,
+          "characters": 1175,
+          "input_tokens": 877,
+          "selected": [
+            "unity_win_arm"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e16",
+      "target": [
+        "unity_mac_os",
+        "unity_mac_bake"
+      ],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10192,
+          "input_tokens": 4445,
+          "selected": [
+            "unity_mac_os",
+            "unity_mac_bake"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "scoped": {
+          "count": 4,
+          "characters": 913,
+          "input_tokens": 789,
+          "selected": [
+            "unity_mac_os",
+            "unity_mac_bake"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 739,
+          "input_tokens": 720,
+          "selected": [
+            "unity_mac_os",
+            "unity_mac_bake"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e17",
+      "target": [
+        "unity_linux_os",
+        "unity_linux_gpu"
+      ],
+      "results": {
+        "scoped": {
+          "count": 5,
+          "characters": 1172,
+          "input_tokens": 873,
+          "selected": [
+            "unity_linux_os",
+            "unity_linux_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 824,
+          "input_tokens": 734,
+          "selected": [
+            "unity_linux_os",
+            "unity_linux_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4438,
+          "selected": [
+            "unity_linux_os",
+            "unity_linux_gpu"
+          ],
+          "covered": true,
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e18",
+      "target": [
+        "unity_linux_wayland"
+      ],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 756,
+          "input_tokens": 714,
+          "selected": [
+            "unity_linux_wayland",
+            "unity_linux_os"
+          ],
+          "covered": true,
+          "correct": false
+        },
+        "full": {
+          "count": 46,
+          "characters": 10185,
+          "input_tokens": 4438,
+          "selected": [
+            "unity_linux_os",
+            "unity_linux_wayland"
+          ],
+          "covered": true,
+          "correct": false
+        },
+        "scoped": {
+          "count": 5,
+          "characters": 1168,
+          "input_tokens": 873,
+          "selected": [
+            "unity_linux_os",
+            "unity_linux_wayland"
+          ],
+          "covered": true,
+          "correct": false
+        }
+      }
+    },
+    {
+      "case": "e19",
+      "target": [],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10182,
+          "input_tokens": 4431,
+          "selected": [],
+          "correct": true
+        },
+        "scoped": {
+          "count": 7,
+          "characters": 1530,
+          "input_tokens": 1040,
+          "selected": [],
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 662,
+          "input_tokens": 684,
+          "selected": [],
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e20",
+      "target": [],
+      "results": {
+        "scoped": {
+          "count": 2,
+          "characters": 528,
+          "input_tokens": 641,
+          "selected": [],
+          "correct": true
+        },
+        "top3": {
+          "count": 2,
+          "characters": 528,
+          "input_tokens": 641,
+          "selected": [],
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10189,
+          "input_tokens": 4434,
+          "selected": [],
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e21",
+      "target": [],
+      "results": {
+        "top3": {
+          "count": 3,
+          "characters": 836,
+          "input_tokens": 746,
+          "selected": [],
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10191,
+          "input_tokens": 4441,
+          "selected": [],
+          "correct": true
+        },
+        "scoped": {
+          "count": 5,
+          "characters": 1184,
+          "input_tokens": 885,
+          "selected": [],
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e22",
+      "target": [],
+      "results": {
+        "full": {
+          "count": 46,
+          "characters": 10180,
+          "input_tokens": 4431,
+          "selected": [],
+          "correct": true
+        },
+        "scoped": {
+          "count": 4,
+          "characters": 901,
+          "input_tokens": 775,
+          "selected": [],
+          "correct": true
+        },
+        "top3": {
+          "count": 3,
+          "characters": 727,
+          "input_tokens": 706,
+          "selected": [],
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e23",
+      "target": [],
+      "results": {
+        "scoped": {
+          "count": 0,
+          "characters": 120,
+          "input_tokens": 465,
+          "selected": [],
+          "correct": true
+        },
+        "top3": {
+          "count": 0,
+          "characters": 120,
+          "input_tokens": 465,
+          "selected": [],
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10182,
+          "input_tokens": 4430,
+          "selected": [],
+          "correct": true
+        }
+      }
+    },
+    {
+      "case": "e24",
+      "target": [],
+      "results": {
+        "top3": {
+          "count": 0,
+          "characters": 123,
+          "input_tokens": 466,
+          "selected": [],
+          "correct": true
+        },
+        "full": {
+          "count": 46,
+          "characters": 10185,
+          "input_tokens": 4431,
+          "selected": [
+            "unity_mac_os"
+          ],
+          "correct": false
+        },
+        "scoped": {
+          "count": 0,
+          "characters": 123,
+          "input_tokens": 466,
+          "selected": [],
+          "correct": true
+        }
+      }
+    }
+  ]
+}

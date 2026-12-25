@@ -1,0 +1,20 @@
+[
+  ["Solidworks 是否能在苹果本直接画三维零件，还是只能浏览？","sw_platform"],
+  ["工作室还没把 Win10 升级，能用新版 Solidworks 吗","sw_windows"],
+  ["给 SOLIDWORKS 建模的机器配多大的运行内存合适","sw_memory"],
+  ["把 Solidworks 放进云桌面，Composer 组件可以照常跑吗","sw_vm"],
+  ["如何确认某块卡和驱动组合在 SOLIDWORKS 的认证清单里","sw_gpu"],
+  ["Inventor 有没有 macOS 版可以本地跑，还是只能装 Windows","inv_platform"],
+  ["Inventor 得打开好几千个零部件的模型，内存要加到多大","inv_memory"],
+  ["Inventor 对图形适配器的 VRAM 和每秒传输量有什么要求","inv_gpu"],
+  ["空闲磁盘还剩二十多个 G，能把 Inventor 装完吗","inv_storage"],
+  ["Inventor 跟表格工具交互一定得买微软 Office 吗","inv_sheet"],
+  ["给 Inventor 选 CPU 看主频还是核心数，有具体门槛吗","inv_cpu"],
+  ["想在苹果 M 系列上做 Revit 项目，是不是要装虚拟机","rvt_mac"],
+  ["Revit 迁移几年前的项目，跑起来对内存有什么额外要求","rvt_ram"],
+  ["Revit 2026 可以装在 32 位的 Win10 上吗","rvt_os"],
+  ["旧款 Intel 架构的 MacBook 还能安装 MATLAB R2026a 吗","mat_chip"],
+  ["为什么 Apple Silicon 上打开 MATLAB 要先装 JRE","mat_java"],
+  ["用 MATLAB 接外部设备做 Desktop Real-Time，在苹果系统有没有限制","mat_realtime"],
+  ["MATLAB 里要做 Polyspace 代码分析，M 芯片的本能不能满足","mat_poly"]
+]

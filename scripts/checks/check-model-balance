@@ -1,0 +1,21 @@
+#!/bin/bash
+# 只连接本次演练的临时 Redis。无需模型密钥，结束后只清理这个 Compose 项目。
+set -eu
+cd "$(dirname "$0")/../.."
+export TEST_PROJECT="salegent-balance-$(openssl rand -hex 6)"
+test_compose() {
+  SALEGENT_REDIS_PORT=0 scripts/infra -p "$TEST_PROJECT" "$@"
+}
+trap 'test_compose down -v' EXIT
+test_compose up -d --wait redis
+set -a
+source .tools/middleware.env
+set +a
+export SALEGENT_REDIS_PORT="$(test_compose port redis 6379 | awk -F: '{print $NF}')"
+[[ "$SALEGENT_REDIS_PORT" =~ ^[1-9][0-9]+$ && "$SALEGENT_REDIS_PORT" != 16379 ]]
+export SALEGENT_REDIS_ENABLED=true
+unset OPENAI_API_KEY
+if [[ "${1:-}" == "--browser" ]]; then
+  SALEGENT_MODEL_POOL="$TEST_PROJECT" agent/.venv/bin/python scripts/checks/check-adjustments-local.py --shared
+fi
+PYTHONPATH="$PWD/agent" agent/.venv/bin/python -u scripts/checks/check_model_balance.py

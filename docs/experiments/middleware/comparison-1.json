@@ -1,0 +1,28 @@
+{
+  "sweep_lag_s": 5.15,
+  "mysql": {
+    "n": 1200,
+    "workers": 8,
+    "requests_s": 1398.6,
+    "median_ms": 5.11,
+    "p95_ms": 9.66,
+    "template_table_reads": 1200
+  },
+  "redis": {
+    "n": 1200,
+    "workers": 8,
+    "requests_s": 1464.7,
+    "median_ms": 4.91,
+    "p95_ms": 8.85,
+    "template_table_reads": 0
+  },
+  "local_redis": {
+    "n": 1200,
+    "workers": 8,
+    "requests_s": 1793.8,
+    "median_ms": 4.0,
+    "p95_ms": 7.4,
+    "template_table_reads": 0
+  },
+  "queue_lag_s": 0.1
+}

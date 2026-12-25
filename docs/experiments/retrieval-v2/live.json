@@ -1,0 +1,2090 @@
+{
+ "n01-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity22_mac_bake",
+   "unity22_ram",
+   "unity22_mac_os"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3
+   ],
+   "selected": []
+  },
+  "tokens": 469,
+  "attempts": 1,
+  "ms": 1744.58
+ },
+ "n01-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 2022.3 Mac 120帧 性能表现",
+    "Unity 2022.3 Mac 跑满 120 帧 支持情况",
+    "Unity 2022.3 macOS 帧率上限 120 帧 限制"
+   ],
+   "query": "Unity 2022.3 在 Mac 上能否跑满 120 帧 性能表现"
+  },
+  "tokens": 420,
+  "attempts": 1,
+  "ms": 1875.0
+ },
+ "n02-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_mac_ide",
+   "ue_mac_tsr",
+   "ue_mac_ram",
+   "ue_mac_lumen",
+   "ue_mac_os",
+   "ue_mac_chip",
+   "ue_mac_nanite"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    6,
+    4,
+    7,
+    2,
+    3,
+    5,
+    1
+   ],
+   "selected": []
+  },
+  "tokens": 596,
+  "attempts": 1,
+  "ms": 893.42
+ },
+ "n02-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "UE 5.6 Mac 开发机 编辑器 耗电量 每小时",
+    "UE 5.6 Mac 编辑器 功耗 一小时",
+    "Unreal Engine 5.6 Mac 开发机 电池续航 编辑器"
+   ],
+   "query": "UE 5.6 Mac 开发机 开着编辑器 一小时 耗电多少"
+  },
+  "tokens": 389,
+  "attempts": 1,
+  "ms": 1231.02
+ },
+ "n03-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "inv_memory",
+   "inv_cpu",
+   "inv_storage",
+   "inv_gpu",
+   "inv_platform",
+   "inv_sheet"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6
+   ],
+   "selected": []
+  },
+  "tokens": 688,
+  "attempts": 1,
+  "ms": 2655.14
+ },
+ "n03-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Inventor 2026 一万件装配体 渲染 需要 多少秒",
+    "Inventor 2026 大型装配体 10000 件 渲染 性能 耗时",
+    "Inventor 2026 渲染 10000 零件 装配体 时间"
+   ],
+   "query": "Autodesk Inventor 2026 对一万件装配体进行渲染需要多少秒"
+  },
+  "tokens": 350,
+  "attempts": 1,
+  "ms": 952.75
+ },
+ "n04-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "sw_memory",
+   "sw_windows",
+   "sw_platform",
+   "sw_gpu",
+   "sw_vm"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "selected": []
+  },
+  "tokens": 564,
+  "attempts": 1,
+  "ms": 1076.86
+ },
+ "n04-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "SOLIDWORKS 2026 学生订阅 年费 价格",
+    "SOLIDWORKS 2026 学生版 订阅 每年 费用",
+    "SOLIDWORKS 2026 学生订阅 官方 定价"
+   ],
+   "query": "SOLIDWORKS 2026 学生订阅 每年 价格 多少钱"
+  },
+  "tokens": 338,
+  "attempts": 1,
+  "ms": 1329.84
+ },
+ "n05-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "rvt_ram",
+   "rvt_os",
+   "rvt_mac"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3
+   ],
+   "selected": []
+  },
+  "tokens": 513,
+  "attempts": 1,
+  "ms": 1054.14
+ },
+ "n05-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Revit 2026 Windows 保存项目 平均耗时",
+    "Revit 2026 Windows 项目保存 平均秒数",
+    "Revit 2026 Windows save project average time seconds"
+   ],
+   "query": "Revit 2026 Windows 保存项目 平均耗时 秒"
+  },
+  "tokens": 379,
+  "attempts": 1,
+  "ms": 1604.55
+ },
+ "n06-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "mat_chip",
+   "mat_poly",
+   "mat_java",
+   "mat_realtime"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    4,
+    3
+   ],
+   "selected": []
+  },
+  "tokens": 484,
+  "attempts": 1,
+  "ms": 1662.89
+ },
+ "n06-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "MATLAB R2026a macOS 苹果本 FooLab 第三方插件 支持 兼容性",
+    "FooLab 插件 MATLAB R2026a Mac 苹果电脑 是否支持",
+    "MATLAB R2026a 第三方插件 FooLab 苹果本 支持情况"
+   ],
+   "query": "MATLAB R2026a 苹果本 Mac macOS 第三方插件 FooLab 支持 兼容性"
+  },
+  "tokens": 519,
+  "attempts": 1,
+  "ms": 2871.99
+ },
+ "n07-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_ram",
+   "unity62_win_os",
+   "unity62_io",
+   "unity62_win_gpu",
+   "unity62_win_arm"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    3,
+    1,
+    2,
+    4,
+    5
+   ],
+   "selected": []
+  },
+  "tokens": 512,
+  "attempts": 1,
+  "ms": 1835.29
+ },
+ "n07-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.2 编辑器 Windows 安装后占用硬盘空间 GB",
+    "Unity 6.2 Windows 系统要求 磁盘空间 安装大小",
+    "Unity Hub 安装 Unity 6.2 编辑器 硬盘占用 GB"
+   ],
+   "query": "Unity 6.2 Windows 编辑器安装完成后占用硬盘空间精确多少 GB"
+  },
+  "tokens": 310,
+  "attempts": 1,
+  "ms": 2054.37
+ },
+ "n08-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue55_mac_os",
+   "ue55_mac_ide"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2
+   ],
+   "selected": []
+  },
+  "tokens": 348,
+  "attempts": 1,
+  "ms": 1480.35
+ },
+ "n08-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unreal Engine 5.5 官方文档 Mac 硬件光线追踪 支持情况",
+    "UE 5.5 发布说明 Mac 平台 光线追踪 硬件加速",
+    "Unreal Engine 5.5 Mac 平台支持 系统要求 硬件光追"
+   ],
+   "query": "Unreal Engine 5.5 Mac 硬件光线追踪 官方 支持 说明"
+  },
+  "tokens": 350,
+  "attempts": 1,
+  "ms": 1152.76
+ },
+ "v01-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity22_linux_gpu",
+   "unity22_linux_os",
+   "unity22_ram"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 549,
+  "attempts": 1,
+  "ms": 2869.48
+ },
+ "v01-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 2022.3 Linux Ubuntu 18.04 系统要求 兼容性",
+    "Ubuntu 18.04 独立显卡驱动 官方下载 NVIDIA AMD",
+    "Unity 2022.3 Linux 显卡驱动 推荐 官方来源"
+   ],
+   "query": "Unity 2022.3 Linux Ubuntu 18.04 兼容性 系统要求 独立显卡驱动 官方下载来源"
+  },
+  "tokens": 549,
+  "attempts": 1,
+  "ms": 1757.9
+ },
+ "v02-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_linux_wayland",
+   "unity62_linux_gpu",
+   "unity62_linux_os",
+   "unity62_ram",
+   "unity62_io"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 640,
+  "attempts": 1,
+  "ms": 3060.32
+ },
+ "v02-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Ubuntu 24.04 Unity 6000.2 Wayland NVIDIA 驱动版本要求",
+    "Unity 6000.2 Linux Wayland NVIDIA 驱动支持版本",
+    "Ubuntu 24.04 NVIDIA Wayland 驱动升级 版本"
+   ],
+   "query": "Ubuntu 24.04 Unity 6000.2 Wayland NVIDIA 驱动版本 升级"
+  },
+  "tokens": 293,
+  "attempts": 1,
+  "ms": 1396.02
+ },
+ "v03-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_linux_os",
+   "unity62_linux_gpu",
+   "unity62_linux_wayland",
+   "unity62_ram",
+   "unity62_io"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 642,
+  "attempts": 1,
+  "ms": 1582.73
+ },
+ "v03-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.2 Linux 系统版本要求 确认",
+    "Unity 6.2 Linux GPU 接口要求 确认"
+   ],
+   "query": "Unity 6.2 Linux 安装 系统版本要求 GPU 接口要求 确认"
+  },
+  "tokens": 427,
+  "attempts": 1,
+  "ms": 2983.42
+ },
+ "v04-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity22_mac_bake",
+   "unity22_mac_os",
+   "unity22_ram"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 395,
+  "attempts": 1,
+  "ms": 861.73
+ },
+ "v04-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 2022.3 光照贴图烘焙 使用 CPU 而不是 GPU 的设置",
+    "M1 Mac Unity 2022.3 光照贴图烘焙 GPU 支持情况",
+    "Unity Progressive GPU Lightmapper Apple Silicon M1 Mac 是否可用"
+   ],
+   "query": "Unity 2022.3 M1 Mac 光照贴图烘焙 CPU 代替 GPU 是否支持"
+  },
+  "tokens": 294,
+  "attempts": 1,
+  "ms": 1181.96
+ },
+ "v05-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_mac_bake",
+   "unity62_mac_os",
+   "unity62_ram",
+   "unity62_io"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 574,
+  "attempts": 1,
+  "ms": 1373.39
+ },
+ "v05-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.2 Apple Silicon Mac 转译层 Rosetta 可以卸载吗",
+    "Unity 6.2 烘焙 使用哪种芯片 Apple Silicon CPU GPU",
+    "Unity 6.2 Apple Silicon Mac 转译层 卸载 烘焙 芯片 配置"
+   ],
+   "query": "Unity 6.2 Apple Silicon Mac 转译层 Rosetta 能否卸载 烘焙 使用哪种芯片 CPU GPU"
+  },
+  "tokens": 797,
+  "attempts": 1,
+  "ms": 2990.26
+ },
+ "v06-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_io",
+   "unity62_ram"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 508,
+  "attempts": 1,
+  "ms": 3119.72
+ },
+ "v06-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6000.2 组机器 内存配置 怎么选",
+    "Unity 6000.2 构建大量小文件 磁盘更看重什么能力"
+   ],
+   "query": "Unity 6000.2 组机器 内存怎么选 构建大量小文件 磁盘更看重什么能力"
+  },
+  "tokens": 439,
+  "attempts": 1,
+  "ms": 1351.95
+ },
+ "v07-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity22_win_gpu",
+   "unity22_win_os",
+   "unity22_ram"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 466,
+  "attempts": 1,
+  "ms": 1185.38
+ },
+ "v07-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 2022.3 Windows 7 SP1 系统要求 32位 64位 位数限制",
+    "Unity 2022.3 Windows 7 SP1 显卡 DirectX 版本要求"
+   ],
+   "query": "Unity 2022.3 在 Windows 7 SP1 学校机房运行的位数限制（32位/64位）及显卡 DirectX 版本要求"
+  },
+  "tokens": 546,
+  "attempts": 1,
+  "ms": 3149.09
+ },
+ "v08-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity62_win_gpu",
+   "unity62_ram",
+   "unity62_win_arm",
+   "unity62_win_os",
+   "unity62_io"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    3,
+    1,
+    4,
+    2,
+    5
+   ],
+   "selected": [
+    3,
+    1
+   ]
+  },
+  "tokens": 625,
+  "attempts": 1,
+  "ms": 1985.2
+ },
+ "v08-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.2 Windows ARM 二进制插件 兼容性",
+    "Unity 6.2 Windows ARM Vulkan 支持 兼容性"
+   ],
+   "query": "Unity 6.2 Windows ARM 笔记本 二进制插件 Vulkan 兼容性支持"
+  },
+  "tokens": 491,
+  "attempts": 1,
+  "ms": 2926.42
+ },
+ "v09-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity_linux_os",
+   "unity_linux_gpu",
+   "unity_ram",
+   "unity_linux_wayland",
+   "unity_io"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    4,
+    2,
+    3,
+    5
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 557,
+  "attempts": 1,
+  "ms": 1110.03
+ },
+ "v09-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.0 编辑器 Linux X11 支持吗",
+    "Unity 6.0 编辑器 Linux 支持的 Ubuntu 版本名单"
+   ],
+   "query": "Unity 6.0 编辑器 Linux X11 支持吗 Ubuntu 支持版本名单"
+  },
+  "tokens": 521,
+  "attempts": 1,
+  "ms": 1458.71
+ },
+ "v10-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "unity_ram",
+   "unity_win_os",
+   "unity_io",
+   "unity_win_gpu",
+   "unity_win_arm"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    4,
+    3,
+    5
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 595,
+  "attempts": 1,
+  "ms": 1140.93
+ },
+ "v10-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unity 6.0 Windows 系统要求 x64 最低支持 Windows 版本",
+    "Unity 6.0 工作站 内存要求 建议内存 GB"
+   ],
+   "query": "Unity 6.0 Windows 工作站 x64 系统版本要求 最低 Windows 版本 内存建议 至少 GB"
+  },
+  "tokens": 301,
+  "attempts": 1,
+  "ms": 1515.27
+ },
+ "v11-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_win_nanite",
+   "ue_win_lumen",
+   "ue_win_ide",
+   "ue_win_tsr",
+   "ue_win_gpu",
+   "ue_win_os",
+   "ue_win_cpu",
+   "ue_win_ram",
+   "ue_win_redist"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    8,
+    7,
+    3,
+    4
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 1151,
+  "attempts": 1,
+  "ms": 2538.42
+ },
+ "v11-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "UE5.6 Windows 虚拟阴影贴图 使用条件 要求",
+    "UE5.6 Windows MegaLights 使用条件 要求"
+   ],
+   "query": "UE5.6 Windows 虚拟阴影贴图和 MegaLights 各自需要什么条件与要求"
+  },
+  "tokens": 386,
+  "attempts": 1,
+  "ms": 2724.52
+ },
+ "v12-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_win_ram",
+   "ue_win_cpu",
+   "ue_win_gpu",
+   "ue_win_tsr",
+   "ue_win_lumen",
+   "ue_win_ide",
+   "ue_win_nanite",
+   "ue_win_os",
+   "ue_win_redist"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    3,
+    5,
+    7,
+    4,
+    2,
+    8,
+    6,
+    9
+   ],
+   "selected": [
+    1,
+    3
+   ]
+  },
+  "tokens": 956,
+  "attempts": 1,
+  "ms": 1593.56
+ },
+ "v12-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Windows 台式机 虚幻引擎 5.6 内存条建议容量",
+    "Windows 台式机 虚幻引擎 5.6 显卡显存建议容量"
+   ],
+   "query": "Windows 台式机 虚幻引擎 5.6 内存条建议容量 显卡显存建议容量"
+  },
+  "tokens": 332,
+  "attempts": 1,
+  "ms": 966.06
+ },
+ "v13-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_win_redist",
+   "ue_win_cpu",
+   "ue_win_ram",
+   "ue_win_ide",
+   "ue_win_os",
+   "ue_win_lumen",
+   "ue_win_gpu",
+   "ue_win_tsr",
+   "ue_win_nanite"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    7,
+    6,
+    9,
+    8
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 1038,
+  "attempts": 1,
+  "ms": 2945.79
+ },
+ "v13-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unreal Engine 5.6 Windows 源码编译 推荐 CPU 核心数",
+    "Unreal Engine 5.6 Windows 源码构建 运行库 是否需要自行安装"
+   ],
+   "query": "Windows 从源码构建 Unreal Engine 5.6 需要多少核 CPU，运行库是否需要自行安装补充"
+  },
+  "tokens": 424,
+  "attempts": 1,
+  "ms": 2218.53
+ },
+ "v14-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_win_redist",
+   "ue_win_ide",
+   "ue_win_tsr",
+   "ue_win_ram",
+   "ue_win_gpu",
+   "ue_win_nanite",
+   "ue_win_os",
+   "ue_win_cpu",
+   "ue_win_lumen"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    8,
+    7,
+    9,
+    6,
+    5,
+    4,
+    3
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 966,
+  "attempts": 1,
+  "ms": 1619.38
+ },
+ "v14-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unreal Engine 5.6 Windows JetBrains Rider 是否需要安装 Visual Studio 作为编译器",
+    "UE 5.6 Windows 必需依赖 Visual Studio Build Tools 版本要求",
+    "Epic Games Launcher 安装 Unreal Engine 5.6 是否包含全部依赖 缺少构建工具"
+   ],
+   "query": "Unreal Engine 5.6 Windows 已安装 JetBrains Rider 是否仍需要安装 Visual Studio 编译器与依赖；通过 Epic Games Launcher 安装引擎是否会遗漏必需的构建工具依赖"
+  },
+  "tokens": 324,
+  "attempts": 1,
+  "ms": 1171.64
+ },
+ "v15-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_win_lumen",
+   "ue_win_gpu",
+   "ue_win_ram",
+   "ue_win_cpu",
+   "ue_win_tsr",
+   "ue_win_ide",
+   "ue_win_os",
+   "ue_win_nanite",
+   "ue_win_redist"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    8,
+    7,
+    5,
+    3,
+    4,
+    6,
+    9
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 1280,
+  "attempts": 1,
+  "ms": 3412.3
+ },
+ "v15-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Windows UE 5.6 显存建议值",
+    "UE 5.6 Lumen 显卡系列 支持列表",
+    "Unreal Engine 5.6 Windows 显存要求 Lumen 显卡系列"
+   ],
+   "query": "Windows 平台 Unreal Engine 5.6（UE 5.6）显存建议值 与 Lumen 支持的显卡系列列表"
+  },
+  "tokens": 325,
+  "attempts": 1,
+  "ms": 1395.0
+ },
+ "v16-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_mac_nanite",
+   "ue_mac_tsr",
+   "ue_mac_chip",
+   "ue_mac_lumen",
+   "ue_mac_ide",
+   "ue_mac_ram",
+   "ue_mac_os"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    5
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 672,
+  "attempts": 1,
+  "ms": 2798.09
+ },
+ "v16-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unreal Engine 5.6 Mac Apple Silicon M1 虚拟阴影贴图 Virtual Shadow Maps 支持",
+    "UE 5.6 macOS M1 时间超分辨率 Temporal Super Resolution 支持",
+    "UE 5.6 Mac 平台 虚拟阴影贴图 时间超分辨率 硬件要求 Metal"
+   ],
+   "query": "UE 5.6 在 MacBook M1 Apple Silicon 上运行，虚拟阴影贴图 Virtual Shadow Maps 和时间超分辨率 Temporal Super Resolution 是否都支持？"
+  },
+  "tokens": 482,
+  "attempts": 1,
+  "ms": 2800.03
+ },
+ "v17-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_mac_lumen",
+   "ue_mac_nanite",
+   "ue_mac_ide",
+   "ue_mac_ram",
+   "ue_mac_tsr",
+   "ue_mac_os",
+   "ue_mac_chip"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    7,
+    2,
+    5,
+    4,
+    6,
+    3
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 1001,
+  "attempts": 1,
+  "ms": 3518.77
+ },
+ "v17-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "UE 5.6 Mac 光照 软件光追 硬件光追 起点 是否相同",
+    "UE 5.6 Mac 软件光线追踪 硬件光线追踪 光照 起点 差异",
+    "UE 5.6 Mac 光线追踪 软件 硬件 光照 支持 对比"
+   ],
+   "query": "UE 5.6 在 Mac 上做光照时，软件光追和硬件光追的起点是否相同"
+  },
+  "tokens": 459,
+  "attempts": 1,
+  "ms": 1302.94
+ },
+ "v18-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_mac_ide",
+   "ue_mac_os",
+   "ue_mac_ram",
+   "ue_mac_chip",
+   "ue_mac_nanite",
+   "ue_mac_tsr",
+   "ue_mac_lumen"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    7,
+    6
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 691,
+  "attempts": 1,
+  "ms": 1855.4
+ },
+ "v18-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "UE 5.6 Mac 最低 macOS 系统版本要求",
+    "UE 5.6 Mac Xcode 最低版本要求"
+   ],
+   "query": "UE 5.6 Mac 平台 最低 macOS 系统版本 和 Xcode 最低版本 要求"
+  },
+  "tokens": 317,
+  "attempts": 1,
+  "ms": 1980.78
+ },
+ "v19-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue_mac_ram",
+   "ue_mac_chip",
+   "ue_mac_tsr",
+   "ue_mac_ide",
+   "ue_mac_lumen",
+   "ue_mac_os",
+   "ue_mac_nanite"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    5,
+    7,
+    3,
+    6,
+    4
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 928,
+  "attempts": 1,
+  "ms": 3118.93
+ },
+ "v19-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "UE 5.6 Mac 最低芯片要求 支持哪些 Apple 芯片",
+    "UE 5.6 Mac 推荐内存 配置规格要求"
+   ],
+   "query": "Unreal Engine 5.6 Mac 硬件要求 最低芯片门槛 推荐内存"
+  },
+  "tokens": 375,
+  "attempts": 1,
+  "ms": 1307.88
+ },
+ "v20-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "ue55_mac_ide",
+   "ue55_mac_os"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 459,
+  "attempts": 1,
+  "ms": 1023.74
+ },
+ "v20-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Unreal Engine 5.5 macOS Ventura 系统要求 支持",
+    "UE 5.5 macOS Xcode 版本要求 开发工具 是否需要更新",
+    "Mac 不追新 UE 5.5 保留 Ventura Xcode 更新"
+   ],
+   "query": "Unreal Engine 5.5 macOS Ventura 是否支持 以及 Xcode 版本要求 是否需要更新 Mac 不追新"
+  },
+  "tokens": 467,
+  "attempts": 1,
+  "ms": 2294.05
+ },
+ "v21-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "inv_memory",
+   "inv_gpu",
+   "inv_storage",
+   "inv_cpu",
+   "inv_platform",
+   "inv_sheet"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    4,
+    2,
+    5,
+    3,
+    6
+   ],
+   "selected": [
+    1,
+    4
+   ]
+  },
+  "tokens": 785,
+  "attempts": 1,
+  "ms": 2011.25
+ },
+ "v21-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Inventor 2026 大型装配 2000件 CPU 推荐配置",
+    "Inventor 2026 2000件装配 内存 推荐配置"
+   ],
+   "query": "Inventor 2026 2000件装配 CPU 内存 配置要求"
+  },
+  "tokens": 344,
+  "attempts": 1,
+  "ms": 907.47
+ },
+ "v22-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "inv_storage",
+   "inv_cpu",
+   "inv_memory",
+   "inv_sheet",
+   "inv_platform",
+   "inv_gpu"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    4,
+    2,
+    3,
+    5,
+    6
+   ],
+   "selected": [
+    1,
+    4
+   ]
+  },
+  "tokens": 820,
+  "attempts": 1,
+  "ms": 1772.62
+ },
+ "v22-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Inventor 2026 Windows 安装 磁盘空间 系统要求 需要空出多少容量",
+    "Inventor 2026 编辑物料表 BOM 是否需要 Microsoft Office",
+    "Inventor 2026 未安装 Microsoft Office 物料表 BOM 替代方案"
+   ],
+   "query": "Inventor 2026 Windows 安装需要空出多少磁盘空间，安装后编辑物料表/BOM 未安装 Microsoft Office 套件是否有替代方案"
+  },
+  "tokens": 626,
+  "attempts": 1,
+  "ms": 2912.86
+ },
+ "v23-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "inv_sheet",
+   "inv_storage",
+   "inv_platform",
+   "inv_cpu",
+   "inv_gpu",
+   "inv_memory"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 696,
+  "attempts": 1,
+  "ms": 1437.15
+ },
+ "v23-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Inventor 2026 导出 Excel 文件是否需要安装本地 Office",
+    "Inventor 2026 仅导出 Excel 时本地 Excel 是否是必需依赖",
+    "Inventor 2026 导出 Excel 不装本地 Microsoft Office 是否可行"
+   ],
+   "query": "Autodesk Inventor 2026 仅导出 Excel 文件是否必须安装本地 Microsoft Office"
+  },
+  "tokens": 394,
+  "attempts": 1,
+  "ms": 1226.67
+ },
+ "v24-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "inv_gpu",
+   "inv_cpu",
+   "inv_storage",
+   "inv_memory",
+   "inv_platform",
+   "inv_sheet"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    5,
+    1,
+    4,
+    2,
+    3,
+    6
+   ],
+   "selected": [
+    5,
+    1
+   ]
+  },
+  "tokens": 687,
+  "attempts": 1,
+  "ms": 2371.96
+ },
+ "v24-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Autodesk Inventor 2026 Windows 10 系统要求 是否需要升级 Windows",
+    "Autodesk Inventor 2026 显存 显卡要求 看什么指标",
+    "Autodesk Inventor 2026 带宽 硬件要求 看什么指标"
+   ],
+   "query": "Autodesk Inventor 2026 Windows 10 系统要求 是否需要升级 Windows；显存和带宽分别看什么指标"
+  },
+  "tokens": 518,
+  "attempts": 1,
+  "ms": 2671.82
+ },
+ "v25-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "sw_gpu",
+   "sw_platform",
+   "sw_windows",
+   "sw_memory",
+   "sw_vm"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    4,
+    3,
+    2,
+    5
+   ],
+   "selected": [
+    1,
+    4
+   ]
+  },
+  "tokens": 745,
+  "attempts": 1,
+  "ms": 1697.73
+ },
+ "v25-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "SOLIDWORKS 2026 游戏卡 是否通过认证 认证显卡列表 在哪里查看",
+    "SOLIDWORKS 2026 整机购买 16G 还是 32G 如何选择"
+   ],
+   "query": "SOLIDWORKS 2026 游戏显卡 能否通过认证 认证显卡列表在哪里查看 整机买 16G 还是 32G"
+  },
+  "tokens": 477,
+  "attempts": 1,
+  "ms": 1721.0
+ },
+ "v26-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "sw_vm",
+   "sw_platform",
+   "sw_windows",
+   "sw_memory",
+   "sw_gpu"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3,
+    5,
+    4
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 743,
+  "attempts": 1,
+  "ms": 1957.2
+ },
+ "v26-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "SOLIDWORKS 2026 Mac 看图程序 是否可以建模 平台支持",
+    "SOLIDWORKS 2026 Mac 版 建模功能 是否可用",
+    "SOLIDWORKS Composer 虚拟机 运行 支持"
+   ],
+   "query": "SOLIDWORKS 2026 Mac 平台看图程序能否用于建模，SOLIDWORKS Composer 在虚拟机中运行是否受支持"
+  },
+  "tokens": 350,
+  "attempts": 1,
+  "ms": 1830.63
+ },
+ "v27-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "sw_windows",
+   "sw_memory",
+   "sw_platform",
+   "sw_vm",
+   "sw_gpu"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    5,
+    4,
+    3
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 743,
+  "attempts": 1,
+  "ms": 2871.84
+ },
+ "v27-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "SOLIDWORKS 2026 升级旧电脑 操作系统是否需要更换 系统要求",
+    "SOLIDWORKS 2026 旧电脑升级 内存是否需要加装 内存要求"
+   ],
+   "query": "SOLIDWORKS 2026 升级旧电脑 操作系统是否需要更换 内存是否需要加装 系统要求 硬件要求"
+  },
+  "tokens": 411,
+  "attempts": 1,
+  "ms": 1860.59
+ },
+ "v28-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "rvt_ram",
+   "rvt_mac",
+   "rvt_os"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 550,
+  "attempts": 1,
+  "ms": 2691.19
+ },
+ "v28-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Revit 2026 苹果电脑 虚拟机 分配内存 要求",
+    "Revit 2026 Windows 桌面 均衡配置 内存",
+    "Revit 2026 苹果电脑 虚拟机 与 Windows 桌面均衡配置 内存 对比"
+   ],
+   "query": "Revit 2026 在苹果电脑上通过虚拟机运行需要分配多少内存，是否与 Windows 桌面均衡配置相同"
+  },
+  "tokens": 427,
+  "attempts": 1,
+  "ms": 2275.9
+ },
+ "v29-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "rvt_os",
+   "rvt_ram",
+   "rvt_mac"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    2,
+    1,
+    3
+   ],
+   "selected": [
+    2,
+    1
+   ]
+  },
+  "tokens": 516,
+  "attempts": 1,
+  "ms": 1202.2
+ },
+ "v29-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Revit 2026 打开老工程 运行内存 需要预留更多吗",
+    "Revit 2026 Windows 10 版本 支持 系统要求 门槛"
+   ],
+   "query": "Revit 2026 打开老工程 运行内存 预留要求 Windows 10 版本 系统要求 门槛"
+  },
+  "tokens": 565,
+  "attempts": 1,
+  "ms": 1885.55
+ },
+ "v30-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "mat_java",
+   "mat_chip",
+   "mat_poly",
+   "mat_realtime"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "selected": [
+    1,
+    2
+   ]
+  },
+  "tokens": 648,
+  "attempts": 1,
+  "ms": 2826.71
+ },
+ "v30-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "MATLAB R2026a macOS Intel Mac 旧款是否支持 系统要求",
+    "MATLAB R2026a macOS Apple Silicon M 系列 启动前是否需要安装 Java",
+    "MATLAB R2026a macOS 安装 Java 要求 启动"
+   ],
+   "query": "MATLAB R2026a macOS 苹果笔记本 Intel Mac 是否支持 系统要求 M 系列 Apple Silicon 启动前是否需要安装 Java"
+  },
+  "tokens": 334,
+  "attempts": 1,
+  "ms": 1074.31
+ },
+ "v31-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "mat_poly",
+   "mat_chip",
+   "mat_realtime",
+   "mat_java"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    3,
+    2,
+    4
+   ],
+   "selected": [
+    1,
+    3
+   ]
+  },
+  "tokens": 467,
+  "attempts": 1,
+  "ms": 941.33
+ },
+ "v31-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "MATLAB R2026a Apple 芯片 Apple silicon 平台是否支持 Desktop Real-Time",
+    "MATLAB R2026a Apple 芯片 Apple silicon 平台是否支持 Polyspace Test"
+   ],
+   "query": "MATLAB R2026a 在 Apple 芯片（Apple silicon Mac）上是否支持 Desktop Real-Time 和 Polyspace Test"
+  },
+  "tokens": 300,
+  "attempts": 1,
+  "ms": 884.74
+ },
+ "v32-rank": {
+  "model": "deepseek-flash",
+  "keys": [
+   "mat_poly",
+   "mat_chip",
+   "mat_java",
+   "mat_realtime"
+  ],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "order": [
+    1,
+    2,
+    4,
+    3
+   ],
+   "selected": [
+    1
+   ]
+  },
+  "tokens": 949,
+  "attempts": 1,
+  "ms": 2522.53
+ },
+ "v32-rewrite": {
+  "model": "deepseek-flash",
+  "keys": [],
+  "hashes": {
+   "questions.json": "d6feff7226d5b9a2832e57ca46009d5916b5a87057b2592573a3087cba956d2a",
+   "live.py": "53c7cb71ffc56e29cf5fef293706512b0acc88447289bffb5fdc86ecdb2c305b",
+   "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+   "engines.json": "6fde2ee41160068a71aa2b99d2aae6d16a70b8e526902522dc010d8f0ed8a50f"
+  },
+  "data": {
+   "parts": [
+    "Polyspace Code Prover MATLAB R2026a Mac 原生版 平台支持 系统要求",
+    "MATLAB R2026a Mac 原生版 代码验证 Code Prover 可用性",
+    "R2026a Polyspace Code Prover 支持平台 macOS 原生版"
+   ],
+   "query": "MATLAB R2026a Mac 原生版 代码验证 Polyspace Code Prover 是否可用 平台支持"
+  },
+  "tokens": 475,
+  "attempts": 1,
+  "ms": 1605.2
+ }
+}

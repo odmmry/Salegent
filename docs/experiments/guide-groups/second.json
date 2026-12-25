@@ -1,0 +1,205 @@
+{
+  "model": "deepseek-flash",
+  "count": 150,
+  "totals": {
+    "answered": 115,
+    "clarify": 30,
+    "partial": 5
+  },
+  "passed": {
+    "answered": 98,
+    "clarify": 29,
+    "partial": 3
+  },
+  "mismatch": {
+    "v14": {
+      "expected": [
+        "ue_win_ide",
+        "ue_win_redist"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "v21": {
+      "expected": [
+        "inv_cpu",
+        "inv_memory"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "v22": {
+      "expected": [
+        "inv_storage",
+        "inv_sheet"
+      ],
+      "actual": [
+        "inv_storage"
+      ],
+      "reason": "answered"
+    },
+    "v24": {
+      "expected": [
+        "inv_platform",
+        "inv_gpu"
+      ],
+      "actual": [
+        "inv_platform",
+        "inv_gpu",
+        "inv_memory"
+      ],
+      "reason": "answered"
+    },
+    "v25": {
+      "expected": [
+        "sw_gpu",
+        "sw_memory"
+      ],
+      "actual": [
+        "sw_memory"
+      ],
+      "reason": "partial"
+    },
+    "b03": {
+      "expected": [
+        "sw_gpu"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "b11": {
+      "expected": [
+        "sw_platform",
+        "sw_vm"
+      ],
+      "actual": [
+        "sw_platform",
+        "sw_windows",
+        "sw_vm"
+      ],
+      "reason": "answered"
+    },
+    "h_support": {
+      "expected": [
+        "sw_gpu"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "h_ram_sheet": {
+      "expected": [
+        "inv_memory",
+        "inv_sheet"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "h_revit": {
+      "expected": [
+        "rvt_os",
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_os"
+      ],
+      "reason": "partial"
+    },
+    "e03": {
+      "expected": [
+        "ue_win_ram",
+        "ue_win_gpu"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "e05": {
+      "expected": [
+        "ue_win_lumen",
+        "ue_win_nanite"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "e17": {
+      "expected": [
+        "unity_linux_os",
+        "unity_linux_gpu"
+      ],
+      "actual": [
+        "unity_linux_os",
+        "unity_linux_gpu",
+        "unity_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "e18": {
+      "expected": [
+        "unity_linux_wayland"
+      ],
+      "actual": [
+        "unity_linux_wayland",
+        "unity_linux_gpu"
+      ],
+      "reason": "answered"
+    },
+    "e34": {
+      "expected": [
+        "unity62_linux_os",
+        "unity62_linux_gpu"
+      ],
+      "actual": [
+        "unity62_linux_os",
+        "unity62_linux_gpu",
+        "unity62_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "e36": {
+      "expected": [],
+      "actual": [],
+      "reason": "answered"
+    },
+    "extra_08": {
+      "expected": [
+        "inv_storage"
+      ],
+      "actual": [
+        "inv_storage"
+      ],
+      "reason": "answered"
+    },
+    "extra_17": {
+      "expected": [
+        "ue_mac_tsr",
+        "ue_mac_nanite"
+      ],
+      "actual": [
+        "ue_mac_tsr"
+      ],
+      "reason": "partial"
+    },
+    "parts03": {
+      "expected": [
+        "ue_win_cpu",
+        "ue_win_ram",
+        "ue_win_gpu",
+        "ue_win_ide"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "parts06": {
+      "expected": [
+        "ue_mac_ide",
+        "ue_mac_os",
+        "ue_mac_ram"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    }
+  },
+  "groups": 76,
+  "retried": 34,
+  "model_calls": 374,
+  "max_reads": 6
+}

@@ -1,0 +1,6 @@
+#!/bin/bash
+# 仅提供知识查询和资料管理。独立启动时不需要模型密钥或交易库连接。
+set -eu
+cd "$(dirname "$0")/../agent"
+unset OPENAI_API_KEY SALEGENT_DB_PASSWORD SALEGENT_GATEWAY_KEY SALEGENT_JWT_KEY
+exec .venv/bin/python -m uvicorn app.knowledge.main:app --host 127.0.0.1 --port "${SALEGENT_KNOWLEDGE_PORT:-18083}"

@@ -1,0 +1,154 @@
+faq-16-1	我先放购物车，明天再买还会涨价或者被抢光吗？
+faq-16-2	同一个型号分别选了两种容量，车里会变成一行两件吗？
+faq-16-3	商品还在车里，为什么总价里少了它的钱？
+faq-16-4	刚加购就断网了，要不要重按一下？
+faq-16-5	购物车数量只剩1，减号按不了，想清空怎么办？
+faq-17-6	点了结算去接个电话，回来那张确认单还能用几分钟？
+faq-17-7	打开确认页后我又往车里放了个鼠标，会一起买吗？
+faq-17-8	同一张单我手抖点了两下提交，会买两次吗？
+faq-17-9	刚撤销订单，还要手动加回购物车吗？
+faq-17-10	最后一步说报价变了，怎么继续买？
+faq-18-11	在演示环境付钱会动用我卡里的余额吗？
+faq-18-12	模拟支付被拒，能在原单重新付吗？
+faq-18-13	付款一直在核对，我可以再按支付吗？
+faq-18-14	我付完就关了浏览器，你们还会继续对账吗？
+faq-31-15	同一单手机响了两遍，钱就一定被扣了两次？
+faq-31-16	能找个真人帮忙核实我被多收的钱吗，入口在哪？
+faq-31-17	上次反映多扣钱的工单，去哪看处理结果？
+faq-19-18	快递走到哪了，在哪儿能看到每一站？
+faq-19-19	页面说正在包装，这算交给快递了吗？
+faq-19-20	快递显示收到了，订单就算完结了吗？
+faq-20-21	钱付过了还没开始包装，两件里能先退一件吗？
+faq-20-22	货还在路上，能叫快递折返直接退钱吗？
+faq-20-23	现在降价了，退回去按哪个价给我钱？
+faq-20-24	退了其中一件，怎么之前那条快递轨迹还没消失？
+faq-30-25	助手算出来能退的那笔钱，现在已经打回卡上了吗？
+faq-30-26	同一种规格上一个退货还没完，还可以再开一单吗？
+faq-45-27	我能趁换货加点钱升级到32G内存吗？
+faq-45-28	换货批准了，旧的还在手上，现在反悔行吗？
+faq-45-29	换的新机收到了，钱是不是也要退回？
+faq-15-30	在笔记本上登出后手机还在线吗？
+policy-16-31	按购物车规则，数量超过可售数怎么计价，是否占用库存？
+policy-17-32	库存从结算还是提交时预占，超时关闭后怎么释放？
+policy-18-33	支付核实超过截止时间后能不能判失败，什么条件允许重试？
+policy-31-34	核对是否多收费要比对哪些凭证，平台离线能确认吗？
+policy-20-35	从已付款到已签收，哪个阶段能整单退款，哪个阶段能按件退？
+policy-30-36	试算完提交时会重新检查哪些资格，哪些情况看不到提交表单？
+policy-45-37	换货在什么阶段预留库存，已退件数和在途申请怎么算？
+case-16-38	顾客加购转圈后又点了一次，结果数量比想买的多，排查案例
+case-16-39	昨天还能买的那一行今天突然不参与购物车合计，客服先看什么？
+case-17-40	客户填完确认单离开半小时，再回来提交不了，如何处理？
+case-17-41	用户拿旧价格的结算页提交，商家刚调完价，为什么下单失败？
+case-17-42	顾客点完提交订单网络就断了，怎么排除重复创建？
+case-18-43	用户在付款后断线，重进来显示核实中，如何接着处理？
+case-18-44	渠道收了钱但成功通知没送到商家端，有什么排查办法？
+case-18-45	付款倒计时归零了却取消不了订单，客服怎么解释？
+case-31-46	查到两条扣款通知的交易号完全一样，应怎么跟客户说明？
+case-31-47	支付记录一次失败一次成功，到底算收了几笔？
+case-31-48	同一订单查出两个不同交易号且都入账成功，怎么处置？
+case-31-49	支付渠道暂时查不通，可以跟顾客保证没收到钱吗？
+case-19-50	仓库已开始打包但还没有快递单号，怎么排查？
+case-20-51	用户点退款的一瞬间仓库开始包装，提示状态不允许怎么办？
+case-30-52	这台笔记本已有一笔退款没结束，新申请被拦了，怎么处理？
+case-45-53	客户想用原来的电脑换另一款型号，客服如何引导？
+case-45-54	换货审批完顾客不想寄回了，如何结束这次售后？
+case-45-55	补寄的机器已收货，用户追问为何没有资金退回记录
+soft-code:1	VS Code 编辑器推荐配多大内存？
+soft-code:2	只装 VSCode 本体大概要留多少硬盘空间？
+soft-code:4	苹果停止推安全更新后还能满足 Visual Studio Code 的系统条件吗？
+soft-code:5	VS Code 支持哪些 Linux 发行版？
+soft-docker-linux:1	在 Linux 上用 Docker Desktop 要开 KVM 吗？
+soft-docker-linux:3	Docker 桌面端在 Linux 下 QEMU 最低版本是多少？
+soft-docker-linux:2,soft-docker-mac:2	Docker Desktop 在 Linux 和 Mac 各自最低要多少内存？
+soft-docker-mac:0	Mac 上下载 Docker Desktop 怎么区分 Intel 和苹果芯片的安装包？
+soft-docker-mac:3	苹果芯片装 Docker Desktop 还需要 Rosetta 吗？
+soft-docker-mac:1	Docker Desktop 支持往前几代 macOS？
+soft-docker-win:0	Docker Desktop Windows 版对 WSL 2 版本的最低要求是什么？
+soft-docker-win:1	Windows 上的 Docker Desktop 要开增强容器隔离，WSL 得升级到多少？
+soft-docker-win:3,soft-docker-win:4	Windows 用 WSL 2 装 Docker Desktop 需要多大内存，虚拟化去哪开？
+soft-sketchup:2,soft-sketchup:3	Windows 下 SketchUp 的经典和新渲染器分别用哪个图形接口？
+soft-sketchup:5	Mac 上 SketchUp 新渲染要哪一代 Metal？
+soft-sketchup:6	SketchUp 2027 在苹果电脑上还有 Intel 版可用吗？
+soft-sketchup:4	SketchUp 开 PBR 材质需要多少显存？
+soft-studio:0,soft-studio:1	安卓开发只用 Android Studio 和同时开模拟器要的内存差多少？
+soft-studio:12	Android Studio 多开一台虚拟机要多留哪些资源？
+soft-studio:6	Windows 跑 Android Studio 模拟器显卡至少几 GB 显存？
+soft-studio:10	Android Studio 支持的 Linux glibc 最低版本？
+soft-studio:8	老 Intel Mac 处理器至少哪一代能装 Android Studio？
+soft-apple-air13:9	2025 款 13 英寸 MacBook Air M4 机身多重？
+soft-apple-air13:1	13寸 M4 MacBook Air 的图形核心有几种可选？
+soft-apple-air15:5	15 寸的 M4 MacBook Air 电池有几瓦时？
+soft-apple-air15:3	MacBook Air 15 英寸 M4 屏幕实际对角线多长？
+soft-apple-air13:6,soft-apple-air13:7	13寸 M4 Air 官方标的上网和看视频各能坚持几小时？
+soft-apple-air13:4,soft-apple-air15:4	M4 的 13 和 15 英寸 MacBook Air 原生分辨率分别是多少？
+soft-apple-mini:4	Mac mini 2024 用 M4 Pro 时内存带宽多少？
+soft-apple-mini:7	2024 款 Mac mini 有万兆网口选项吗？
+soft-apple-mini:2,soft-apple-mini:5	2024 的 Mac mini 普通 M4 和 Pro 两种主机重量差多少？
+soft-apple-studio:3	2025 Mac Studio M3 Ultra 标配多少 CPU 和 GPU 核？
+soft-apple-studio:1	Mac Studio 的 M4 Max 选配版带宽多少？
+soft-apple-imac:3	四口 iMac 24 寸 2024 屏幕亮度能到几尼特？
+soft-apple-imac:2	24 英寸四端口的 iMac 能显示多少像素？
+a121552:5	2024 MacBook Pro 14 英寸基础 M4 运行内存有哪些档？
+a121553:7	14寸 MacBook Pro 2024 的 M4 Pro 或 M4 Max 最大能选多大硬盘？
+a121554:6	2024 年 16 寸 MacBook Pro 电池能量是多少？
+a117735:0	2023 年 11 月 MacBook Pro 14 英寸普通 M3 内存带宽是多少？
+a117736:2	2023年11月的14寸 MacBook Pro M3 Pro / M3 Max 图形处理器有几核？
+a117737:10	2023年11月 16 英寸的 MacBook Pro 背出门有多重？
+a121552:6,a121554:6	2024 年 MacBook Pro 14 英寸 M4 和16 英寸的电池容量差多少？
+jb_idea:7	IntelliJ IDEA 2026.3 远程开发能把项目放在 NFS 上吗？
+jb_idea:8	远程用 IDEA 2026.3 时 OpenSSH 服务端最老能用哪个版本？
+jb_idea:1	装 IntelliJ IDEA 要给运行内存留多少？
+jb_datagrip:5	DataGrip 2026.3 在 Mac 上要求什么版本的系统？
+jb_datagrip:2	DataGrip 要预留多大的硬盘空间？
+jb_pycharm:11	PyCharm 远程开发支持 WSLg 图形转发吗？
+jb_pycharm:6	PyCharm 2026.3 支持哪些 Linux 发行版？
+jb_go:10	GoLand 远程开发能接受的网络延迟上限是多少？
+jb_go:0	GoLand 需要几核处理器？
+jb_ruby:9	RubyMine 跑在容器里支持哪些 Docker 版本？
+jb_clion:4	CLion 可以装在哪些 Windows 版本上？
+jb_clion:3	用 CLion 屏幕分辨率至少多少？
+jb_webstorm:1,jb_webstorm:2	WebStorm 要多大运行内存和磁盘空间？
+jb_webstorm:10	WebStorm 远程连接服务器需要多快的网络？
+steam-jbfdomdejfdnch:1	黑神话悟空用什么显卡才能达到最低配置？
+steam-jbfdomdejfdnch:6,steam-jbfdomdejfdnch:7	黑悟空要多大内存，还要空出多大硬盘？
+steam-jbfdomdejfdnch:5	黑神话悟空推荐档要求哪个版本 DirectX？
+steam-hjibcmlnnmlclk:9	想在 Mac 玩赛博朋克2077，最低芯片门槛是啥？
+steam-hjibcmlnnmlclk:4,steam-hjibcmlnnmlclk:12	赛博朋克2077 在 Windows 和 macOS 推荐内存各多少？
+steam-hjibcmlnnmlclk:5	Windows 上 Cyberpunk 2077 推荐显卡列了哪些型号？
+steam-hnlefdggojakam:9	博德之门3 最低支持哪个苹果系统版本？
+steam-hnlefdggojakam:14	Mac 上博德之门3 推荐处理器是哪款？
+steam-hnlefdggojakam:2	博德之门3 的 Windows 最低显卡需要多少显存？
+steam-hnlefdggojakam:11,steam-hnlefdggojakam:15	博德之门3 在 macOS 的最低和推荐内存分别多大？
+steam-hohnkmmeejnpdh:14	古墓丽影暗影在 macOS 上要求的最低显卡是什么？
+steam-hohnkmmeejnpdh:9	Windows 版古墓丽影暗影推荐 DirectX 几？
+steam-kgjknkplejemlc:21	古墓丽影崛起在 Linux 下官方推荐用什么显卡？
+steam-kgjknkplejemlc:4	古墓丽影崛起 Windows 低配要求的 VR 设备是哪种？
+steam-oaokalfoafjmkp:10	Windows 玩古墓丽影9要多少可用存储？
+steam-oaokalfoafjmkp:13	Mac 版古墓丽影9最低需要多少运行内存？
+steam-kcjehgcmgfiaao:3	荒野大镖客2 推荐用哪颗 CPU？
+steam-kcjehgcmgfiaao:6	大表哥2需要给硬盘腾出多少空间？
+steam-pffihmbaeokphp:8	苹果电脑玩星露谷物语最低要几 G 内存？
+steam-pffihmbaeokphp:15	星露谷物语 Linux 版安装要多少盘符空间？
+steam-plocefjbhilmkl:3,steam-plocefjbhilmkl:7	艾尔登法环最低和推荐的显卡分别是什么？
+steam-plocefjbhilmkl:2	老头环最低运行内存得多大？
+steam-kphbipjncapdmm:19	苹果系统下 OBS Studio 推荐网络条件是什么？
+steam-kphbipjncapdmm:3	Windows 用 OBS 录屏最低要什么显卡？
+steam-pegkbfpllodbmd:24	Blender 在 Linux 的推荐运行内存是几 GB？
+steam-pegkbfpllodbmd:10	Mac 跑 Blender 最低需要哪种处理器？
+steam-pegkbfpllodbmd:3,steam-pegkbfpllodbmd:8	Windows 版 Blender 显卡最低和建议配置有什么差别？
+bl-aancibmlfdnjoj:1	桌面 RTX 4080 在 Blender 5.2.0 的中位分多少？
+bl-apdbedldfjjdbd:3	笔记本 RTX 4070 Laptop GPU 在 Blender 4.5.0 的测试次数？
+bl-cbemelbbogljgn:2	RTX 4070 Ti SUPER 用 Blender 5.1.0 实测的渲染分？
+bl-cfkanpdlaokpfk:6	3060 笔记本显卡跑 Blender 4.3.0 成绩怎么样？
+bl-fkdkpfjnobaegm:3	桌面 RTX 3060 用 Blender 5.0.0 的渲染中位分？
+bl-gepgiaogfhjlpc:4	Blender 4.4.0 桌面 RTX 4060 测了几次？
+bl-glagmddbabcaop:0	RTX 4080 SUPER 在 Blender 5.3.0 的测试表现？
+bl-gncmfcjnmbklcm:6	Blender 4.4.0 下 RTX 4070 SUPER 渲染有多少分？
+bl-hicaockmloiddm:5	Blender 4.2.0 RTX 4070 Ti 的样本量多大？
+bl-iajecacilmeoap:1	RTX 4060 Ti 在 Blender 5.2.0 的分数中位数？
+bl-jmjladonaopphg:8	Blender 4.1.0 下 3060 Ti 跑分怎么样？
+bl-pabpilgaalglaj:4	桌面 RTX 4070 在 Blender 4.5.0 用哪个后端测的？
+bl-pajhhhfllnecog:2	游戏本的 RTX 4060 Laptop GPU 在 Blender 5.1.0 跑多少分？
+bl-pmmcoicagliini:0	RTX 4080 移动版 Blender 5.2.0 跑分中位数？
+bl-gepgiaogfhjlpc:1,bl-pajhhhfllnecog:1	对比 Blender 5.2.0 下 RTX 4060 桌面版和 Laptop 版渲染得分
+bl-pabpilgaalglaj:0,bl-gncmfcjnmbklcm:0	Blender 5.3.0 下 RTX 4070 和 RTX 4070 SUPER 各有多少条实测？

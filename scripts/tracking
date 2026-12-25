@@ -1,0 +1,12 @@
+#!/bin/bash
+# 独立启动物流服务，先通过 scripts/mysql-local start 准备本地账号。
+set -eu
+cd "$(dirname "$0")/.."
+java_bin=java
+if [[ -x .tools/amazon-corretto-21.jdk/Contents/Home/bin/java ]]; then
+  java_bin=.tools/amazon-corretto-21.jdk/Contents/Home/bin/java
+fi
+unset OPENAI_API_KEY SALEGENT_JWT_KEY SALEGENT_DB_PASSWORD SALEGENT_GATEWAY_KEY SALEGENT_RABBIT_PASSWORD SALEGENT_REDIS_PASSWORD
+export SALEGENT_TRACKING_KEY="${SALEGENT_TRACKING_KEY:-$(cat .tools/db/tracking-key)}"
+export TRACKING_DB_PASSWORD="${TRACKING_DB_PASSWORD:-$(cat .tools/db/tracking-password)}"
+exec "$java_bin" -jar backend/salegent-tracking/target/salegent-tracking-0.1.0.jar

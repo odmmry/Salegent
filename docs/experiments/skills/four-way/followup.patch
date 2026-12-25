@@ -1,0 +1,101 @@
+--- a/agent/app/shopping.py
++++ b/agent/app/shopping.py
+@@ -91,7 +91,7 @@
+         default_factory=list, max_length=5, description="根据本轮需求选择最相关的比较字段，按用户关心程度排序")
+     unknown: list[Literal["续航", "软件兼容性", "游戏帧率", "实测性能", "口碑", "其他要求"]] = Field(
+         default_factory=list, max_length=4, description="用户关注但目录无法查证的内容")
+-    explanation: str | None = Field(None, max_length=500, description="结合用途给出一句简短建议。另起一行用 {{product_1.price}}、{{product_1.stock}} 引用第一张卡的字段，编号按最终展示顺序从1起。只允许 focus 中定义的字段。不要写具体数字或声称交易成功")
++    explanation: str | None = Field(None, max_length=500, description="先给自然语言建议。用户在犹豫时，说明不同选择分别适合什么情况，缺信息只追问关键用途。正文不要写数值、价格或库存，也不要声称交易成功。需要引用时另起一行单独写 {{product_1.price}} 等，编号按展示顺序从1起，只引用 focus 字段")
+ 
+ 
+ def product_facts(cards, args, context, inspecting, *, bindings=None):
+@@ -199,6 +199,7 @@
+             "跨会话信息只用授权工具。涉及业务修改须本人确认，预览不能说成已执行。不要展示内部编号或手册。"
+             "每步最多调用一个工具。返回值中 data 是结果，issue 非空时继续核实、解释限制或澄清，勿照念状态码或重复调用。"
+             "价格和库存由卡片展示。"
++            "系统匹配不能证明软件能直接运行。不可把未提及的软件当成用户要求。"
+             + ("当前用户已登录。" if signed_in else "当前是游客，个人业务须先登录，公开咨询和加购预览无需登录。")
+         )
+         self.tools = {
+@@ -210,7 +211,7 @@
+             "prepare_purchase": Tool(Purchase, "顾客已选定某款并要确认配置、明确要买、加购或预览时生成确认卡，不写入。指定机型查库存、问价或看商品卡用 catalog。", self.purchase, available=self.has_purchase_target),
+             "catalog": Tool(Search, "选购时一次提交变化和必用软件，查价查库存用 inspect_only。返回候选后须用 show_products 展示，遵守 display.limit。change_sets 由卡片展示，只需简短邀请核对。", self.catalog, repair_args=True,
+                             repeat_hint=lambda result: result.data.get("guidance") if result.data.get("change_sets") else None),
+-            "show_products": Tool(Selection, "只选 catalog 返回的 SKU，用 focus 指定比较维度，unknown 标明缺少的依据。无匹配选空数组。", self.select, repair_args=True, available=lambda: bool(self.candidates)),
++            "show_products": Tool(Selection, "只选 catalog 返回的 SKU。用 focus 列事实字段，unknown 标明缺少的依据。顾客要建议时用 explanation 说明取舍，建议与数值引用分行。无匹配选空数组。", self.select, repair_args=True, available=lambda: bool(self.candidates)),
+             "service": Tool(Service, "查看购物车或退换货进度，checkout 核对购物车并提供下单确认入口。manage 只引导取消订单。换货、退款退货资格及申请请用 check_refund。", self.service, available=lambda: self.signed_in),
+             "request_login": Tool(Arguments, "游客访问个人业务前显示登录入口，不读取任何个人信息。", self.login, available=lambda: not self.signed_in),
+         }
+@@ -245,6 +246,8 @@
+                 return "卡片已展示取舍。回复仅限一行、一个问句、40字以内，不带数字或分析，不再追问已经给出的优先级。"
+             if re.search(r"\d[\d,.]*\s*(?:公斤|千克|克|元|块|[gt]b?|kg)(?![a-z])", text, re.I):
+                 return "只解释取舍，不列具体数值。页面会自动展示已核对的调整组合。"
++        if self.context.cards and not self.evidence and unverified_compatibility(text):
++            return "请只解释已知的选购取舍。不要从系统类型断言软件兼容，必要时询问软件版本并核实。"
+         if risky(text):
+             return "不要在文字中宣称交易结果、价格或库存。需要实时数据请查询并用 show_products 的 focus 展示，不能核实时说明缺口。"
+         if feedback and feedback.issue in {"interface_unverified", "no_reference", "invalid_citation", "software_no_match"}:
+@@ -291,7 +294,8 @@
+         if needs := self.needs():
+             refs["当前选购条件"] = needs
+         def describe(cards):
+-            return [dict(position=i, name=c["name"], configuration=c.get("configuration", {}))
++            return [dict(position=i, name=c["name"], configuration=c.get("configuration", {}),
++                         unverified=c.get("unknown", []))
+                     for i, c in enumerate(cards, 1)]
+ 
+         if ctx.cards:
+@@ -618,7 +622,7 @@
+         for item in self.cards:
+             prior = previous.get(item["sku"], {})
+             shown.append(dict(sku=item["sku"], name=item["name"], category=item["category"],
+-                              configuration={k: item["specs"][k] for k in ("cpu", "gpu", "ram_gb", "ssd_label")
++                              configuration={k: item["specs"][k] for k in ("os", "cpu", "gpu", "ram_gb", "ssd_label")
+                                              if item["specs"].get(k) is not None},
+                               shown_fen=round(item["yuan"]*100),
+                               unknown=list(dict.fromkeys(prior.get("unknown", []) + gaps))))
+--- a/agent/app/reply.py
++++ b/agent/app/reply.py
+@@ -30,7 +30,7 @@
+     for part in re.split(r"[，。！？；\n]", text):
+         if re.search(r"未能|无法核实|不能确认|尚不确定|不能确定|无法确认|不代表|不等于|并非|不能据此|是否|能否|不能说|不说明|不意味着|未查到", part):
+             continue
+-        if re.search(r"一定能|能正常|可以运行|可以用|支持该|可以直接|完全兼容|原生支持|(?:支持|兼容)(?:的|了|没问题)?[！!\.\s]*$", part):
++        if re.search(r"一定能|能正常|可以(?:直接)?运行|可以用|支持该|可以直接|完全兼容|原生支持|(?:支持|兼容)(?:的|了|没问题)?[！!\.\s]*$", part):
+             return True
+         if re.search(r"无法运行|不支持|不能运行|无法使用|不兼容", part):
+             return True
+--- a/agent/app/order_context.py
++++ b/agent/app/order_context.py
+@@ -36,7 +36,17 @@
+ 
+     def remember(self, question, result):
+         """个人业务查询留操作摘要，避免旧快照冒充实时状态。"""
+-        text = result["answer"][:1200]
++        # 顾客看到的原文由 transcript 保存。模型历史仅保留建议和稳定配置，
++        # 按已绑定的字段移除易变数字，避免下一次比较时把过期报价当成实时售价。
++        text = result["answer"]
++        if result.get("products"):
++            if result.get("action") == "purchase":
++                text = "展示了加购预览，未执行交易。"
++            else:
++                for fact in result.get("fact_refs", ()):
++                    if fact["field"] in {"price", "stock"}:
++                        text = text.replace("，" + fact["display"], "")
++        text = text[:1200]
+         if result.get("adjustments"):
+             text += "\n上次建议（未采纳，需重新查价）：" + " / ".join(a["label"] for a in result["adjustments"])
+         if result["tools"] and result["tools"][-1] in ("inspect_order", "retry_order_checks", "get_fulfillment", "review_cancel", "find_purchases", "list_my_orders", "service", "check_refund", "list_payment_records", "query_payment_status"):
+--- a/agent/app/skills/product-selection/SKILL.md
++++ b/agent/app/skills/product-selection/SKILL.md
+@@ -4,7 +4,9 @@
+ ---
+ # 选购与取舍
+ 
+-先弄清本次要改变什么。用户问“你更推荐哪台”时，给出有依据的取舍理由，说明另一台在哪些情况下更值得选。没有足够信息区分时，问一个能改变选择的问题，勿重复罗列参数。区分不能妥协的门槛、希望满足的偏好和仍待查证的条件。沿用未变条件。用户改口时撤销相应条件，换话题时保留选购进度。
++用户征求建议时，先看两款已核实的差异，再按使用条件说清各自适合谁。只有系统不同就只谈系统选择。不要从品牌或系统猜测续航、性能、兼容性或外设能力。unverified 中的内容仍缺依据。缺少关键信息时只问一个能改变决定的问题，避免罗列参数。
++
++区分不能妥协的门槛、希望满足的偏好和仍待查证的条件。沿用未变条件。用户改口时撤销相应条件，换话题时保留选购进度。
+ 
+ - 要求推荐时用 catalog 同步查询和记录条件。换机型用 alternatives，只换配置时保留型号。单独核价或查库存用 inspect_only，保持原推荐顺序。
+ - 冲突时先找改动最少的方案。用户重新指定排序时替换旧顺序，只有明确要求追加、保留或对调时才合并。保留原门槛和保留原排序要分开处理。用 priority_quote 摘录本轮取舍。

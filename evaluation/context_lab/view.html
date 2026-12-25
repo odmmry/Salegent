@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salegent · 检索对照实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#202d43;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:42px 22px 80px}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;margin:8px 0}h2{font-size:21px;margin:32px 0 8px}p{margin:6px 0 14px}small,summary,th,p{color:#55677c}small{font-size:13px}
+header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;font-weight:700;color:#126464;letter-spacing:.07em}select,input{color:#203650;background:white;border:1px solid #c7d1dd;padding:9px;border-radius:8px;font:inherit;max-width:100%}
+section{border:1px solid #dce3ed;border-radius:12px;background:#fff;overflow:auto;margin:14px 0}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:11px 15px;text-align:right;border-bottom:1px solid #edf0f6}td:first-child,th:first-child{text-align:left}th{font-size:13px}tr:last-child td{border:0}.bar{display:inline-block;width:120px;background:#e4ebf0;margin:0 10px;border-radius:6px;text-align:left}.bar i{display:block;height:8px;border-radius:6px;background:#137874}
+details{border-bottom:1px solid #e7eaf0;padding:12px 18px}details:last-child{border:0}summary{cursor:pointer;color:#192e48;font-weight:600}summary small{float:right;font-weight:400;margin-left:8px}.evidence{margin:12px 0;background:#f3f7fa;padding:12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}.yes{color:#126665;font-weight:650}.no{color:#a14a23}ol{padding-left:1.8em}.row input{flex:1;min-width:170px}li{margin:5px 0}b{font-weight:650}
+@media(max-width:650px){main{padding:20px 12px}td,th{padding:9px}.bar{display:none}summary small{display:block;float:none;margin:0}}
+</style>
+<main>
+<header><span>SALEGENT　/　RAG LAB</span><select id="run" aria-label="语料规模"><option value="pilot">抽样 · 710 个片段</option><option value="full">全库 · 5,378 个片段（无生成组）</option></select></header>
+<h1>给检索片段补什么信息最有用？</h1>
+<p id="desc"></p>
+<div class="row"><select id="group" aria-label="题型"></select><small id="size"></small></div>
+<section><table><thead><tr><th>索引内容</th><th>Recall@5</th><th>MRR</th><th>前五找全</th><th>第一名命中</th></tr></thead><tbody id="body"></tbody></table></section>
+<small>Recall@5 按题计算前五找回的目标比例，再取平均。MRR 取第一条正确证据排名的倒数再平均，越接近 1 越好。技术题须找到具体行，政策和案例按整篇评估。</small>
+<h2>逐题看排名</h2>
+<div class="row"><select id="left" aria-label="左侧方案"></select>对比<select id="right" aria-label="右侧方案"></select><input type="search" placeholder="搜索题目，如 Docker" id="search"></div>
+<div class="row" style="margin-top:12px"><select id="filter" aria-label="筛选结果"><option value="diff">前五召回有变化</option><option value="loss">右侧召回下降</option><option value="win">右侧召回提高</option><option value="fail">右侧仍未找全</option><option value="all">全部问题</option></select><small id="count"></small></div>
+<section id="list"></section>
+<small>候选资料离线实验 · 题目为人工构造，模型前缀仅供诊断。页面不发出网络请求。全库实验复用同一套问题，扩大候选范围，仅复测 A、B、C、P。</small>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), names={A:"仅正文",B:"标题＋正文",C:"结构化字段＋正文",D:"模型说明＋正文",E:"结构化字段＋模型说明＋正文",P:"项目原方案"};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const options=items=>Object.entries(items).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+el('group').innerHTML=options({all:'所有问题',multi:'需要多条证据',technical:'全部技术问题',...data.labels});
+const score=r=>r.ranks.filter(v=>v<=5).length/r.ranks.length;
+let qs;
+function init(){
+ const pilot=el('run').value==='pilot', {stats}=data.runs[el('run').value];
+ const change=stats.comparisons[pilot?'E-C':'C-P'];
+ const subject=pilot?'在 C 组加入 '+(stats.generation.model||'本地模型')+' 的说明后（E 组）':'在不使用生成模型的全库测试中，C 组相比原方案 P';
+ el('desc').textContent=subject+'，全部 '+stats.arms.A.n+' 道题中有 '+change.win+' 题前五召回提高，'+change.loss+' 题下降，'+change.tie+' 题持平。';
+ const opts=options(Object.fromEntries(Object.keys(stats.arms).map(k=>[k,k+' · '+names[k]])));
+ el('left').innerHTML=el('right').innerHTML=opts;el('left').value=pilot?'C':'P';el('right').value=pilot?'E':'C';group();
+}
+function group(){
+ const g=el('group').value,{stats,qs:all}=data.runs[el('run').value];
+ qs=all.filter(q=>g==='all'||q.category===g||(g==='multi'&&q.gold.length>1)||(g==='technical'&&q.pool==='technical'));
+ el('size').textContent=qs.length+' 道题 · BM25 与 BGE 双路召回，RRF 融合';
+ el('body').innerHTML=Object.entries(stats.arms).map(([k,v])=>{
+ const s=g==='all'?v:v.groups[g],pct=(s.recall5*100).toFixed(2)+'%';
+ return '<tr><td>'+k+'　'+names[k]+'</td><td><span class="bar"><i style="width:'+pct+'"></i></span>'+pct+'</td><td>'+s.mrr.toFixed(3)+'</td><td>'+s.complete5+' / '+s.n+'</td><td>'+s.top1+' / '+s.n+'</td></tr>'}).join('');list()
+}
+function list(){
+ const l=el('left').value,r=el('right').value,f=el('filter').value,s=el('search').value.toLowerCase().trim();
+ const items=qs.filter(q=>{const a=score(q.results[l]),b=score(q.results[r]);return q.q.toLowerCase().includes(s)&&({diff:a!==b,loss:a>b,win:a<b,fail:b<1,all:true}[f])});
+ el('count').textContent=items.length+' 道匹配';el('list').innerHTML=items.map(q=>{
+ const ranks=k=>k+' 第 '+q.results[k].ranks.join('、')+' 名';
+ const evidence=q.gold.map(id=>{const [name,h,v,pre]=data.examples[id];return '<div class="evidence"><b>目标 · '+esc(name)+' / '+esc(h)+'</b><br>'+esc(v)+(pre!=null&&el('run').value==='pilot'?'<br><small>模型说明 · '+esc(pre||'超长，已舍弃')+'</small>':'')+'</div>'}).join('');
+ const result=k=>'<b>'+k+'　'+names[k]+'</b><ol>'+q.results[k].top5.map(id=>{const [name,h,v]=data.examples[id],yes=q.gold.includes(id);return '<li class="'+(yes?'yes':'')+'">'+(yes?'✓ ':'')+esc(name)+(h==='整篇回读'?'':' · '+esc(h)+' · '+esc(v))+'</li>'}).join('')+'</ol>';
+ return '<details><summary><small>'+ranks(l)+' → '+ranks(r)+'</small>'+esc(q.q)+'</summary>'+evidence+result(l)+result(r)+'</details>'}).join('')||'<div style="padding:16px">没有匹配项，可切换为「全部问题」。</div>'
+}
+el('run').onchange=init;el('group').onchange=group;for(const id of ['left','right','filter'])el(id).onchange=list;
+el('search').oninput=()=>{if(el('search').value)el('filter').value='all';list()};init();
+</script></html>

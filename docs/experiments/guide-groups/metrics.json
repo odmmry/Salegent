@@ -1,0 +1,185 @@
+{
+  "model": "deepseek-flash",
+  "count": 150,
+  "totals": {
+    "answered": 115,
+    "clarify": 30,
+    "partial": 5
+  },
+  "passed": {
+    "answered": 100,
+    "clarify": 26,
+    "partial": 5
+  },
+  "mismatch": {
+    "v17": {
+      "expected": [
+        "ue_mac_lumen"
+      ],
+      "actual": [
+        "ue_mac_lumen",
+        "ue_mac_chip"
+      ],
+      "reason": "partial"
+    },
+    "v22": {
+      "expected": [
+        "inv_storage",
+        "inv_sheet"
+      ],
+      "actual": [
+        "inv_sheet"
+      ],
+      "reason": "partial"
+    },
+    "v25": {
+      "expected": [
+        "sw_gpu",
+        "sw_memory"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "b03": {
+      "expected": [
+        "sw_gpu"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "b06": {
+      "expected": [
+        "inv_storage"
+      ],
+      "actual": [
+        "inv_storage"
+      ],
+      "reason": "partial"
+    },
+    "h_space": {
+      "expected": [
+        "inv_storage"
+      ],
+      "actual": [
+        "inv_storage"
+      ],
+      "reason": "partial"
+    },
+    "h_mac": {
+      "expected": [
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_mac"
+      ],
+      "reason": "partial"
+    },
+    "h_support": {
+      "expected": [
+        "sw_gpu"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "h_realtime": {
+      "expected": [],
+      "actual": [
+        "mat_chip"
+      ],
+      "reason": "partial"
+    },
+    "e02": {
+      "expected": [
+        "ue_win_cpu"
+      ],
+      "actual": [
+        "ue_win_cpu"
+      ],
+      "reason": "partial"
+    },
+    "e18": {
+      "expected": [
+        "unity_linux_wayland"
+      ],
+      "actual": [
+        "unity_linux_os",
+        "unity_linux_wayland",
+        "unity_linux_gpu"
+      ],
+      "reason": "answered"
+    },
+    "e28": {
+      "expected": [
+        "unity22_mac_os",
+        "unity22_mac_bake"
+      ],
+      "actual": [
+        "unity22_mac_os",
+        "unity22_mac_bake"
+      ],
+      "reason": "partial"
+    },
+    "e34": {
+      "expected": [
+        "unity62_linux_os",
+        "unity62_linux_gpu"
+      ],
+      "actual": [
+        "unity62_linux_os",
+        "unity62_linux_gpu",
+        "unity62_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "e35": {
+      "expected": [
+        "unity62_linux_wayland"
+      ],
+      "actual": [
+        "unity62_linux_wayland"
+      ],
+      "reason": "partial"
+    },
+    "e36": {
+      "expected": [],
+      "actual": [],
+      "reason": "answered"
+    },
+    "extra_04": {
+      "expected": [],
+      "actual": [
+        "sw_memory"
+      ],
+      "reason": "partial"
+    },
+    "extra_09": {
+      "expected": [
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_mac",
+        "rvt_ram"
+      ],
+      "reason": "answered"
+    },
+    "extra_17": {
+      "expected": [
+        "ue_mac_tsr",
+        "ue_mac_nanite"
+      ],
+      "actual": [
+        "ue_mac_tsr"
+      ],
+      "reason": "partial"
+    },
+    "parts07": {
+      "expected": [],
+      "actual": [],
+      "reason": "limit"
+    }
+  },
+  "groups": 109,
+  "retried": 38,
+  "model_calls": 369,
+  "max_reads": 6
+}

@@ -1,0 +1,9 @@
+source_id,brand,source_region,url
+AIR13,Apple,CN,https://support.apple.com/zh-cn/122209
+AIR15,Apple,US,https://support.apple.com/en-us/122210
+PRO14,Apple,US,https://support.apple.com/en-us/121552
+MINI,Apple,CN,https://support.apple.com/zh-cn/121555
+F16,ASUS,CN,https://www.asus.com.cn/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/techspec/
+G14,ASUS,US,https://rog.asus.com/us/laptops/rog-zephyrus/rog-zephyrus-g14-2024/spec/
+HP1,HP,CN,https://support.hp.com/cn-zh/document/c08078084
+HP2,HP,CN,https://support.hp.com/cn-zh/document/c08259599

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.salegent.mapper.RefundMapper">
+    <sql id="cases">
+        SELECT r.*,a.transaction_id,(x.refund_id IS NOT NULL) AS `exchange`,x.replacement_no
+        FROM refund_case r JOIN payment_attempt a ON a.payment_id=r.payment_id
+        LEFT JOIN exchange_detail x ON x.refund_id=r.refund_id
+    </sql>
+    <select id="list" resultType="Refund">
+        <include refid="cases"/>
+        JOIN sale_order o ON o.order_id=r.order_id JOIN checkout_proposal p ON p.proposal_id=o.proposal_id
+        <where>
+            <if test="owner != null">p.customer_id=#{owner}</if>
+            <if test="order != null">AND r.order_id=#{order}</if>
+        </where>
+        ORDER BY r.created_at DESC
+    </select>
+    <sql id="paid">
+        paid_order=#{orderId} AND amount_fen=(SELECT p.total_fen FROM sale_order o JOIN checkout_proposal p ON p.proposal_id=o.proposal_id WHERE o.order_id=#{orderId}) AND currency='CNY'
+    </sql>
+    <select id="paymentMatches" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM payment_attempt WHERE <include refid="paid"/>)
+    </select>
+    <insert id="insert">
+        INSERT INTO refund_case(refund_id,order_id,request_id,payment_id,sku_id,quantity,reason,amount_fen,status)
+        SELECT #{refundId},#{orderId},#{requestId},payment_id,#{skuId},#{quantity},#{reason},#{amountFen},'REVIEW'
+        FROM payment_attempt WHERE <include refid="paid"/>
+    </insert>
+    <update id="change">
+        UPDATE refund_case SET status=#{status},return_no=#{returnNo},receipt=#{receipt} WHERE refund_id=#{refundId}
+    </update>
+    <insert id="addExchange">INSERT INTO exchange_detail(refund_id) VALUES(#{refundId})</insert>
+    <update id="reserveNew">
+        UPDATE inventory SET reserved=reserved+#{quantity}
+        WHERE sku_id=#{skuId} AND on_hand-reserved >= #{quantity}
+    </update>
+    <update id="releaseNew">
+        UPDATE inventory SET reserved=reserved-#{quantity}
+        WHERE sku_id=#{skuId} AND reserved >= #{quantity}
+    </update>
+    <update id="isolate">
+        UPDATE exchange_detail SET received_at=NOW(6) WHERE refund_id=#{refundId} AND received_at IS NULL
+    </update>
+    <update id="dispatch">
+        UPDATE inventory SET on_hand=on_hand-#{quantity}, reserved=reserved-#{quantity}
+        WHERE sku_id=#{skuId} AND reserved >= #{quantity}
+    </update>
+    <update id="track">
+        UPDATE exchange_detail SET replacement_no=#{replacementNo},shipped_at=NOW(6)
+        WHERE refund_id=#{refundId} AND received_at IS NOT NULL AND shipped_at IS NULL
+    </update>
+    <update id="complete">
+        UPDATE exchange_detail SET completed_at=NOW(6)
+        WHERE refund_id=#{refundId} AND shipped_at IS NOT NULL AND completed_at IS NULL
+    </update>
+    <update id="restock">
+        UPDATE inventory SET on_hand=on_hand+#{quantity} WHERE sku_id=#{skuId}
+    </update>
+    <select id="due" resultType="Refund">
+        <include refid="cases"/> WHERE r.status='REFUNDING' AND r.check_at &lt;= UNIX_TIMESTAMP()
+        ORDER BY r.check_at LIMIT 5
+    </select>
+    <update id="claim">
+        UPDATE refund_case SET check_at=UNIX_TIMESTAMP()+5 WHERE refund_id=#{id}
+        AND status='REFUNDING' AND check_at &lt;= UNIX_TIMESTAMP()
+    </update>
+</mapper>

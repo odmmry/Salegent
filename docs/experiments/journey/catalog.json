@@ -1,0 +1,32 @@
+[
+  {
+    "total": 22,
+    "retained": 22,
+    "median_ms": 0.0,
+    "p95_ms": 0.03,
+    "full_bytes": 3817,
+    "selected_bytes": 3817,
+    "named_hits": 12,
+    "trials": 12
+  },
+  {
+    "total": 1000,
+    "retained": 24,
+    "median_ms": 1.85,
+    "p95_ms": 3.05,
+    "full_bytes": 173890,
+    "selected_bytes": 4173,
+    "named_hits": 12,
+    "trials": 12
+  },
+  {
+    "total": 10000,
+    "retained": 24,
+    "median_ms": 16.79,
+    "p95_ms": 17.75,
+    "full_bytes": 1738930,
+    "selected_bytes": 4173,
+    "named_hits": 12,
+    "trials": 12
+  }
+]

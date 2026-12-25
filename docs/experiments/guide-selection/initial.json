@@ -1,0 +1,33 @@
+{
+  "model": "deepseek-flash",
+  "study": {
+    "count": 40,
+    "positive": 32,
+    "negative": 8,
+    "covered": 32,
+    "exact": 32,
+    "wrong_evidence": 0,
+    "missed": [],
+    "invalid": [],
+    "calls": 40,
+    "input_tokens": 40569,
+    "output_tokens": 1670
+  },
+  "regression": {
+    "count": 78,
+    "positive": 61,
+    "negative": 17,
+    "covered": 61,
+    "exact": 58,
+    "wrong_evidence": 0,
+    "missed": [
+      "h_mac",
+      "e12",
+      "e18"
+    ],
+    "invalid": [],
+    "calls": 74,
+    "input_tokens": 73870,
+    "output_tokens": 2990
+  }
+}

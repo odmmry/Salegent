@@ -1,0 +1,147 @@
+[
+  {
+    "query": "T14 Gen 5 Intel 的 RJ-45 是图上几号？",
+    "goal": "pdf-t14-intel:0",
+    "heading": "Intel 版 · 有线网口",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_5_Intel/ThinkPad_T14_Gen_5_Intel_Spec.pdf#page=1"
+    ]
+  },
+  {
+    "query": "T14 Gen 5 AMD 的雷电口在图上是几号？",
+    "goal": "pdf-t14-amd:1",
+    "heading": "AMD 版 · 雷电与显示",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_5_AMD/ThinkPad_T14_Gen_5_AMD_Spec.pdf#page=1"
+    ]
+  },
+  {
+    "query": "X1 Carbon Gen 12 的 Always On USB-A 在哪里？",
+    "goal": "pdf-x1-carbon:0",
+    "heading": "USB-A 充电",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_Spec.pdf#page=1"
+    ]
+  },
+  {
+    "query": "X1 Carbon Gen 12 都有 Nano-SIM 卡槽吗？",
+    "goal": "pdf-x1-carbon:2",
+    "heading": "移动网络",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_Spec.pdf#page=1"
+    ]
+  },
+  {
+    "query": "金士顿 NV3 M.2 2230 的长度和重量是多少？",
+    "goal": "pdf-nv3:5",
+    "heading": "M.2 2230 · 尺寸与重量",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/snv3s_en.pdf#page=1",
+      "https://www.kingston.com/datasheets/snv3s_en.pdf#page=2"
+    ]
+  },
+  {
+    "query": "金士顿 NV3 2280 的 4TB 版标称写入耐久度是多少？",
+    "goal": "pdf-nv3:3",
+    "heading": "M.2 2280 · 耐久度",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/snv3s_en.pdf#page=1"
+    ]
+  },
+  {
+    "query": "KC3000 是带 DRAM 缓存的盘吗？",
+    "goal": "pdf-kc3000:1",
+    "heading": "缓存与主控",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/KC3000_en.pdf#page=2"
+    ]
+  },
+  {
+    "query": "KC3000 不同容量的厚度相同吗？",
+    "goal": "pdf-kc3000:3",
+    "heading": "厚度与容量",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/KC3000_en.pdf#page=3"
+    ]
+  },
+  {
+    "query": "A400 M.2 走 SATA 还是 NVMe？",
+    "goal": "pdf-ssd-a400:0",
+    "heading": "接口类型",
+    "rank": {
+      "all": 1,
+      "pdf": 2
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/SA400S37_en.pdf#page=2"
+    ]
+  },
+  {
+    "query": "A400 480GB M.2 的料号？",
+    "goal": "pdf-ssd-a400:2",
+    "heading": "容量与料号",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://www.kingston.com/datasheets/SA400S37_en.pdf#page=2"
+    ]
+  },
+  {
+    "query": "树莓派 5 的四角固定孔中心距是多少？",
+    "goal": "pdf-pi5:5",
+    "heading": "固定孔中心距",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf#page=4"
+    ]
+  },
+  {
+    "query": "Raspberry Pi 5 要额外购买 PoE+ HAT 吗？",
+    "goal": "pdf-pi5:1",
+    "heading": "有线网络和供电",
+    "rank": {
+      "all": 1,
+      "pdf": 1
+    },
+    "refs": [
+      "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf#page=3"
+    ]
+  }
+]

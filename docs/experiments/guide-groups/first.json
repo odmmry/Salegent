@@ -1,0 +1,229 @@
+{
+  "model": "deepseek-flash",
+  "count": 150,
+  "totals": {
+    "answered": 115,
+    "clarify": 30,
+    "partial": 5
+  },
+  "passed": {
+    "answered": 99,
+    "clarify": 25,
+    "partial": 4
+  },
+  "mismatch": {
+    "v02": {
+      "expected": [
+        "unity62_linux_wayland"
+      ],
+      "actual": [
+        "unity62_linux_os",
+        "unity62_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "v11": {
+      "expected": [
+        "ue_win_nanite",
+        "ue_win_lumen"
+      ],
+      "actual": [
+        "ue_win_nanite",
+        "ue_win_os",
+        "ue_win_lumen",
+        "ue_win_gpu"
+      ],
+      "reason": "answered"
+    },
+    "v32": {
+      "expected": [
+        "mat_poly"
+      ],
+      "actual": [
+        "mat_chip",
+        "mat_poly"
+      ],
+      "reason": "answered"
+    },
+    "n01": {
+      "expected": [],
+      "actual": [
+        "unity22_mac_os"
+      ],
+      "reason": "partial"
+    },
+    "b02": {
+      "expected": [
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_mac",
+        "rvt_ram"
+      ],
+      "reason": "answered"
+    },
+    "b04": {
+      "expected": [
+        "mat_poly"
+      ],
+      "actual": [
+        "mat_poly"
+      ],
+      "reason": "partial"
+    },
+    "h_sheet": {
+      "expected": [
+        "inv_sheet"
+      ],
+      "actual": [
+        "inv_sheet"
+      ],
+      "reason": "partial"
+    },
+    "h_mac": {
+      "expected": [
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_mac",
+        "rvt_os"
+      ],
+      "reason": "answered"
+    },
+    "h_ram_sheet": {
+      "expected": [
+        "inv_memory",
+        "inv_sheet"
+      ],
+      "actual": [],
+      "reason": "clarify"
+    },
+    "h_realtime": {
+      "expected": [],
+      "actual": [
+        "mat_chip",
+        "mat_java"
+      ],
+      "reason": "partial"
+    },
+    "e12": {
+      "expected": [
+        "ue55_mac_os"
+      ],
+      "actual": [
+        "ue55_mac_os",
+        "ue55_mac_ide"
+      ],
+      "reason": "answered"
+    },
+    "e15": {
+      "expected": [
+        "unity_win_arm"
+      ],
+      "actual": [
+        "unity_win_arm",
+        "unity_win_os"
+      ],
+      "reason": "answered"
+    },
+    "e17": {
+      "expected": [
+        "unity_linux_os",
+        "unity_linux_gpu"
+      ],
+      "actual": [
+        "unity_linux_os",
+        "unity_linux_gpu",
+        "unity_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "e18": {
+      "expected": [
+        "unity_linux_wayland"
+      ],
+      "actual": [
+        "unity_linux_wayland",
+        "unity_linux_os",
+        "unity_linux_gpu"
+      ],
+      "reason": "answered"
+    },
+    "e34": {
+      "expected": [
+        "unity62_linux_os",
+        "unity62_linux_gpu"
+      ],
+      "actual": [
+        "unity62_linux_os",
+        "unity62_linux_gpu",
+        "unity62_linux_wayland"
+      ],
+      "reason": "answered"
+    },
+    "e35": {
+      "expected": [
+        "unity62_linux_wayland"
+      ],
+      "actual": [
+        "unity62_linux_wayland",
+        "unity62_linux_os"
+      ],
+      "reason": "answered"
+    },
+    "extra_04": {
+      "expected": [],
+      "actual": [
+        "sw_memory"
+      ],
+      "reason": "partial"
+    },
+    "extra_07": {
+      "expected": [
+        "inv_gpu"
+      ],
+      "actual": [
+        "inv_gpu",
+        "inv_memory"
+      ],
+      "reason": "answered"
+    },
+    "extra_08": {
+      "expected": [
+        "inv_storage"
+      ],
+      "actual": [
+        "inv_storage"
+      ],
+      "reason": "answered"
+    },
+    "extra_09": {
+      "expected": [
+        "rvt_mac"
+      ],
+      "actual": [
+        "rvt_ram",
+        "rvt_mac"
+      ],
+      "reason": "answered"
+    },
+    "extra_16": {
+      "expected": [],
+      "actual": [
+        "mat_chip"
+      ],
+      "reason": "partial"
+    },
+    "extra_24": {
+      "expected": [],
+      "actual": [
+        "unity62_linux_os"
+      ],
+      "reason": "partial"
+    }
+  },
+  "groups": 104,
+  "retried": 33,
+  "model_calls": 351,
+  "max_reads": 6
+}

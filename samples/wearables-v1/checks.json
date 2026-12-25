@@ -1,0 +1,9 @@
+[
+  {"query":"表体不超过 30 克","filters":[["case_weight_g","lte",30]],"expect":["HW-FIT4-PURPLE","HW-FIT4-SILVER"]},
+  {"query":"重量 30 到 31 克且有货","filters":[["case_weight_g","gte",30],["case_weight_g","lte",31]],"expect":["HW-FIT4-PRO-BLACK"]},
+  {"query":"腕围 125 毫米，表体最多 40 克，支持心率","filters":[["wrist_min_mm","lte",125],["wrist_max_mm","gte",125],["case_weight_g","lte",40],["heart_rate","eq",true]],"expect":["HW-FIT4-PURPLE","HW-GT6-41"]},
+  {"query":"安卓 8，腕围 125 毫米","filters":[["android_min","lte",8],["wrist_min_mm","lte",125],["wrist_max_mm","gte",125]],"expect":["HW-FIT4-PURPLE"]},
+  {"query":"常亮至少 7 天","filters":[["aod_days","gte",7]],"expect":["HW-GT6-46"]},
+  {"query":"常亮至少 7 天且表体不超过 40 克","filters":[["aod_days","gte",7],["case_weight_g","lte",40]],"expect":[]},
+  {"query":"只要尼龙表带且屏幕不小于 1.8 英寸","filters":[["strap_material","eq","尼龙"],["screen_size","gte",1.8]],"expect":["HW-FIT4-SILVER"]}
+]

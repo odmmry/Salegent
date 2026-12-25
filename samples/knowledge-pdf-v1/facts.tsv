@@ -1,0 +1,37 @@
+doc	pages	source	heading	text
+t14-intel	1	legend	Intel 版 · 有线网口	接口图 4 号为 RJ-45 以太网口。
+t14-intel	1	legend	Intel 版 · 雷电与显示	6 号标示两个 Thunderbolt 4 接口，7 号为 HDMI。
+t14-intel	1	legend	Intel 版 · USB-A 充电	3 和 8 号为 USB-A 5Gbps，8 号带 Always On 标记。
+t14-intel	1	legend	Intel 版 · 读卡器和卡槽	1 号智能卡读卡器、2 号 Nano-SIM 卡槽带星号，仅部分配置配备。
+t14-intel	1	legend	Intel 版 · 耳麦	9 号为 3.5 mm 耳机和麦克风组合插孔。
+t14-amd	1	legend	AMD 版 · 有线网口	接口图 4 号为 RJ-45 以太网口。
+t14-amd	1	legend	AMD 版 · 雷电与显示	6 号标示两个 Thunderbolt 4 接口，7 号为 HDMI。
+t14-amd	1	legend	AMD 版 · USB-A 充电	3 和 8 号为 USB-A 5Gbps，8 号带 Always On 标记。
+t14-amd	1	legend	AMD 版 · 读卡器和卡槽	1 号智能卡读卡器、2 号 Nano-SIM 卡槽带星号，仅部分配置配备。
+t14-amd	1	legend	AMD 版 · 耳麦	9 号为 3.5 mm 耳机和麦克风组合插孔。
+x1-carbon	1	legend	USB-A 充电	1 和 6 号为 USB-A 5Gbps，其中 1 号带 Always On 标记。
+x1-carbon	1	legend	雷电与显示	接口图 2 号标示两个 Thunderbolt 4 接口，7 号为 HDMI。
+x1-carbon	1	legend	移动网络	3 号 Nano-SIM 卡槽仅部分配置配备。
+x1-carbon	1	legend	电源和耳麦	4 号为电源键，5 号为 3.5 mm 耳机和麦克风组合插孔。
+nv3	1	table	M.2 2280 · 接口与容量	PCIe 4.0 x4 NVMe。此规格列出 500GB、1TB、2TB 和 4TB。
+nv3	1	table	M.2 2280 · 尺寸与重量	22 × 80 × 2.3 mm，各容量标称重量均为 7 g。
+nv3	1	table	M.2 2280 · 标称顺序读写	500GB 为 5000/3000 MB/s，1TB 为 6000/4000 MB/s，2TB 和 4TB 为 6000/5000 MB/s。实际速度受平台和负载影响。
+nv3	1	table	M.2 2280 · 耐久度	500GB、1TB、2TB、4TB 的标称总写入量分别为 160、320、640、1280 TB。
+nv3	1,2	table	M.2 2230 · 接口与容量	PCIe 4.0 x4 NVMe。2230 表中列出的容量是 500GB、1TB、2TB，不能沿用 2280 表的 4TB 档。
+nv3	1,2	table	M.2 2230 · 尺寸与重量	第 1 页末开始的 2230 表在第 2 页延续。尺寸 22 × 30 × 2.3 mm，500GB 为 2.6 g，1TB 和 2TB 为 2.8 g。
+nv3	2	table	型号区分	1TB 的 M.2 2280 料号为 SNV3S/1000G，M.2 2230 为 SNV3SM3/1T0。
+kc3000	2	table	规格和接口	M.2 2280，PCIe 4.0 x4 NVMe。列出的容量为 512GB、1024GB、2048GB 和 4096GB。
+kc3000	2	table	缓存与主控	主控 Phison E18，3D TLC 闪存，带 DRAM 缓存。
+kc3000	2	table	标称顺序读写	512GB 为 7000/3900 MB/s，1024GB 为 7000/6000 MB/s，2048GB 和 4096GB 为 7000/7000 MB/s。实际速度取决于平台和工作负载。
+kc3000	3	table	厚度与容量	512GB 和 1024GB 厚 2.21 mm，2048GB 和 4096GB 厚 3.5 mm。各档长宽均为 80 × 22 mm。
+kc3000	3	table	耐久度	512GB 和 1024GB 的总写入量分别为 400 和 800 TBW。2048GB 和 4096GB 分别为 1.6 和 3.2 PBW。
+ssd-a400	2	table	接口类型	这份 A400 规格表列出 2.5 英寸及 M.2 2280 两种外形，接口为 SATA 3.0，向下兼容 SATA 2.0。M.2 外形本身不能证明支持 NVMe。
+ssd-a400	2	table	2.5 英寸与 M.2 尺寸	2.5 英寸版为 100 × 69.9 × 7 mm，M.2 版为 80 × 22 × 1.35 mm。
+ssd-a400	2	table	容量与料号	规格表列出的 M.2 2280 料号为 SA400M8/240G 和 SA400M8/480G，2.5 英寸的 480GB 料号为 SA400S37/480G。
+ssd-a400	2	table	标称速度	480GB 和 960GB 档 ATTO 最高读取 500 MB/s、最高写入 450 MB/s。各外形的容量选项须另核对料号。
+pi5	3	text	显示输出	支持双路 4K 60Hz HDMI 显示输出并支持 HDR。
+pi5	3	text	有线网络和供电	千兆以太网，使用 PoE+ 需要单独的 PoE+ HAT。
+pi5	3	text	外设扩展	PCIe 2.0 x1 接口连接高速外设时需要另配 M.2 HAT 或其他适配器。
+pi5	3	text	USB 端口	两个 USB 3.0 口可同时以 5Gbps 工作，另有两个 USB 2.0 口。
+pi5	4	drawing	板卡尺寸图	俯视图板边横向约 85 mm、纵向约 56 mm，接头有突出部分。图中尺寸仅供参考，不能直接作为开模或加工依据。
+pi5	4	drawing	固定孔中心距	俯视图中四角固定孔中心横向约 58 mm，纵向约 49 mm。以图中尺寸箭头为准，仅供参考，不可直接用于生产。

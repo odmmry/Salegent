@@ -1,0 +1,88 @@
+{
+  "started": "2026-12-19T22:23:08.928421+00:00",
+  "jobs": 2,
+  "totals": {
+    "scenarios": 142,
+    "turns": 208,
+    "reported_calls": 403,
+    "pass": 141,
+    "fail": 1,
+    "blocked": 0,
+    "error": 0
+  },
+  "groups": {
+    "base": {
+      "scenarios": 14,
+      "turns": 28,
+      "reported_calls": 46,
+      "pass": 14,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "customers": {
+      "scenarios": 38,
+      "turns": 60,
+      "reported_calls": 111,
+      "pass": 38,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "knowledge": {
+      "scenarios": 56,
+      "turns": 70,
+      "reported_calls": 145,
+      "pass": 56,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    },
+    "guides": {
+      "scenarios": 22,
+      "turns": 36,
+      "reported_calls": 79,
+      "pass": 21,
+      "fail": 1,
+      "blocked": 0,
+      "error": 0
+    },
+    "journeys": {
+      "scenarios": 12,
+      "turns": 14,
+      "reported_calls": 22,
+      "pass": 12,
+      "fail": 0,
+      "blocked": 0,
+      "error": 0
+    }
+  },
+  "stability": {
+    "repeats": 2,
+    "comparable": 71,
+    "excluded": 0,
+    "passed_any": 71,
+    "passed_all": 70,
+    "p95_ms": 3955
+  },
+  "p50_ms": 1412,
+  "usage": {
+    "turns_with_usage": 208,
+    "measured_turns": 208,
+    "retries_seen": 6,
+    "median_reported_tokens": 9231.0
+  },
+  "failures": [
+    {
+      "case": "major_first",
+      "trial": 2,
+      "status": "fail",
+      "issues": [
+        "结束状态应为 answered，实际 clarify",
+        "期望 1 张卡片，实际 0 张",
+        "缺少与目标配置一致的库存引用",
+        "库存回复没有绑定上轮配置或复述了错误数量"
+      ]
+    }
+  ]
+}

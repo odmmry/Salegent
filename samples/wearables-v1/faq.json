@@ -1,0 +1,42 @@
+[
+  {
+    "key":"hw-fit4-pair","models":["watch-fit4","watch-fit4-pro"],
+    "title":"华为 WATCH FIT 4 和 FIT 4 Pro 配对手机要求是什么？安卓 8、鸿蒙、iPhone 能用吗？",
+    "body":"两款的配对系统起点相同，分别为 HarmonyOS 2、Android 8.0 和 iOS 13.0。达到系统要求只说明符合配对条件，不能据此推断所有功能在各手机上都可用。"
+  },
+  {
+    "key":"hw-gt6-pair","models":["watch-gt6","watch-fit4","watch-fit4-pro"],
+    "title":"华为 WATCH GT 6 能连安卓 8 或 iPhone 吗？和 FIT 4 的系统门槛有什么区别？",
+    "body":"GT 6 两个尺寸要求 HarmonyOS 2.0、Android 9.0 或 iOS 13.0 起。安卓 8 未达到 GT 6 的最低要求，FIT 4 和 FIT 4 Pro 则从 Android 8.0 起支持配对。"
+  },
+  {
+    "key":"hw-gt6-battery","models":["watch-gt6"],
+    "title":"华为 WATCH GT 6 的 41 mm 和 46 mm 开启 AOD 常亮能用几天？常规续航分别多久？",
+    "body":"GT 6 小表款（41 mm）常规使用可达 7 天，常亮可达 5 天。大表款（46 mm）常规可达 12 天，常亮可达 7 天。宣传的 21 天对应大表款的轻度使用场景，实际续航还会受运动、亮屏和通话频率影响。"
+  },
+  {
+    "key":"hw-fit4-battery","models":["watch-fit4","watch-fit4-pro"],
+    "title":"华为 WATCH FIT 4 与 FIT 4 Pro 续航一样吗？开常亮能撑一周吗？",
+    "body":"两款标称续航一致。常规使用可达 7 天，开启 AOD 常亮后可达 4 天，最长使用场景下可达 10 天。常亮一周不能按常规或最长续航来估计。"
+  },
+  {
+    "key":"hw-fit4-wrist","models":["watch-fit4","watch-fit4-pro"],
+    "title":"手腕 12.5 厘米能戴华为 WATCH FIT 4 吗？风信紫、幻影银和 Pro 的腕围有什么区别？",
+    "body":"12.5 厘米即 125 毫米。FIT 4 风信紫适配 120–190 毫米，幻影银适配 130–210 毫米。FIT 4 Pro 适配 130–210 毫米。按标称范围，这三款中只有风信紫覆盖 125 毫米。"
+  },
+  {
+    "key":"hw-gt6-wrist","models":["watch-gt6"],
+    "title":"华为 WATCH GT 6 表带适配多大腕围？41 毫米魅影黑和 46 毫米雅丹黑怎么选？",
+    "body":"GT 6 的 41 毫米魅影黑适配 120–190 毫米腕围，46 毫米雅丹黑适配 140–210 毫米腕围。其他颜色的表带长度可能不同，选购时请先量手腕一圈的长度。"
+  },
+  {
+    "key":"hw-fit4-brightness","models":["watch-fit4","watch-fit4-pro"],
+    "title":"华为 WATCH FIT 4 和 FIT 4 Pro 的屏幕大小、峰值亮度有什么区别？",
+    "body":"两者都是 1.82 英寸 AMOLED 屏。FIT 4 峰值亮度为 2000 尼特，FIT 4 Pro 为 3000 尼特。峰值亮度是特定条件下的实验室数据，日常亮度会随环境和显示内容变化。"
+  },
+  {
+    "key":"hw-watch-weight","models":["watch-fit4","watch-fit4-pro","watch-gt6"],
+    "title":"华为 FIT 4、FIT 4 Pro、GT 6 标注的表体重量含表带吗？哪款更轻？",
+    "body":"这几款均按不含表带的近似重量标注。FIT 4 约 27 克，FIT 4 Pro 约 30.4 克，GT 6 的 41 毫米款约 37.5 克，46 毫米款约 51.3 克。实际佩戴总重还需计入表带。"
+  }
+]

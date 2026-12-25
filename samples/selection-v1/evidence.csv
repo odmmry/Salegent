@@ -1,0 +1,10 @@
+id,kind,subject,os,arch,sku_id,gpu_profile,condition,value,unit,source
+S1,software,S-2026,Windows,x86_64,,,native,supported,,sources.md#s1
+S2,software,S-2026,macOS,arm64,,,native,supported,,sources.md#s2
+P1,plugin,P-2,Windows,x86_64,,,S-2026-native,supported,,sources.md#p1
+P2,plugin,P-2,macOS,arm64,,,S-2026-native,unsupported,,sources.md#p2
+G1,game,G-1.0,Windows,x86_64,B,G2,1080p-medium-ac,72,avg_fps,sources.md#g1
+G2,game,G-1.0,Windows,x86_64,C,G1,1080p-medium-ac,64,avg_fps,sources.md#g2
+G3,game,G-1.0,Windows,x86_64,D-HIGH,G2,1080p-medium-ac,80,avg_fps,sources.md#g3
+T1,battery,office,Windows,x86_64,B,G2,docs-50pct,7,hours,sources.md#t1
+T2,battery,office,Windows,x86_64,C,G1,docs-50pct,6,hours,sources.md#t2

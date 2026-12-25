@@ -1,0 +1,32 @@
+groups:
+  - name: salegent
+    rules:
+      - alert: AgentTurnLeaseDegraded
+        expr: sum(increase(salegent_turn_leases_total{outcome=~"fallback|lost|bypass"}[5m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "购物助手跨进程租约异常，请检查 Redis 连通性与会话版本冲突。"
+      - alert: SessionRevisionConflict
+        expr: time() - max_over_time(salegent_last_revision_conflict_timestamp_seconds[5m]) < 300
+        labels: {severity: critical}
+        annotations:
+          summary: "会话版本冲突，已拒绝过期写入。检索 session_revision_conflict 日志排查。"
+      - alert: AgentOffline
+        expr: up{job="salegent"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: "购物助手连续 30 秒无法采集，请检查服务与指标端口。"}
+      - alert: ModelCoordinationDegraded
+        expr: time() - max(max_over_time(salegent_last_model_coordination_failure_timestamp_seconds{job="salegent"}[5m])) < 300
+        labels: {severity: warning}
+        annotations: {summary: "近五分钟模型额度保护曾降级到本地，请检查 Redis 连接和写入状态。"}
+      - alert: ModelBalanceBlocked
+        expr: salegent_model_balance_blocked{job="salegent"} == 1
+        labels: {severity: critical}
+        annotations:
+          summary: "模型服务曾报告余额不足。请核对账户额度和最近一条模型恢复轨迹。"
+      - alert: ModelFailureRate
+        expr: sum(increase(salegent_llm_seconds_count{outcome="error"}[5m])) / sum(increase(salegent_llm_seconds_count[5m])) > 0.2 and sum(increase(salegent_llm_seconds_count[5m])) >= 10
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "近 5 分钟模型调用失败率超过 20%，请检查上游服务。"}

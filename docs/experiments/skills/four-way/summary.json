@@ -1,0 +1,118 @@
+{
+  "off": {
+    "turns": 22,
+    "passed": 20,
+    "completed_paths": 12,
+    "paths": 14,
+    "tools_in_scope": 18,
+    "correct_routes": 18,
+    "constraints": [
+      5,
+      7
+    ],
+    "rating": [
+      5,
+      8
+    ],
+    "redundant_questions": 0,
+    "reviewed": 4,
+    "median_ms": 2203.0,
+    "p95_ms": 7177,
+    "triggered": {
+      "model": 0,
+      "tool": 0,
+      "static": 0
+    },
+    "total_tokens": 186189,
+    "input_tokens": 177237,
+    "output_tokens": 8952,
+    "calls": 42
+  },
+  "static": {
+    "turns": 22,
+    "passed": 22,
+    "completed_paths": 14,
+    "paths": 14,
+    "tools_in_scope": 22,
+    "correct_routes": 22,
+    "constraints": [
+      7,
+      7
+    ],
+    "rating": [
+      6,
+      8
+    ],
+    "redundant_questions": 0,
+    "reviewed": 4,
+    "median_ms": 2660.0,
+    "p95_ms": 9599,
+    "triggered": {
+      "model": 0,
+      "tool": 0,
+      "static": 22
+    },
+    "total_tokens": 191031,
+    "input_tokens": 181449,
+    "output_tokens": 9582,
+    "calls": 38
+  },
+  "dynamic": {
+    "turns": 22,
+    "passed": 20,
+    "completed_paths": 12,
+    "paths": 14,
+    "tools_in_scope": 20,
+    "correct_routes": 19,
+    "constraints": [
+      6,
+      7
+    ],
+    "rating": [
+      6,
+      8
+    ],
+    "redundant_questions": 0,
+    "reviewed": 4,
+    "median_ms": 2567.0,
+    "p95_ms": 10232,
+    "triggered": {
+      "model": 5,
+      "tool": 0,
+      "static": 0
+    },
+    "total_tokens": 205722,
+    "input_tokens": 194973,
+    "output_tokens": 10749,
+    "calls": 43
+  },
+  "assisted": {
+    "turns": 22,
+    "passed": 21,
+    "completed_paths": 13,
+    "paths": 14,
+    "tools_in_scope": 20,
+    "correct_routes": 20,
+    "constraints": [
+      6,
+      7
+    ],
+    "rating": [
+      6,
+      8
+    ],
+    "redundant_questions": 0,
+    "reviewed": 4,
+    "median_ms": 3033.0,
+    "p95_ms": 5358,
+    "triggered": {
+      "model": 2,
+      "tool": 10,
+      "static": 0
+    },
+    "total_tokens": 198600,
+    "input_tokens": 188445,
+    "output_tokens": 10155,
+    "calls": 41
+  }
+}

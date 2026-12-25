@@ -1,0 +1,86 @@
+#!/bin/bash
+# 只在本机监听，退出时只停止本脚本启动的进程。
+set -eu
+cd "$(dirname "$0")/.."
+if [[ "${2:-}" == "--middleware" ]]; then
+  [[ "${1:-}" == "--mysql" ]] || { echo 'usage: scripts/dev --mysql --middleware'; exit 2; }
+  scripts/infra
+  set -a
+  source .tools/middleware.env
+  set +a
+  export SALEGENT_REDIS_ENABLED=true SALEGENT_RABBIT_ENABLED=true
+fi
+java_bin=java
+if [[ -d .tools/amazon-corretto-21.jdk ]]; then
+  java_bin=.tools/amazon-corretto-21.jdk/Contents/Home/bin/java
+fi
+if [[ "${1:-}" == "--mysql" ]]; then
+  scripts/mysql-local start
+  scripts/import-gateway
+  export SALEGENT_JWT_KEY="${SALEGENT_JWT_KEY:-$(cat .tools/db/jwt-key)}"
+  export SPRING_PROFILES_ACTIVE=mysql SALEGENT_BOUNDED_CATALOG=true
+fi
+scripts/maven -q package -DskipTests
+(cd agent && uv sync --frozen)
+if [[ ! -x frontend/node_modules/.bin/vite ]]; then (cd frontend && npm ci); fi
+pids=()
+knowledge_pid=''
+tracking_pid=''
+worker_pid=''
+start_knowledge_worker() {
+  (cd agent && exec .venv/bin/python -m app.knowledge.worker) &
+  worker_pid=$!
+}
+cleanup() {
+  if [[ -n "$tracking_pid" ]]; then kill "$tracking_pid" 2>/dev/null || true; fi
+  if [[ -n "$knowledge_pid" ]]; then kill "$knowledge_pid" 2>/dev/null || true; fi
+  if [[ -n "$worker_pid" ]]; then kill "$worker_pid" 2>/dev/null || true; fi
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done
+}
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+if [[ "${1:-}" == "--mysql" && "${GATEWAY_EXTERNAL:-0}" != 1 ]]; then
+  scripts/gateway &
+  gateway_pid=$!
+  trap 'cleanup; kill "$gateway_pid" 2>/dev/null || true' EXIT
+fi
+if [[ "${1:-}" == "--mysql" && -z "${SALEGENT_TRACKING_URL:-}" ]]; then
+  SERVER_PORT=18084 scripts/tracking &
+  tracking_pid=$!
+fi
+(
+  if [[ "${1:-}" == "--mysql" ]]; then
+    export SALEGENT_TRACKING_KEY="${SALEGENT_TRACKING_KEY:-$(cat .tools/db/tracking-key)}"
+    export SALEGENT_GATEWAY_KEY="$(cat .tools/db/gateway-key)"
+    export SPRING_DATASOURCE_USERNAME=catalog_editor
+    export SALEGENT_DB_PASSWORD="$(cat .tools/db/editor)"
+  fi
+  exec "$java_bin" -jar backend/salegent-server/target/salegent-server-0.1.0.jar
+) &
+pids+=($!)
+# 指定外部知识地址时，由独立部署负责知识 API 和入库 Worker。
+if [[ -z "${SALEGENT_KNOWLEDGE_URL:-}" ]]; then
+  SALEGENT_KNOWLEDGE_PORT=18083 scripts/knowledge &
+  knowledge_pid=$!
+  if [[ "${1:-}" == "--mysql" ]]; then start_knowledge_worker; fi
+fi
+(cd agent && exec .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 18081) &
+pids+=($!)
+(cd frontend && exec node node_modules/vite/bin/vite.js) &
+pids+=($!)
+# 入库任务可延后接管，Worker 退出时保持商城和在线查询可用。
+while sleep 2; do
+  if [[ -n "$tracking_pid" ]] && ! kill -0 "$tracking_pid" 2>/dev/null; then
+    echo '物流服务已退出。商城保留已有轨迹，可另行执行 scripts/tracking 恢复同步。' >&2
+    tracking_pid=''
+  fi
+  if [[ -n "$knowledge_pid" ]] && ! kill -0 "$knowledge_pid" 2>/dev/null; then
+    echo '知识服务已退出。商城继续运行，可单独执行 scripts/knowledge 恢复检索。' >&2
+    knowledge_pid=''
+  fi
+  if [[ -n "$worker_pid" ]] && ! kill -0 "$worker_pid" 2>/dev/null; then
+    echo '资料 Worker 已退出，正在重新启动' >&2
+    start_knowledge_worker
+  fi
+  for pid in "${pids[@]}"; do kill -0 "$pid" 2>/dev/null || exit 1; done
+done

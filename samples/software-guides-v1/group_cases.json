@@ -1,0 +1,10 @@
+[
+  ["parts01", "Inventor 2026 的 CPU 核数和主频、显存带宽、安装磁盘空间、表格编辑器、运行内存、支持的操作系统都有什么要求？", ["inv_cpu","inv_gpu","inv_storage","inv_sheet","inv_memory","inv_platform"], false],
+  ["parts02", "SOLIDWORKS 2026 装 Win10 行吗，推荐多少运行内存，Composer 能放虚拟机吗，游戏卡怎么查认证？", ["sw_windows","sw_memory","sw_vm","sw_gpu"], false],
+  ["parts03", "在 Windows 上用 UE 5.6，推荐 CPU、系统内存、显存和编程 IDE 是什么？", ["ue_win_cpu","ue_win_ram","ue_win_gpu","ue_win_ide"], false],
+  ["parts04", "Inventor 2026 显存门槛和安装空间都说一下，还要告诉我私有插件 XKit 的兼容性。", ["inv_gpu","inv_storage"], true],
+  ["parts05", "Unity 6.0 在 Mac 上还需要 Rosetta 吗、光照烘焙能用 CPU 吗、我做的场景会稳定 120 帧吗？", ["unity_mac_os","unity_mac_bake"], true],
+  ["parts06", "Mac 开发 UE 5.6，Xcode 和 macOS 分别要多新？最低内存呢？能保证我的项目十秒加载完吗？", ["ue_mac_ide","ue_mac_os","ue_mac_ram"], true],
+  ["parts07", "Revit 2026 年费多少，还有我的自研扩展 FooHome 有兼容认证吗？", [], false],
+  ["parts08", "我在苹果芯片上用 MATLAB R2026a，除了 Java 还关心 Polyspace Test 和 Simulink Desktop Real-Time 可用吗？", ["mat_java","mat_poly","mat_realtime"], false]
+]

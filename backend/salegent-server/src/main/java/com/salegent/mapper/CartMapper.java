@@ -1,0 +1,14 @@
+package com.salegent.mapper;
+
+import com.salegent.entity.CartRow;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import java.util.List;
+
+@Mapper
+public interface CartMapper {
+    List<CartRow> list(@Param("customerId") long customerId);
+    int add(@Param("customerId") long customerId, @Param("skuId") String skuId);
+    int subtract(@Param("customerId") long customerId, @Param("skuId") String skuId);
+    int remove(@Param("customerId") long customerId, @Param("skuId") String skuId);
+}

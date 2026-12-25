@@ -1,0 +1,152 @@
+{
+  "categories": [
+    {
+      "id": "laptop",
+      "label": "笔记本电脑",
+      "template": "computer"
+    },
+    {
+      "id": "desktop",
+      "label": "台式电脑",
+      "template": "computer"
+    }
+  ],
+  "templates": {
+    "computer": {
+      "fields": [
+        {
+          "key": "os",
+          "label": "操作系统",
+          "unit": "",
+          "filterable": true,
+          "dataType": "STRING"
+        },
+        {
+          "key": "cpu",
+          "label": "处理器",
+          "unit": "",
+          "filterable": true,
+          "dataType": "STRING"
+        },
+        {
+          "key": "gpu",
+          "label": "图形处理器",
+          "unit": "",
+          "filterable": true,
+          "dataType": "STRING"
+        },
+        {
+          "key": "gpu_boost_w",
+          "label": "显卡标称功率",
+          "unit": "W",
+          "filterable": false,
+          "dataType": "INTEGER"
+        },
+        {
+          "key": "ram_gb",
+          "label": "内存",
+          "unit": "GB",
+          "filterable": true,
+          "dataType": "INTEGER"
+        },
+        {
+          "key": "ssd_label",
+          "label": "存储空间",
+          "unit": "",
+          "filterable": true,
+          "dataType": "CAPACITY"
+        },
+        {
+          "key": "weight_g",
+          "label": "重量",
+          "unit": "g",
+          "filterable": true,
+          "dataType": "INTEGER"
+        },
+        {
+          "key": "manufacturer_ref",
+          "label": "厂商型号",
+          "unit": "",
+          "filterable": false,
+          "dataType": "STRING"
+        }
+      ]
+    }
+  },
+  "models": [
+    {
+      "id": "AIR13",
+      "name": "MacBook Air 13 英寸",
+      "brand": "Apple",
+      "category": "laptop",
+      "images": [
+        "/products/AIR130.png"
+      ]
+    },
+    {
+      "id": "G14",
+      "name": "ROG Zephyrus G14",
+      "brand": "ASUS",
+      "category": "laptop",
+      "images": [
+        "/products/G140.png",
+        "/products/G141.png"
+      ]
+    },
+    {
+      "id": "MINI",
+      "name": "Mac mini",
+      "brand": "Apple",
+      "category": "desktop",
+      "images": [
+        "/products/MINI0.png"
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "天选 5 Pro 酷睿版",
+      "brand": "ASUS",
+      "category": "laptop",
+      "images": [
+        "/products/F161.png",
+        "/products/F160.png"
+      ]
+    },
+    {
+      "id": "PRO14",
+      "name": "MacBook Pro 14 英寸",
+      "brand": "Apple",
+      "category": "laptop",
+      "images": [
+        "/products/PRO140.png"
+      ]
+    },
+    {
+      "id": "HP2",
+      "name": "Pavilion Plus 14",
+      "brand": "HP",
+      "category": "laptop",
+      "images": [
+        "/products/HP2.svg"
+      ]
+    },
+    {
+      "id": "AIR15",
+      "name": "MacBook Air 15 英寸",
+      "brand": "Apple",
+      "category": "laptop",
+      "images": [
+        "/products/AIR130.png"
+      ]
+    },
+    {
+      "id": "HP1",
+      "name": "Pavilion 14",
+      "brand": "HP",
+      "category": "laptop",
+      "images": [
+        "/products/HP1.svg"
+      ]
+    }
+  ]
+}

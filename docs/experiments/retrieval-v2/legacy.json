@@ -1,0 +1,692 @@
+{
+  "global": {
+    "metrics": {
+      "bm25": {
+        "top1": 31,
+        "top3": 35,
+        "mrr": 0.9176
+      },
+      "dense": {
+        "top1": 22,
+        "top3": 28,
+        "mrr": 0.73
+      },
+      "hybrid": {
+        "top1": 31,
+        "top3": 36,
+        "mrr": 0.9259
+      }
+    },
+    "results": [
+      {
+        "question": "SOLIDWORKS 2026 可以原生装在 Mac 上建模吗",
+        "target": "sw_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "同学苹果电脑上看得了图纸，等于也能画三维零件吗",
+        "target": "sw_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 2026 支持 Windows 10 吗",
+        "target": "sw_windows",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 老电脑的微软系统要不要升到十一",
+        "target": "sw_windows",
+        "ranks": {
+          "bm25": 2,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 2026 的内存建议是多少",
+        "target": "sw_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SolidWorks 设计机械，十六个G还是三十二个G",
+        "target": "sw_memory",
+        "ranks": {
+          "bm25": 3,
+          "dense": 7,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS Composer 支持虚拟机吗",
+        "target": "sw_vm",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "用虚拟化跑 SOLIDWORKS 需要 GPU 吗",
+        "target": "sw_vm",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 显卡驱动怎么查认证",
+        "target": "sw_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "买游戏卡装 SolidWorks 工作站靠谱吗",
+        "target": "sw_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 支持哪种操作系统",
+        "target": "inv_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果笔记本能直接用 Inventor 建模不",
+        "target": "inv_platform",
+        "ranks": {
+          "bm25": 5,
+          "dense": 14,
+          "hybrid": 3
+        }
+      },
+      {
+        "question": "Inventor 1500零件的装配体建议多少内存",
+        "target": "inv_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 装配零件太多，32G 够吗",
+        "target": "inv_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 对 GPU 的最低带宽是多少",
+        "target": "inv_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 显存2G能用吗",
+        "target": "inv_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 安装包需要多少硬盘",
+        "target": "inv_storage",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "C盘还剩 30G 装得下 Inventor 吗",
+        "target": "inv_storage",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 导出表格需要 Excel 吗",
+        "target": "inv_sheet",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 想编辑电子表单能装开源办公软件吗",
+        "target": "inv_sheet",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 建议处理器主频",
+        "target": "inv_cpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 做大装配最好几核",
+        "target": "inv_cpu",
+        "ranks": {
+          "bm25": 2,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit 2026 在 M4 Mac 上如何运行",
+        "target": "rvt_mac",
+        "ranks": {
+          "bm25": 1,
+          "dense": 4,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果芯片跑 Revit 是用 Parallels 还是原生",
+        "target": "rvt_mac",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit Windows 均衡配置内存",
+        "target": "rvt_ram",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit 打开老版本工程文件会更吃内存吗",
+        "target": "rvt_ram",
+        "ranks": {
+          "bm25": 1,
+          "dense": 5,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "Revit 2026 支持哪个版本 Windows 10",
+        "target": "rvt_os",
+        "ranks": {
+          "bm25": 1,
+          "dense": 3,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "微软系统是32位能装 Revit 吗",
+        "target": "rvt_os",
+        "ranks": {
+          "bm25": 1,
+          "dense": 6,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "MATLAB R2026a 能用在 Intel Mac 吗",
+        "target": "mat_chip",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 老款英特尔苹果本最多升到哪一版",
+        "target": "mat_chip",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "M 系列 Mac 跑 MATLAB 需要 Java 吗",
+        "target": "mat_java",
+        "ranks": {
+          "bm25": 1,
+          "dense": 6,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "苹果原生 MATLAB 缺 JRE 安装什么",
+        "target": "mat_java",
+        "ranks": {
+          "bm25": 2,
+          "dense": 2,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "MATLAB Apple silicon 支持 Simulink Desktop Real-Time 吗",
+        "target": "mat_realtime",
+        "ranks": {
+          "bm25": 1,
+          "dense": 4,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 做仿真桌面实时控制能用苹果本吗",
+        "target": "mat_realtime",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 的 Polyspace Test 在 Mac 上可用吗",
+        "target": "mat_poly",
+        "ranks": {
+          "bm25": 1,
+          "dense": 5,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果芯片做 MATLAB 代码验证找 bug 行不行",
+        "target": "mat_poly",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      }
+    ]
+  },
+  "known_scope": {
+    "metrics": {
+      "bm25": {
+        "top1": 31,
+        "top3": 35,
+        "mrr": 0.919
+      },
+      "dense": {
+        "top1": 33,
+        "top3": 36,
+        "mrr": 0.9583
+      },
+      "hybrid": {
+        "top1": 33,
+        "top3": 36,
+        "mrr": 0.9583
+      }
+    },
+    "results": [
+      {
+        "question": "SOLIDWORKS 2026 可以原生装在 Mac 上建模吗",
+        "target": "sw_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "同学苹果电脑上看得了图纸，等于也能画三维零件吗",
+        "target": "sw_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 2026 支持 Windows 10 吗",
+        "target": "sw_windows",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 老电脑的微软系统要不要升到十一",
+        "target": "sw_windows",
+        "ranks": {
+          "bm25": 2,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 2026 的内存建议是多少",
+        "target": "sw_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SolidWorks 设计机械，十六个G还是三十二个G",
+        "target": "sw_memory",
+        "ranks": {
+          "bm25": 3,
+          "dense": 1,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "SOLIDWORKS Composer 支持虚拟机吗",
+        "target": "sw_vm",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "用虚拟化跑 SOLIDWORKS 需要 GPU 吗",
+        "target": "sw_vm",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "SOLIDWORKS 显卡驱动怎么查认证",
+        "target": "sw_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "买游戏卡装 SolidWorks 工作站靠谱吗",
+        "target": "sw_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 支持哪种操作系统",
+        "target": "inv_platform",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果笔记本能直接用 Inventor 建模不",
+        "target": "inv_platform",
+        "ranks": {
+          "bm25": 4,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 1500零件的装配体建议多少内存",
+        "target": "inv_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 装配零件太多，32G 够吗",
+        "target": "inv_memory",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 对 GPU 的最低带宽是多少",
+        "target": "inv_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 显存2G能用吗",
+        "target": "inv_gpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 安装包需要多少硬盘",
+        "target": "inv_storage",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "C盘还剩 30G 装得下 Inventor 吗",
+        "target": "inv_storage",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 导出表格需要 Excel 吗",
+        "target": "inv_sheet",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 想编辑电子表单能装开源办公软件吗",
+        "target": "inv_sheet",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 2026 建议处理器主频",
+        "target": "inv_cpu",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Inventor 做大装配最好几核",
+        "target": "inv_cpu",
+        "ranks": {
+          "bm25": 2,
+          "dense": 1,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "Revit 2026 在 M4 Mac 上如何运行",
+        "target": "rvt_mac",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果芯片跑 Revit 是用 Parallels 还是原生",
+        "target": "rvt_mac",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit Windows 均衡配置内存",
+        "target": "rvt_ram",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit 打开老版本工程文件会更吃内存吗",
+        "target": "rvt_ram",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "Revit 2026 支持哪个版本 Windows 10",
+        "target": "rvt_os",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "微软系统是32位能装 Revit 吗",
+        "target": "rvt_os",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB R2026a 能用在 Intel Mac 吗",
+        "target": "mat_chip",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 老款英特尔苹果本最多升到哪一版",
+        "target": "mat_chip",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "M 系列 Mac 跑 MATLAB 需要 Java 吗",
+        "target": "mat_java",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果原生 MATLAB 缺 JRE 安装什么",
+        "target": "mat_java",
+        "ranks": {
+          "bm25": 2,
+          "dense": 2,
+          "hybrid": 2
+        }
+      },
+      {
+        "question": "MATLAB Apple silicon 支持 Simulink Desktop Real-Time 吗",
+        "target": "mat_realtime",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 做仿真桌面实时控制能用苹果本吗",
+        "target": "mat_realtime",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "MATLAB 的 Polyspace Test 在 Mac 上可用吗",
+        "target": "mat_poly",
+        "ranks": {
+          "bm25": 1,
+          "dense": 2,
+          "hybrid": 1
+        }
+      },
+      {
+        "question": "苹果芯片做 MATLAB 代码验证找 bug 行不行",
+        "target": "mat_poly",
+        "ranks": {
+          "bm25": 1,
+          "dense": 1,
+          "hybrid": 1
+        }
+      }
+    ]
+  }
+}

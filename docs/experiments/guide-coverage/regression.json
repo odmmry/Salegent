@@ -1,0 +1,6100 @@
+{
+  "digests": {
+    "guides.json": "78e9c61dba1e0bbe02cd01538955da56e34bd390c441443dcc03d58460a9b577",
+    "topics.json": "2554aba469c1e4b2cb8281c525dc5fa32e6cc69f7d0afba9337b3f773b54adeb",
+    "challenge.json": "8ee67275555e3dde1964635b155fe951d4f29543b0173404f71543c627304d3b",
+    "queries.json": "60375a9718464d8e3f1e1c378ebcef3cd214b103543d5ab1adf026d90ec42956",
+    "paraphrases.json": "e43987704136518b7f9359312306c4b280c0eb0ce8d55cdbd5eb6b1354f2cc22",
+    "guide_policy.py": "13ac53e52fac2a9ff174565d3e3fd98cb0408584a74d1bff9dc9a159118f4500"
+  },
+  "model": "bge-small-zh-v1.5",
+  "groups": {
+    "queries_known_scope": {
+      "count": 36,
+      "answerable": 36,
+      "scores": {
+        "bm25": {
+          "hit1": 0.8611,
+          "mrr": 0.919,
+          "recall3": 0.9722,
+          "ndcg3": 0.9276,
+          "full2": 0.9444,
+          "full3": 0.9722
+        },
+        "dense": {
+          "hit1": 0.9167,
+          "mrr": 0.9537,
+          "recall3": 1.0,
+          "ndcg3": 0.9656,
+          "full2": 0.9722,
+          "full3": 1.0
+        },
+        "hybrid": {
+          "hit1": 0.8889,
+          "mrr": 0.9444,
+          "recall3": 1.0,
+          "ndcg3": 0.959,
+          "full2": 1.0,
+          "full3": 1.0
+        },
+        "reranked": {
+          "hit1": 0.9722,
+          "mrr": 0.9861,
+          "recall3": 1.0,
+          "ndcg3": 0.9897,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 180,
+        "rejected": 102,
+        "corrected": 66,
+        "escaped": 12,
+        "correct_available": 36,
+        "correct_rejected": 0
+      },
+      "no_candidate": 0
+    },
+    "paraphrases_known_scope": {
+      "count": 18,
+      "answerable": 18,
+      "scores": {
+        "bm25": {
+          "hit1": 0.8333,
+          "mrr": 0.9,
+          "recall3": 0.9444,
+          "ndcg3": 0.9034,
+          "full2": 0.9444,
+          "full3": 0.9444
+        },
+        "dense": {
+          "hit1": 0.7222,
+          "mrr": 0.8426,
+          "recall3": 1.0,
+          "ndcg3": 0.8829,
+          "full2": 0.8889,
+          "full3": 1.0
+        },
+        "hybrid": {
+          "hit1": 0.8333,
+          "mrr": 0.9074,
+          "recall3": 1.0,
+          "ndcg3": 0.9312,
+          "full2": 0.9444,
+          "full3": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 90,
+        "rejected": 54,
+        "corrected": 30,
+        "escaped": 6,
+        "correct_available": 18,
+        "correct_rejected": 0
+      },
+      "no_candidate": 0
+    },
+    "single": {
+      "count": 10,
+      "answerable": 10,
+      "scores": {
+        "bm25": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        },
+        "dense": {
+          "hit1": 0.9,
+          "mrr": 0.95,
+          "recall3": 1.0,
+          "ndcg3": 0.9631,
+          "full2": 1.0,
+          "full3": 1.0
+        },
+        "hybrid": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 50,
+        "rejected": 30,
+        "corrected": 20,
+        "escaped": 0,
+        "correct_available": 10,
+        "correct_rejected": 0
+      },
+      "no_candidate": 0
+    },
+    "compound": {
+      "count": 12,
+      "answerable": 12,
+      "scores": {
+        "bm25": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 0.9583,
+          "ndcg3": 0.9678,
+          "full2": 0.9167,
+          "full3": 0.9167
+        },
+        "dense": {
+          "hit1": 0.9167,
+          "mrr": 0.9583,
+          "recall3": 0.9583,
+          "ndcg3": 0.9355,
+          "full2": 0.75,
+          "full3": 0.9167
+        },
+        "hybrid": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 0.9583,
+          "ndcg3": 0.9611,
+          "full2": 0.8333,
+          "full3": 0.9167
+        },
+        "reranked": {
+          "hit1": 1.0,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1.0,
+          "full3": 1.0
+        }
+      },
+      "citation": {
+        "wrong": 60,
+        "rejected": 60,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 12,
+        "correct_rejected": 0
+      },
+      "no_candidate": 0
+    },
+    "unsupported": {
+      "count": 8,
+      "answerable": 0,
+      "citation": {
+        "wrong": 36,
+        "rejected": 36,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      },
+      "no_candidate": 2
+    }
+  },
+  "totals": {
+    "count": 84,
+    "answerable": 76,
+    "scores": {
+      "bm25": {
+        "hit1": 0.8947,
+        "mrr": 0.9379,
+        "recall3": 0.9671,
+        "ndcg3": 0.9377,
+        "full2": 0.9474,
+        "full3": 0.9605
+      },
+      "dense": {
+        "hit1": 0.8684,
+        "mrr": 0.9276,
+        "recall3": 0.9934,
+        "ndcg3": 0.9409,
+        "full2": 0.9211,
+        "full3": 0.9868
+      },
+      "hybrid": {
+        "hit1": 0.9079,
+        "mrr": 0.9518,
+        "recall3": 0.9934,
+        "ndcg3": 0.9581,
+        "full2": 0.9605,
+        "full3": 0.9868
+      },
+      "reranked": {
+        "hit1": 0.9868,
+        "mrr": 0.9934,
+        "recall3": 1.0,
+        "ndcg3": 0.9951,
+        "full2": 1.0,
+        "full3": 1.0
+      }
+    },
+    "citation": {
+      "wrong": 416,
+      "rejected": 282,
+      "corrected": 116,
+      "escaped": 18,
+      "correct_available": 76,
+      "correct_rejected": 0
+    },
+    "no_candidate": 2
+  },
+  "results": [
+    {
+      "case": "queries_0",
+      "target": [
+        "sw_platform"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_platform",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_platform",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_platform",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "reranked": [
+          "sw_platform",
+          "sw_memory",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_1",
+      "target": [
+        "sw_platform"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_platform"
+        ],
+        "dense": [
+          "sw_platform",
+          "sw_vm",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_platform",
+          "sw_vm",
+          "sw_windows"
+        ],
+        "reranked": [
+          "sw_platform",
+          "sw_vm",
+          "sw_windows"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 0,
+        "escaped": 2,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_2",
+      "target": [
+        "sw_windows"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_windows",
+          "sw_vm",
+          "sw_platform"
+        ],
+        "dense": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_3",
+      "target": [
+        "sw_windows"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_platform",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_platform",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_windows",
+          "sw_platform",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_4",
+      "target": [
+        "sw_memory"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_memory",
+          "sw_vm",
+          "sw_windows"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_gpu",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_memory",
+          "sw_vm",
+          "sw_gpu"
+        ],
+        "reranked": [
+          "sw_memory",
+          "sw_vm",
+          "sw_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_5",
+      "target": [
+        "sw_memory"
+      ],
+      "topics": [],
+      "ranking": {
+        "bm25": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_windows",
+          "sw_platform"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "reranked": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.3333333333333333,
+          "recall3": 1.0,
+          "ndcg3": 0.5,
+          "full2": 0,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 0,
+        "corrected": 0,
+        "escaped": 5,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_6",
+      "target": [
+        "sw_vm"
+      ],
+      "topics": [
+        "composer",
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "hybrid": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_7",
+      "target": [
+        "sw_vm"
+      ],
+      "topics": [
+        "vm",
+        "vm_graphics"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_vm",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "dense": [
+          "sw_vm",
+          "sw_memory",
+          "sw_platform"
+        ],
+        "hybrid": [
+          "sw_vm",
+          "sw_platform",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_vm",
+          "sw_platform",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_8",
+      "target": [
+        "sw_gpu"
+      ],
+      "topics": [
+        "certification"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_gpu",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ],
+        "reranked": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_9",
+      "target": [
+        "sw_gpu"
+      ],
+      "topics": [
+        "graphics"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "reranked": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_10",
+      "target": [
+        "inv_platform"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "hybrid": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_11",
+      "target": [
+        "inv_platform"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_sheet"
+        ],
+        "hybrid": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.25,
+          "recall3": 0.0,
+          "ndcg3": 0.0,
+          "full2": 0,
+          "full3": 0
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_12",
+      "target": [
+        "inv_memory"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "reranked": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_13",
+      "target": [
+        "inv_memory"
+      ],
+      "topics": [],
+      "ranking": {
+        "bm25": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_memory",
+          "inv_storage",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_memory",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_memory",
+          "inv_storage",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 0,
+        "corrected": 0,
+        "escaped": 5,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_14",
+      "target": [
+        "inv_gpu"
+      ],
+      "topics": [
+        "graphics"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_15",
+      "target": [
+        "inv_gpu"
+      ],
+      "topics": [
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_platform",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_16",
+      "target": [
+        "inv_storage"
+      ],
+      "topics": [
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_sheet",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_memory",
+          "inv_sheet"
+        ],
+        "hybrid": [
+          "inv_storage",
+          "inv_sheet",
+          "inv_memory"
+        ],
+        "reranked": [
+          "inv_storage",
+          "inv_sheet",
+          "inv_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_17",
+      "target": [
+        "inv_storage"
+      ],
+      "topics": [
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_storage",
+          "inv_gpu",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_storage",
+          "inv_gpu",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_18",
+      "target": [
+        "inv_sheet"
+      ],
+      "topics": [
+        "sheet"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_19",
+      "target": [
+        "inv_sheet"
+      ],
+      "topics": [
+        "sheet"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "hybrid": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_20",
+      "target": [
+        "inv_cpu"
+      ],
+      "topics": [
+        "cpu"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_cpu",
+          "inv_gpu",
+          "inv_memory"
+        ],
+        "hybrid": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_gpu"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_21",
+      "target": [
+        "inv_cpu"
+      ],
+      "topics": [
+        "cpu"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_22",
+      "target": [
+        "rvt_mac"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "dense": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_23",
+      "target": [
+        "rvt_mac"
+      ],
+      "topics": [
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "dense": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_24",
+      "target": [
+        "rvt_ram"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_25",
+      "target": [
+        "rvt_ram"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_26",
+      "target": [
+        "rvt_os"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_os",
+          "rvt_mac",
+          "rvt_ram"
+        ],
+        "hybrid": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_27",
+      "target": [
+        "rvt_os"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_os",
+          "rvt_mac",
+          "rvt_ram"
+        ],
+        "hybrid": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_28",
+      "target": [
+        "mat_chip"
+      ],
+      "topics": [
+        "architecture"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ],
+        "reranked": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_29",
+      "target": [
+        "mat_chip"
+      ],
+      "topics": [
+        "architecture"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ],
+        "reranked": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_30",
+      "target": [
+        "mat_java"
+      ],
+      "topics": [
+        "java"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_java",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_31",
+      "target": [
+        "mat_java"
+      ],
+      "topics": [
+        "java"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_32",
+      "target": [
+        "mat_realtime"
+      ],
+      "topics": [
+        "realtime"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_realtime",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.3333333333333333,
+          "recall3": 1.0,
+          "ndcg3": 0.5,
+          "full2": 0,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_33",
+      "target": [
+        "mat_realtime"
+      ],
+      "topics": [
+        "realtime"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "hybrid": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_34",
+      "target": [
+        "mat_poly"
+      ],
+      "topics": [
+        "polyspace"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "reranked": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "queries_35",
+      "target": [
+        "mat_poly"
+      ],
+      "topics": [
+        "polyspace"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_poly",
+          "mat_chip",
+          "mat_java"
+        ],
+        "dense": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_poly",
+          "mat_chip",
+          "mat_java"
+        ],
+        "reranked": [
+          "mat_poly",
+          "mat_chip",
+          "mat_java"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_0",
+      "target": [
+        "sw_platform"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_platform",
+          "sw_vm",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_vm",
+          "sw_platform"
+        ],
+        "reranked": [
+          "sw_platform",
+          "sw_windows",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.2,
+          "recall3": 0.0,
+          "ndcg3": 0.0,
+          "full2": 0,
+          "full3": 0
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.3333333333333333,
+          "recall3": 1.0,
+          "ndcg3": 0.5,
+          "full2": 0,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_1",
+      "target": [
+        "sw_windows"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_windows",
+          "sw_vm",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 0,
+        "escaped": 2,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_2",
+      "target": [
+        "sw_memory"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_memory",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_platform",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_memory",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "reranked": [
+          "sw_memory",
+          "sw_platform",
+          "sw_windows"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_3",
+      "target": [
+        "sw_vm"
+      ],
+      "topics": [
+        "composer",
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_vm",
+          "sw_memory",
+          "sw_windows"
+        ],
+        "reranked": [
+          "sw_vm",
+          "sw_memory",
+          "sw_windows"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.3333333333333333,
+          "recall3": 1.0,
+          "ndcg3": 0.5,
+          "full2": 0,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_4",
+      "target": [
+        "sw_gpu"
+      ],
+      "topics": [
+        "certification"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_gpu",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ],
+        "reranked": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_5",
+      "target": [
+        "inv_platform"
+      ],
+      "topics": [
+        "native"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_platform",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_platform",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "hybrid": [
+          "inv_platform",
+          "inv_storage",
+          "inv_memory"
+        ],
+        "reranked": [
+          "inv_platform",
+          "inv_storage",
+          "inv_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_6",
+      "target": [
+        "inv_memory"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "hybrid": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_7",
+      "target": [
+        "inv_gpu"
+      ],
+      "topics": [
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_sheet",
+          "inv_platform"
+        ],
+        "dense": [
+          "inv_memory",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_sheet"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_sheet"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.3333333333333333,
+          "recall3": 1.0,
+          "ndcg3": 0.5,
+          "full2": 0,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_8",
+      "target": [
+        "inv_storage"
+      ],
+      "topics": [
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 0,
+        "escaped": 2,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_9",
+      "target": [
+        "inv_sheet"
+      ],
+      "topics": [
+        "sheet"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_platform",
+          "inv_sheet",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_10",
+      "target": [
+        "inv_cpu"
+      ],
+      "topics": [
+        "cpu"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_cpu",
+          "inv_storage",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_cpu",
+          "inv_platform",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_cpu",
+          "inv_platform",
+          "inv_gpu"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_platform",
+          "inv_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 0,
+        "escaped": 2,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_11",
+      "target": [
+        "rvt_mac"
+      ],
+      "topics": [
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "dense": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_12",
+      "target": [
+        "rvt_ram"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_13",
+      "target": [
+        "rvt_os"
+      ],
+      "topics": [
+        "os"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_14",
+      "target": [
+        "mat_chip"
+      ],
+      "topics": [
+        "architecture"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_java",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_15",
+      "target": [
+        "mat_java"
+      ],
+      "topics": [
+        "java"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_poly",
+          "mat_java",
+          "mat_chip"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_java",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_16",
+      "target": [
+        "mat_realtime"
+      ],
+      "topics": [
+        "realtime"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_java"
+        ],
+        "hybrid": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "paraphrases_17",
+      "target": [
+        "mat_poly"
+      ],
+      "topics": [
+        "polyspace"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "dense": [
+          "mat_poly",
+          "mat_realtime",
+          "mat_chip"
+        ],
+        "hybrid": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "reranked": [
+          "mat_poly",
+          "mat_chip",
+          "mat_realtime"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "ram",
+      "target": [
+        "inv_memory"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_memory",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "hybrid": [
+          "inv_memory",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_memory",
+          "inv_gpu",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6309297535714575,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "vram",
+      "target": [
+        "inv_gpu"
+      ],
+      "topics": [
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "space",
+      "target": [
+        "inv_storage"
+      ],
+      "topics": [
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_sheet",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_storage",
+          "inv_memory",
+          "inv_gpu"
+        ],
+        "reranked": [
+          "inv_storage",
+          "inv_memory",
+          "inv_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "sheet",
+      "target": [
+        "inv_sheet"
+      ],
+      "topics": [
+        "sheet"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_sheet",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_sheet",
+          "inv_platform",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "clock",
+      "target": [
+        "inv_cpu"
+      ],
+      "topics": [
+        "cpu"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_sheet"
+        ],
+        "dense": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "hybrid": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "macvm",
+      "target": [
+        "rvt_mac"
+      ],
+      "topics": [
+        "vm",
+        "vm_ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "dense": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "desktop",
+      "target": [
+        "rvt_ram"
+      ],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "driver",
+      "target": [
+        "sw_gpu"
+      ],
+      "topics": [
+        "certification"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_gpu",
+          "sw_platform",
+          "sw_memory"
+        ],
+        "hybrid": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ],
+        "reranked": [
+          "sw_gpu",
+          "sw_windows",
+          "sw_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "virtual",
+      "target": [
+        "sw_vm"
+      ],
+      "topics": [
+        "composer",
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "dense": [
+          "sw_vm",
+          "sw_memory",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ],
+        "reranked": [
+          "sw_vm",
+          "sw_windows",
+          "sw_memory"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "jre",
+      "target": [
+        "mat_java"
+      ],
+      "topics": [
+        "java"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_java",
+          "mat_poly",
+          "mat_chip"
+        ],
+        "dense": [
+          "mat_java",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 3,
+        "corrected": 2,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "mem_gpu",
+      "target": [
+        "inv_memory",
+        "inv_gpu"
+      ],
+      "topics": [
+        "ram",
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_memory",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_memory",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "mem_cpu",
+      "target": [
+        "inv_memory",
+        "inv_cpu"
+      ],
+      "topics": [
+        "cpu",
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_memory",
+          "inv_storage"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "gpu_cpu",
+      "target": [
+        "inv_cpu",
+        "inv_gpu"
+      ],
+      "topics": [
+        "cpu",
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_cpu",
+          "inv_gpu",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_gpu",
+          "inv_cpu",
+          "inv_memory"
+        ],
+        "hybrid": [
+          "inv_cpu",
+          "inv_gpu",
+          "inv_platform"
+        ],
+        "reranked": [
+          "inv_cpu",
+          "inv_gpu",
+          "inv_platform"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "drive_sheet",
+      "target": [
+        "inv_storage",
+        "inv_sheet"
+      ],
+      "topics": [
+        "sheet",
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_sheet",
+          "inv_memory"
+        ],
+        "hybrid": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_sheet",
+          "inv_storage",
+          "inv_cpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "os_drive",
+      "target": [
+        "inv_platform",
+        "inv_storage"
+      ],
+      "topics": [
+        "os",
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_storage",
+          "inv_cpu",
+          "inv_gpu"
+        ],
+        "dense": [
+          "inv_storage",
+          "inv_memory",
+          "inv_gpu"
+        ],
+        "hybrid": [
+          "inv_storage",
+          "inv_gpu",
+          "inv_cpu"
+        ],
+        "reranked": [
+          "inv_storage",
+          "inv_platform",
+          "inv_gpu"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 0.5,
+          "ndcg3": 0.6131471927654584,
+          "full2": 0,
+          "full3": 0
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 0.5,
+          "ndcg3": 0.6131471927654584,
+          "full2": 0,
+          "full3": 0
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 0.5,
+          "ndcg3": 0.6131471927654584,
+          "full2": 0,
+          "full3": 0
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "sw_ram_os",
+      "target": [
+        "sw_windows",
+        "sw_memory"
+      ],
+      "topics": [
+        "os",
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "hybrid": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "reranked": [
+          "sw_windows",
+          "sw_memory",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "sw_ram_gpu",
+      "target": [
+        "sw_memory",
+        "sw_gpu"
+      ],
+      "topics": [
+        "certification",
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_platform"
+        ],
+        "hybrid": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ],
+        "reranked": [
+          "sw_gpu",
+          "sw_memory",
+          "sw_vm"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "sw_mac_vm",
+      "target": [
+        "sw_platform",
+        "sw_vm"
+      ],
+      "topics": [
+        "composer",
+        "native",
+        "vm"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_vm",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "dense": [
+          "sw_vm",
+          "sw_platform",
+          "sw_memory"
+        ],
+        "hybrid": [
+          "sw_vm",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "reranked": [
+          "sw_vm",
+          "sw_platform",
+          "sw_windows"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "rvt_os_ram",
+      "target": [
+        "rvt_os",
+        "rvt_ram"
+      ],
+      "topics": [
+        "os",
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_os",
+          "rvt_ram",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 0.9197207891481876,
+          "full2": 0,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "rvt_two",
+      "target": [
+        "rvt_mac",
+        "rvt_ram"
+      ],
+      "topics": [
+        "ram",
+        "vm",
+        "vm_ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "dense": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "mat_two",
+      "target": [
+        "mat_poly",
+        "mat_realtime"
+      ],
+      "topics": [
+        "polyspace",
+        "realtime"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_realtime",
+          "mat_poly",
+          "mat_chip"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_realtime",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_realtime",
+          "mat_poly",
+          "mat_chip"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 0,
+          "mrr": 0.5,
+          "recall3": 1.0,
+          "ndcg3": 0.6934264036172708,
+          "full2": 0,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 0.9197207891481876,
+          "full2": 0,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "mat_env",
+      "target": [
+        "mat_chip",
+        "mat_java"
+      ],
+      "topics": [
+        "architecture",
+        "java"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_chip",
+          "mat_java",
+          "mat_poly"
+        ]
+      },
+      "scores": {
+        "bm25": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "dense": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "hybrid": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        },
+        "reranked": {
+          "hit1": 1,
+          "mrr": 1.0,
+          "recall3": 1.0,
+          "ndcg3": 1.0,
+          "full2": 1,
+          "full3": 1
+        }
+      },
+      "citation": {
+        "wrong": 5,
+        "rejected": 5,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 1,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "addon",
+      "target": [],
+      "topics": [
+        "extension"
+      ],
+      "ranking": {
+        "bm25": [
+          "inv_gpu",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "dense": [
+          "inv_platform",
+          "inv_gpu",
+          "inv_storage"
+        ],
+        "hybrid": [
+          "inv_gpu",
+          "inv_platform",
+          "inv_storage"
+        ],
+        "reranked": [
+          "inv_gpu",
+          "inv_platform",
+          "inv_storage"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "battery",
+      "target": [],
+      "topics": [
+        "battery"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_mac",
+          "rvt_os",
+          "rvt_ram"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_mac",
+          "rvt_os"
+        ],
+        "hybrid": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ],
+        "reranked": [
+          "rvt_mac",
+          "rvt_ram",
+          "rvt_os"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "thermal",
+      "target": [],
+      "topics": [
+        "noise"
+      ],
+      "ranking": {
+        "bm25": [
+          "sw_platform",
+          "sw_windows",
+          "sw_vm"
+        ],
+        "dense": [
+          "sw_memory",
+          "sw_platform",
+          "sw_windows"
+        ],
+        "hybrid": [
+          "sw_platform",
+          "sw_memory",
+          "sw_windows"
+        ],
+        "reranked": [
+          "sw_platform",
+          "sw_memory",
+          "sw_windows"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "toolbox",
+      "target": [],
+      "topics": [
+        "extension"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_chip",
+          "mat_poly",
+          "mat_java"
+        ],
+        "dense": [
+          "mat_chip",
+          "mat_realtime",
+          "mat_java"
+        ],
+        "hybrid": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ],
+        "reranked": [
+          "mat_chip",
+          "mat_poly",
+          "mat_realtime"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "disk",
+      "target": [],
+      "topics": [
+        "storage"
+      ],
+      "ranking": {
+        "bm25": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "dense": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "hybrid": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ],
+        "reranked": [
+          "rvt_ram",
+          "rvt_os",
+          "rvt_mac"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "unsupported",
+      "target": [],
+      "topics": [
+        "vram"
+      ],
+      "ranking": {
+        "bm25": [],
+        "dense": [],
+        "hybrid": [],
+        "reranked": []
+      },
+      "citation": {
+        "wrong": 0,
+        "rejected": 0,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "new_release",
+      "target": [],
+      "topics": [
+        "architecture"
+      ],
+      "ranking": {
+        "bm25": [],
+        "dense": [],
+        "hybrid": [],
+        "reranked": []
+      },
+      "citation": {
+        "wrong": 0,
+        "rejected": 0,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    },
+    {
+      "case": "ram_unknown",
+      "target": [],
+      "topics": [
+        "ram"
+      ],
+      "ranking": {
+        "bm25": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "dense": [
+          "mat_java",
+          "mat_chip",
+          "mat_realtime"
+        ],
+        "hybrid": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ],
+        "reranked": [
+          "mat_java",
+          "mat_chip",
+          "mat_poly"
+        ]
+      },
+      "citation": {
+        "wrong": 6,
+        "rejected": 6,
+        "corrected": 0,
+        "escaped": 0,
+        "correct_available": 0,
+        "correct_rejected": 0
+      }
+    }
+  ]
+}

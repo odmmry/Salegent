@@ -1,0 +1,47 @@
+{"chars": 409, "images": [[0.075, 0.1251, 0.8357, 0.3324]], "needs_review": true, "doc": "t14-intel", "page": 1, "ocr_boxes": 19, "image_control": false}
+{"chars": 2822, "images": [], "needs_review": false, "doc": "t14-intel", "page": 2}
+{"chars": 1747, "images": [], "needs_review": false, "doc": "t14-intel", "page": 3}
+{"chars": 2371, "images": [], "needs_review": false, "doc": "t14-intel", "page": 4}
+{"chars": 2911, "images": [], "needs_review": false, "doc": "t14-intel", "page": 5}
+{"chars": 1981, "images": [], "needs_review": false, "doc": "t14-intel", "page": 6}
+{"chars": 2565, "images": [], "needs_review": false, "doc": "t14-intel", "page": 7}
+{"chars": 2021, "images": [], "needs_review": false, "doc": "t14-intel", "page": 8}
+{"chars": 2013, "images": [], "needs_review": false, "doc": "t14-intel", "page": 9}
+{"chars": 1498, "images": [], "needs_review": false, "doc": "t14-intel", "page": 10}
+{"chars": 115, "images": [[0.0758, 0.101, 0.3485, 0.2462], [0.559, 0.101, 0.3485, 0.2462], [0.0758, 0.3947, 0.3485, 0.2462], [0.559, 0.3947, 0.3485, 0.2462], [0.0758, 0.6884, 0.3485, 0.2462], [0.559, 0.6884, 0.3485, 0.2462]], "needs_review": true, "doc": "t14-intel", "page": 11, "ocr_boxes": 7, "image_control": false}
+{"chars": 408, "images": [[0.075, 0.1251, 0.8357, 0.3324]], "needs_review": true, "doc": "t14-amd", "page": 1, "ocr_boxes": 19, "image_control": false}
+{"chars": 1729, "images": [], "needs_review": false, "doc": "t14-amd", "page": 2}
+{"chars": 1811, "images": [], "needs_review": false, "doc": "t14-amd", "page": 3}
+{"chars": 3047, "images": [], "needs_review": false, "doc": "t14-amd", "page": 4}
+{"chars": 2097, "images": [], "needs_review": false, "doc": "t14-amd", "page": 5}
+{"chars": 2252, "images": [], "needs_review": false, "doc": "t14-amd", "page": 6}
+{"chars": 1757, "images": [], "needs_review": false, "doc": "t14-amd", "page": 7}
+{"chars": 2091, "images": [], "needs_review": false, "doc": "t14-amd", "page": 8}
+{"chars": 1375, "images": [], "needs_review": false, "doc": "t14-amd", "page": 9}
+{"chars": 114, "images": [[0.0758, 0.101, 0.3485, 0.2462], [0.559, 0.101, 0.3485, 0.2462], [0.0758, 0.3947, 0.3485, 0.2462], [0.559, 0.3947, 0.3485, 0.2462], [0.0758, 0.6884, 0.3485, 0.2462], [0.559, 0.6884, 0.3485, 0.2462]], "needs_review": true, "doc": "t14-amd", "page": 10, "ocr_boxes": 13, "image_control": false}
+{"chars": 380, "images": [[0.075, 0.1251, 0.8357, 0.3324]], "needs_review": true, "doc": "x1-carbon", "page": 1, "ocr_boxes": 20, "image_control": false}
+{"chars": 2516, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 2}
+{"chars": 1943, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 3}
+{"chars": 2873, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 4}
+{"chars": 1988, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 5}
+{"chars": 1950, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 6}
+{"chars": 2416, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 7}
+{"chars": 2026, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 8}
+{"chars": 2659, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 9}
+{"chars": 235, "images": [], "needs_review": false, "doc": "x1-carbon", "page": 10}
+{"chars": 113, "images": [[0.0758, 0.101, 0.3485, 0.2462], [0.559, 0.101, 0.3485, 0.2462], [0.0758, 0.3947, 0.3485, 0.2462], [0.559, 0.3947, 0.3485, 0.2462], [0.0758, 0.6884, 0.3485, 0.2462], [0.559, 0.6884, 0.3485, 0.2462]], "needs_review": true, "doc": "x1-carbon", "page": 11, "ocr_boxes": 7, "image_control": false}
+{"chars": 1393, "images": [], "needs_review": false, "doc": "nv3", "page": 1}
+{"chars": 2004, "images": [], "needs_review": false, "doc": "nv3", "page": 2, "ocr_boxes": 49, "image_control": true}
+{"chars": 1008, "images": [[0.0605, 0.1035, 0.8791, 0.2481]], "needs_review": true, "doc": "kc3000", "page": 1, "ocr_boxes": 18, "image_control": false}
+{"chars": 703, "images": [], "needs_review": false, "doc": "kc3000", "page": 2, "ocr_boxes": 33, "image_control": true}
+{"chars": 924, "images": [], "needs_review": false, "doc": "kc3000", "page": 3}
+{"chars": 1474, "images": [], "needs_review": false, "doc": "kc3000", "page": 4}
+{"chars": 99, "images": [], "needs_review": false, "doc": "pi5", "page": 1}
+{"chars": 1482, "images": [], "needs_review": false, "doc": "pi5", "page": 2}
+{"chars": 1299, "images": [], "needs_review": false, "doc": "pi5", "page": 3}
+{"chars": 62, "images": [[0.119, 0.1628, 0.7467, 0.6237]], "needs_review": true, "doc": "pi5", "page": 4, "ocr_boxes": 40, "image_control": false}
+{"chars": 1261, "images": [], "needs_review": false, "doc": "pi5", "page": 5}
+{"chars": 32, "images": [[-0.2223, -0.1, 1.4447, 1.2]], "needs_review": true, "doc": "pi5", "page": 6, "ocr_boxes": 28, "image_control": false}
+{"chars": 77, "images": [], "needs_review": true, "doc": "pi5", "page": 7, "ocr_boxes": 3, "image_control": false}
+{"chars": 1395, "images": [[0.0285, 0.0203, 0.9433, 0.1201]], "needs_review": true, "doc": "ssd-a400", "page": 1, "ocr_boxes": 31, "image_control": false}
+{"chars": 3056, "images": [[0.5146, 0.0865, 0.4568, 0.3031]], "needs_review": true, "doc": "ssd-a400", "page": 2, "ocr_boxes": 75, "image_control": false}

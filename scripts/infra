@@ -1,0 +1,15 @@
+#!/bin/bash
+# 本机容器和登录信息独立于代码。保留 RabbitMQ 数据卷与首次生成的凭证。
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p .tools
+umask 077
+file=.tools/middleware.env
+if [[ ! -s "$file" ]]; then
+  {
+    echo "SALEGENT_REDIS_PASSWORD=$(openssl rand -hex 24)"
+    echo "SALEGENT_RABBIT_PASSWORD=$(openssl rand -hex 24)"
+  } > "$file"
+fi
+if [[ $# == 0 ]]; then set -- up -d --wait; fi
+exec docker compose --env-file "$file" -f infra/compose.yaml "$@"
