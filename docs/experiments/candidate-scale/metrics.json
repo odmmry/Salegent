@@ -1,0 +1,262 @@
+{
+  "model": "afa4f917c0a0a2696380b867fff57cef2dcbb951c0e770b5e725dc755e66a1e3",
+  "products_sha256": "fac824638f4cda66eca50aa557bf06a85b6868ff9650197ca7d897cd31ca187a",
+  "baseline_sha256": "f7114050e4feb5d80da30beafc95f1b9a5c6ff58050af0020f16a0c0bd4b1131",
+  "sources": 218,
+  "chunks": 2882,
+  "questions": 872,
+  "groups": {
+    "original": {
+      "sources": 96,
+      "chunks": 1348,
+      "scoped_counts": {
+        "3": 4,
+        "4": 12,
+        "5": 29,
+        "6": 22,
+        "7": 10,
+        "8": 62,
+        "9": 54,
+        "10": 51,
+        "11": 38,
+        "12": 46,
+        "14": 12,
+        "15": 44
+      },
+      "results": {
+        "scoped": {
+          "n": 384,
+          "mean_pool": 9.628,
+          "mean_chars": 582.6,
+          "bm25": {
+            "recall6": 0.928385,
+            "complete6": 343
+          },
+          "rrf": {
+            "recall6": 0.97526,
+            "complete6": 366
+          },
+          "bm25_topic": {
+            "recall6": 0.946615,
+            "complete6": 354
+          },
+          "topic": {
+            "recall6": 0.986979,
+            "complete6": 374
+          }
+        },
+        "10": {
+          "n": 384,
+          "mean_pool": 10,
+          "mean_chars": 606.4,
+          "bm25": {
+            "recall6": 0.949219,
+            "complete6": 353
+          },
+          "rrf": {
+            "recall6": 0.977865,
+            "complete6": 368
+          },
+          "bm25_topic": {
+            "recall6": 0.964844,
+            "complete6": 363
+          },
+          "topic": {
+            "recall6": 0.989583,
+            "complete6": 376
+          }
+        },
+        "20": {
+          "n": 384,
+          "mean_pool": 20,
+          "mean_chars": 1208.3,
+          "bm25": {
+            "recall6": 0.908854,
+            "complete6": 325
+          },
+          "rrf": {
+            "recall6": 0.94401,
+            "complete6": 344
+          },
+          "bm25_topic": {
+            "recall6": 0.93099,
+            "complete6": 339
+          },
+          "topic": {
+            "recall6": 0.957031,
+            "complete6": 353
+          }
+        },
+        "50": {
+          "n": 384,
+          "mean_pool": 50,
+          "mean_chars": 3017.5,
+          "bm25": {
+            "recall6": 0.871094,
+            "complete6": 300
+          },
+          "rrf": {
+            "recall6": 0.907552,
+            "complete6": 319
+          },
+          "bm25_topic": {
+            "recall6": 0.897135,
+            "complete6": 318
+          },
+          "topic": {
+            "recall6": 0.932292,
+            "complete6": 337
+          }
+        },
+        "100": {
+          "n": 384,
+          "mean_pool": 100,
+          "mean_chars": 6064.5,
+          "bm25": {
+            "recall6": 0.835938,
+            "complete6": 279
+          },
+          "rrf": {
+            "recall6": 0.877604,
+            "complete6": 298
+          },
+          "bm25_topic": {
+            "recall6": 0.869792,
+            "complete6": 301
+          },
+          "topic": {
+            "recall6": 0.907552,
+            "complete6": 321
+          }
+        }
+      }
+    },
+    "extra": {
+      "sources": 122,
+      "chunks": 1534,
+      "scoped_counts": {
+        "3": 2,
+        "4": 15,
+        "5": 29,
+        "6": 25,
+        "7": 46,
+        "8": 44,
+        "9": 53,
+        "10": 105,
+        "11": 79,
+        "12": 54,
+        "13": 30,
+        "14": 6
+      },
+      "results": {
+        "scoped": {
+          "n": 488,
+          "mean_pool": 9.33,
+          "mean_chars": 620.1,
+          "bm25": {
+            "recall6": 0.949795,
+            "complete6": 446
+          },
+          "rrf": {
+            "recall6": 0.97541,
+            "complete6": 465
+          },
+          "bm25_topic": {
+            "recall6": 0.954918,
+            "complete6": 451
+          },
+          "topic": {
+            "recall6": 0.97541,
+            "complete6": 465
+          }
+        },
+        "10": {
+          "n": 488,
+          "mean_pool": 10,
+          "mean_chars": 669.0,
+          "bm25": {
+            "recall6": 0.957992,
+            "complete6": 452
+          },
+          "rrf": {
+            "recall6": 0.978484,
+            "complete6": 468
+          },
+          "bm25_topic": {
+            "recall6": 0.959016,
+            "complete6": 453
+          },
+          "topic": {
+            "recall6": 0.978484,
+            "complete6": 468
+          }
+        },
+        "20": {
+          "n": 488,
+          "mean_pool": 20,
+          "mean_chars": 1352.3,
+          "bm25": {
+            "recall6": 0.927254,
+            "complete6": 426
+          },
+          "rrf": {
+            "recall6": 0.969262,
+            "complete6": 459
+          },
+          "bm25_topic": {
+            "recall6": 0.936475,
+            "complete6": 435
+          },
+          "topic": {
+            "recall6": 0.972336,
+            "complete6": 462
+          }
+        },
+        "50": {
+          "n": 488,
+          "mean_pool": 50,
+          "mean_chars": 3410.1,
+          "bm25": {
+            "recall6": 0.915984,
+            "complete6": 416
+          },
+          "rrf": {
+            "recall6": 0.95082,
+            "complete6": 445
+          },
+          "bm25_topic": {
+            "recall6": 0.927254,
+            "complete6": 427
+          },
+          "topic": {
+            "recall6": 0.955943,
+            "complete6": 450
+          }
+        },
+        "100": {
+          "n": 488,
+          "mean_pool": 100,
+          "mean_chars": 6800.1,
+          "bm25": {
+            "recall6": 0.903689,
+            "complete6": 407
+          },
+          "rrf": {
+            "recall6": 0.938525,
+            "complete6": 434
+          },
+          "bm25_topic": {
+            "recall6": 0.915984,
+            "complete6": 418
+          },
+          "topic": {
+            "recall6": 0.94877,
+            "complete6": 443
+          }
+        }
+      }
+    }
+  },
+  "ranks_sha256": "2593e039b96f9c5c85adb568e1ad1042999059397056290e0343f13dea11ab5b",
+  "positions_sha256": "d4a77a807d533aba4ae369e82d5d80637fdadd964e9cd662e2175db28c740735"
+}

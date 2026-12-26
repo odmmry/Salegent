@@ -1,4 +1,5 @@
 """主题提示只影响候选排序。引用阶段校验来源和范围，选证质量由独立评测衡量。"""
+import json
 from unittest.mock import AsyncMock
 from itertools import permutations
 
@@ -81,7 +82,10 @@ async def test_empty_selection_clears_passages_before_clarification():
                                    say("还无法核实完整配置。")])
     row = await run_agent_turn(Q, OrderTools(None), model, shopping=Shopping(None, False, None, []))
     assert not row.get("evidence") and row["stop_reason"] == "clarify" and model.await_count == 3
-    assert "passages" not in str(model.call_args.args[0])
+    messages = model.call_args.args[0]
+    observations = [json.loads(m["content"])["data"] for m in messages if m["role"] == "tool"]
+    assert observations and all(o["passage_count"] == 0 and o["passages"] == [] for o in observations)
+    assert all(o == {"cited": 0, "passage_count": 0, "passages": []} for o in observations[:-1])
 
 
 @pytest.mark.anyio

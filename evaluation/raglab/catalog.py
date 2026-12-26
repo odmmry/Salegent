@@ -9,7 +9,7 @@ from prepare import HERE
 LABELS = {
     "cpu":"处理器 CPU", "ram":"运行内存 RAM", "graphics":"显卡 GPU", "storage":"存储空间 硬盘",
     "os":"操作系统", "dx":"DirectX", "network":"网络", "sound":"声卡", "vr":"VR 设备",
-    "battery":"电池能量", "weight":"整机重量", "display":"屏幕规格", "resolution":"分辨率与像素密度",
+    "architecture":"架构", "battery":"电池能量", "weight":"整机重量", "display":"屏幕规格", "resolution":"分辨率与像素密度",
     "bandwidth":"内存带宽", "gpu":"图形处理器", "bluetooth":"蓝牙版本", "wifi":"无线网络规格",
     "width":"宽度", "depth":"深度","height":"高度","temperature":"工作温度",
     "windows":"Windows 系统版本", "mac":"macOS 系统版本", "linux":"Linux 发行版与环境",
@@ -57,9 +57,9 @@ def sources():
     return [json.loads(line) for line in (HERE/"sources.jsonl").read_text().splitlines()]
 
 
-def catalog():
+def catalog(records=None):
     texts, topics, cases = {}, {}, []
-    for src in sources():
+    for src in (sources() if records is None else records):
         uid, product, family = src["id"], src["product"], src["family"]
         url = urlsplit(src["url"])
         if url.scheme != "https" or url.netloc != HOSTS[family]:

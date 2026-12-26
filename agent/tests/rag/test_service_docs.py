@@ -171,3 +171,19 @@ async def test_model_cannot_swap_existing_labels_or_override_version(monkeypatch
         await intake.suggest(intake.Intake(kind="case",text=CASE,use_model=True))
     result = await intake.suggest(intake.Intake(kind="guide",text="Revit 2026 安装空间",use_model=True))
     assert "release" not in result
+
+
+@pytest.mark.anyio
+async def test_support_evidence_serialization_and_role(lib):
+    from app.rag.evidence import AUDIT_ROLE
+    tool = support_tool()
+    empty = await tool.invoke(Ask(query="zzqqvv"))
+    observation = empty.observation()
+    assert observation["issue"] == "no_reference"
+    assert observation["data"]["passage_count"] == 0
+    assert observation["data"]["passages"] == []
+    publish(lib,draft())
+    tool = support_tool()
+    packet = await tool.invoke(Ask(query="退货物流"))
+    assert packet.data["passage_count"] == len(packet.data["passages"]) > 0
+    assert tool.followup["cite_guide"].stage_prompt.startswith(AUDIT_ROLE)

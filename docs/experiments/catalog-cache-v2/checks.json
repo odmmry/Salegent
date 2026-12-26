@@ -1,0 +1,14 @@
+{
+  "price_and_stock_fresh": true,
+  "version_refreshed": true,
+  "concurrent_requests": 32,
+  "spec_selects": 1,
+  "ttl_expiry_spec_selects": 1,
+  "cross_jvm_redis_hit": true,
+  "cross_jvm_spec_selects": {
+    "both": 0,
+    "jvm": 1
+  },
+  "redis_pause_fallback": true,
+  "redis_recovered": true
+}

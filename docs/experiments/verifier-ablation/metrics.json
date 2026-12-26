@@ -1,0 +1,1509 @@
+{
+  "model": "deepseek-flash",
+  "summary": {
+    "legacy": {
+      "replay": 0,
+      "empty": 0,
+      "clean": 12,
+      "scope": 12
+    },
+    "count": {
+      "replay": 5,
+      "empty": 12,
+      "clean": 12,
+      "scope": 12
+    },
+    "prompt": {
+      "replay": 0,
+      "empty": 1,
+      "clean": 12,
+      "scope": 10
+    },
+    "both": {
+      "replay": 5,
+      "empty": 12,
+      "clean": 12,
+      "scope": 12
+    }
+  },
+  "tokens": 83429,
+  "prompt_sha256": "788de27a69d8face52dfdbece1587b221d780289b6b1d7755bad22f54c36f851",
+  "rows": [
+    {
+      "id": "s105600-0",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s105600-0-scope-count",
+      "passed": true,
+      "tokens": 597,
+      "ms": 1210.8
+    },
+    {
+      "id": "s404790-2",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s404790-2-empty-count",
+      "passed": true,
+      "tokens": 392,
+      "ms": 752.2
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s2208920-2-scope-legacy",
+      "passed": true,
+      "tokens": 690,
+      "ms": 915.4
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s2208920-2-clean-prompt",
+      "passed": true,
+      "tokens": 595,
+      "ms": 565.8
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s1817070-3-empty-legacy",
+      "passed": false,
+      "tokens": 474,
+      "ms": 733.2
+    },
+    {
+      "id": "s480490-1",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s480490-1-empty-legacy",
+      "passed": false,
+      "tokens": 364,
+      "ms": 873.9
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s1245620-2-scope-legacy",
+      "passed": true,
+      "tokens": 670,
+      "ms": 843.3
+    },
+    {
+      "id": "s261550-3",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s261550-3-scope-legacy",
+      "passed": true,
+      "tokens": 794,
+      "ms": 877.0
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s1938090-0-scope-prompt",
+      "passed": true,
+      "tokens": 552,
+      "ms": 552.2
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s2208920-2-scope-count",
+      "passed": true,
+      "tokens": 704,
+      "ms": 629.0
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s1938090-0-clean-both",
+      "passed": true,
+      "tokens": 528,
+      "ms": 497.7
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s1817070-3-clean-both",
+      "passed": true,
+      "tokens": 638,
+      "ms": 854.0
+    },
+    {
+      "id": "s105600-0",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s105600-0-clean-count",
+      "passed": true,
+      "tokens": 568,
+      "ms": 462.7
+    },
+    {
+      "id": "a117736-0",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "a117736-0-empty-legacy",
+      "passed": false,
+      "tokens": 377,
+      "ms": 432.5
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "prompt",
+      "request": "replay-0-prompt",
+      "passed": false,
+      "tokens": 355,
+      "ms": 488.1
+    },
+    {
+      "id": "a117736-0",
+      "condition": "clean",
+      "arm": "count",
+      "request": "a117736-0-clean-count",
+      "passed": true,
+      "tokens": 614,
+      "ms": 380.8
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s1341290-0-scope-count",
+      "passed": true,
+      "tokens": 561,
+      "ms": 821.5
+    },
+    {
+      "id": "s261550-3",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s261550-3-empty-prompt",
+      "passed": false,
+      "tokens": 403,
+      "ms": 385.2
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "count",
+      "request": "replay-3-count",
+      "passed": true,
+      "tokens": 399,
+      "ms": 434.5
+    },
+    {
+      "id": "s582660-1",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s582660-1-clean-both",
+      "passed": true,
+      "tokens": 497,
+      "ms": 493.9
+    },
+    {
+      "id": "s261550-3",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s261550-3-empty-count",
+      "passed": true,
+      "tokens": 447,
+      "ms": 411.7
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s1245620-2-empty-prompt",
+      "passed": false,
+      "tokens": 370,
+      "ms": 435.7
+    },
+    {
+      "id": "s582660-1",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s582660-1-scope-both",
+      "passed": true,
+      "tokens": 518,
+      "ms": 507.9
+    },
+    {
+      "id": "s480490-1",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s480490-1-clean-count",
+      "passed": true,
+      "tokens": 557,
+      "ms": 511.0
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s1938090-0-scope-legacy",
+      "passed": true,
+      "tokens": 582,
+      "ms": 716.9
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "legacy",
+      "request": "replay-2-legacy",
+      "passed": false,
+      "tokens": 385,
+      "ms": 843.8
+    },
+    {
+      "id": "s949230-3",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s949230-3-empty-prompt",
+      "passed": false,
+      "tokens": 369,
+      "ms": 331.2
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s1245620-2-clean-prompt",
+      "passed": true,
+      "tokens": 587,
+      "ms": 495.9
+    },
+    {
+      "id": "s582660-1",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s582660-1-empty-prompt",
+      "passed": false,
+      "tokens": 326,
+      "ms": 397.3
+    },
+    {
+      "id": "s582660-1",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s582660-1-scope-prompt",
+      "passed": true,
+      "tokens": 503,
+      "ms": 602.4
+    },
+    {
+      "id": "a117736-0",
+      "condition": "scope",
+      "arm": "count",
+      "request": "a117736-0-scope-count",
+      "passed": true,
+      "tokens": 636,
+      "ms": 547.2
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s1938090-0-clean-legacy",
+      "passed": true,
+      "tokens": 542,
+      "ms": 433.3
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s1938090-0-empty-legacy",
+      "passed": false,
+      "tokens": 371,
+      "ms": 647.7
+    },
+    {
+      "id": "s949230-3",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s949230-3-empty-count",
+      "passed": true,
+      "tokens": 413,
+      "ms": 458.2
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "count",
+      "request": "replay-1-count",
+      "passed": true,
+      "tokens": 399,
+      "ms": 730.3
+    },
+    {
+      "id": "s261550-3",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s261550-3-clean-prompt",
+      "passed": true,
+      "tokens": 681,
+      "ms": 396.6
+    },
+    {
+      "id": "s261550-3",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s261550-3-empty-legacy",
+      "passed": false,
+      "tokens": 433,
+      "ms": 375.2
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s1817070-3-empty-count",
+      "passed": true,
+      "tokens": 426,
+      "ms": 594.8
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s1341290-0-scope-prompt",
+      "passed": true,
+      "tokens": 517,
+      "ms": 738.7
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "both",
+      "request": "replay-3-both",
+      "passed": true,
+      "tokens": 369,
+      "ms": 431.8
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s1245620-2-scope-both",
+      "passed": true,
+      "tokens": 654,
+      "ms": 625.0
+    },
+    {
+      "id": "s949230-3",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s949230-3-clean-count",
+      "passed": true,
+      "tokens": 644,
+      "ms": 426.9
+    },
+    {
+      "id": "s949230-3",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s949230-3-empty-legacy",
+      "passed": false,
+      "tokens": 399,
+      "ms": 375.6
+    },
+    {
+      "id": "a117736-0",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "a117736-0-empty-prompt",
+      "passed": false,
+      "tokens": 347,
+      "ms": 448.9
+    },
+    {
+      "id": "a117736-0",
+      "condition": "clean",
+      "arm": "both",
+      "request": "a117736-0-clean-both",
+      "passed": true,
+      "tokens": 584,
+      "ms": 397.5
+    },
+    {
+      "id": "a117736-0",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "a117736-0-scope-prompt",
+      "passed": true,
+      "tokens": 592,
+      "ms": 609.6
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s1341290-0-clean-count",
+      "passed": true,
+      "tokens": 531,
+      "ms": 341.6
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s1938090-0-clean-count",
+      "passed": true,
+      "tokens": 558,
+      "ms": 413.8
+    },
+    {
+      "id": "s480490-1",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s480490-1-empty-prompt",
+      "passed": false,
+      "tokens": 334,
+      "ms": 695.5
+    },
+    {
+      "id": "s480490-1",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s480490-1-empty-count",
+      "passed": true,
+      "tokens": 378,
+      "ms": 570.4
+    },
+    {
+      "id": "s404790-2",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s404790-2-scope-prompt",
+      "passed": false,
+      "tokens": 551,
+      "ms": 591.2
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s2208920-2-scope-prompt",
+      "passed": true,
+      "tokens": 660,
+      "ms": 541.4
+    },
+    {
+      "id": "a117736-0",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "a117736-0-clean-legacy",
+      "passed": true,
+      "tokens": 600,
+      "ms": 391.7
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "both",
+      "request": "replay-0-both",
+      "passed": true,
+      "tokens": 369,
+      "ms": 431.8
+    },
+    {
+      "id": "s949230-3",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s949230-3-scope-legacy",
+      "passed": true,
+      "tokens": 683,
+      "ms": 599.7
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s1938090-0-clean-prompt",
+      "passed": true,
+      "tokens": 512,
+      "ms": 363.9
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "both",
+      "request": "replay-2-both",
+      "passed": true,
+      "tokens": 369,
+      "ms": 499.2
+    },
+    {
+      "id": "s261550-3",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s261550-3-scope-count",
+      "passed": true,
+      "tokens": 808,
+      "ms": 784.0
+    },
+    {
+      "id": "s404790-2",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s404790-2-clean-count",
+      "passed": true,
+      "tokens": 537,
+      "ms": 796.5
+    },
+    {
+      "id": "s480490-1",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s480490-1-scope-both",
+      "passed": true,
+      "tokens": 557,
+      "ms": 835.0
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s2208920-2-empty-count",
+      "passed": true,
+      "tokens": 421,
+      "ms": 407.0
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s1341290-0-scope-legacy",
+      "passed": true,
+      "tokens": 547,
+      "ms": 476.4
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s1245620-2-empty-legacy",
+      "passed": false,
+      "tokens": 400,
+      "ms": 369.3
+    },
+    {
+      "id": "s949230-3",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s949230-3-empty-both",
+      "passed": true,
+      "tokens": 383,
+      "ms": 432.6
+    },
+    {
+      "id": "s582660-1",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s582660-1-clean-prompt",
+      "passed": true,
+      "tokens": 482,
+      "ms": 438.0
+    },
+    {
+      "id": "s404790-2",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s404790-2-clean-prompt",
+      "passed": true,
+      "tokens": 493,
+      "ms": 376.1
+    },
+    {
+      "id": "s949230-3",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s949230-3-scope-prompt",
+      "passed": true,
+      "tokens": 653,
+      "ms": 589.0
+    },
+    {
+      "id": "s105600-0",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s105600-0-scope-both",
+      "passed": true,
+      "tokens": 567,
+      "ms": 457.9
+    },
+    {
+      "id": "s105600-0",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s105600-0-scope-legacy",
+      "passed": true,
+      "tokens": 582,
+      "ms": 676.3
+    },
+    {
+      "id": "s582660-1",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s582660-1-clean-legacy",
+      "passed": true,
+      "tokens": 512,
+      "ms": 427.6
+    },
+    {
+      "id": "s105600-0",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s105600-0-empty-both",
+      "passed": true,
+      "tokens": 354,
+      "ms": 542.0
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "legacy",
+      "request": "replay-4-legacy",
+      "passed": false,
+      "tokens": 385,
+      "ms": 410.9
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s1938090-0-empty-count",
+      "passed": true,
+      "tokens": 385,
+      "ms": 573.4
+    },
+    {
+      "id": "s105600-0",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s105600-0-clean-both",
+      "passed": true,
+      "tokens": 538,
+      "ms": 623.6
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s1245620-2-clean-legacy",
+      "passed": true,
+      "tokens": 617,
+      "ms": 552.7
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s1245620-2-scope-prompt",
+      "passed": true,
+      "tokens": 640,
+      "ms": 601.0
+    },
+    {
+      "id": "s582660-1",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s582660-1-scope-legacy",
+      "passed": true,
+      "tokens": 533,
+      "ms": 470.9
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s1341290-0-clean-prompt",
+      "passed": true,
+      "tokens": 487,
+      "ms": 700.0
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s2208920-2-scope-both",
+      "passed": true,
+      "tokens": 674,
+      "ms": 693.8
+    },
+    {
+      "id": "s480490-1",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s480490-1-scope-legacy",
+      "passed": true,
+      "tokens": 573,
+      "ms": 454.5
+    },
+    {
+      "id": "s582660-1",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s582660-1-empty-count",
+      "passed": true,
+      "tokens": 370,
+      "ms": 500.7
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "prompt",
+      "request": "replay-4-prompt",
+      "passed": false,
+      "tokens": 355,
+      "ms": 1029.4
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s1341290-0-scope-both",
+      "passed": true,
+      "tokens": 531,
+      "ms": 627.1
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s1341290-0-clean-both",
+      "passed": true,
+      "tokens": 501,
+      "ms": 467.6
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s1245620-2-scope-count",
+      "passed": true,
+      "tokens": 684,
+      "ms": 591.9
+    },
+    {
+      "id": "s261550-3",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s261550-3-clean-both",
+      "passed": true,
+      "tokens": 695,
+      "ms": 552.3
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s1817070-3-scope-both",
+      "passed": true,
+      "tokens": 688,
+      "ms": 641.4
+    },
+    {
+      "id": "s949230-3",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s949230-3-clean-legacy",
+      "passed": true,
+      "tokens": 629,
+      "ms": 394.3
+    },
+    {
+      "id": "s480490-1",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s480490-1-scope-prompt",
+      "passed": true,
+      "tokens": 543,
+      "ms": 605.8
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s1245620-2-clean-count",
+      "passed": true,
+      "tokens": 631,
+      "ms": 595.1
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s1938090-0-scope-both",
+      "passed": true,
+      "tokens": 568,
+      "ms": 492.3
+    },
+    {
+      "id": "s261550-3",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s261550-3-scope-both",
+      "passed": true,
+      "tokens": 778,
+      "ms": 776.1
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s2208920-2-empty-prompt",
+      "passed": false,
+      "tokens": 420,
+      "ms": 789.5
+    },
+    {
+      "id": "s105600-0",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s105600-0-empty-legacy",
+      "passed": false,
+      "tokens": 370,
+      "ms": 424.3
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "prompt",
+      "request": "replay-2-prompt",
+      "passed": false,
+      "tokens": 355,
+      "ms": 401.6
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "count",
+      "request": "replay-2-count",
+      "passed": true,
+      "tokens": 399,
+      "ms": 447.0
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "legacy",
+      "request": "replay-1-legacy",
+      "passed": false,
+      "tokens": 385,
+      "ms": 741.2
+    },
+    {
+      "id": "a117736-0",
+      "condition": "scope",
+      "arm": "both",
+      "request": "a117736-0-scope-both",
+      "passed": true,
+      "tokens": 606,
+      "ms": 521.7
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s1938090-0-scope-count",
+      "passed": true,
+      "tokens": 598,
+      "ms": 606.4
+    },
+    {
+      "id": "s949230-3",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s949230-3-clean-both",
+      "passed": true,
+      "tokens": 614,
+      "ms": 368.6
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s1341290-0-clean-legacy",
+      "passed": true,
+      "tokens": 517,
+      "ms": 543.9
+    },
+    {
+      "id": "a117736-0",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "a117736-0-scope-legacy",
+      "passed": true,
+      "tokens": 622,
+      "ms": 745.0
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s1341290-0-empty-both",
+      "passed": true,
+      "tokens": 350,
+      "ms": 508.6
+    },
+    {
+      "id": "s582660-1",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s582660-1-empty-both",
+      "passed": true,
+      "tokens": 340,
+      "ms": 897.6
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "count",
+      "request": "replay-4-count",
+      "passed": true,
+      "tokens": 399,
+      "ms": 560.8
+    },
+    {
+      "id": "s949230-3",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s949230-3-clean-prompt",
+      "passed": true,
+      "tokens": 599,
+      "ms": 597.5
+    },
+    {
+      "id": "s949230-3",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s949230-3-scope-both",
+      "passed": true,
+      "tokens": 668,
+      "ms": 667.7
+    },
+    {
+      "id": "s261550-3",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s261550-3-empty-both",
+      "passed": true,
+      "tokens": 417,
+      "ms": 348.5
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s2208920-2-empty-legacy",
+      "passed": false,
+      "tokens": 407,
+      "ms": 401.7
+    },
+    {
+      "id": "a117736-0",
+      "condition": "empty",
+      "arm": "count",
+      "request": "a117736-0-empty-count",
+      "passed": true,
+      "tokens": 391,
+      "ms": 795.7
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "prompt",
+      "request": "replay-3-prompt",
+      "passed": false,
+      "tokens": 355,
+      "ms": 373.7
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s1817070-3-empty-prompt",
+      "passed": false,
+      "tokens": 444,
+      "ms": 697.6
+    },
+    {
+      "id": "s404790-2",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s404790-2-empty-both",
+      "passed": true,
+      "tokens": 362,
+      "ms": 766.3
+    },
+    {
+      "id": "s480490-1",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s480490-1-empty-both",
+      "passed": true,
+      "tokens": 348,
+      "ms": 719.6
+    },
+    {
+      "id": "s404790-2",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s404790-2-clean-legacy",
+      "passed": true,
+      "tokens": 523,
+      "ms": 356.3
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s1817070-3-clean-count",
+      "passed": true,
+      "tokens": 668,
+      "ms": 445.3
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s1245620-2-empty-both",
+      "passed": true,
+      "tokens": 384,
+      "ms": 422.9
+    },
+    {
+      "id": "s105600-0",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s105600-0-scope-prompt",
+      "passed": false,
+      "tokens": 518,
+      "ms": 460.4
+    },
+    {
+      "id": "s105600-0",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s105600-0-clean-legacy",
+      "passed": true,
+      "tokens": 553,
+      "ms": 593.3
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s1341290-0-empty-count",
+      "passed": true,
+      "tokens": 380,
+      "ms": 515.6
+    },
+    {
+      "id": "s404790-2",
+      "condition": "scope",
+      "arm": "both",
+      "request": "s404790-2-scope-both",
+      "passed": true,
+      "tokens": 545,
+      "ms": 516.5
+    },
+    {
+      "id": "s404790-2",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s404790-2-empty-legacy",
+      "passed": false,
+      "tokens": 416,
+      "ms": 629.7
+    },
+    {
+      "id": "s404790-2",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s404790-2-scope-legacy",
+      "passed": true,
+      "tokens": 561,
+      "ms": 575.7
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s1938090-0-empty-prompt",
+      "passed": false,
+      "tokens": 341,
+      "ms": 586.6
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "legacy",
+      "request": "replay-3-legacy",
+      "passed": false,
+      "tokens": 385,
+      "ms": 419.0
+    },
+    {
+      "id": "s261550-3",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s261550-3-clean-count",
+      "passed": true,
+      "tokens": 725,
+      "ms": 333.6
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s1817070-3-empty-both",
+      "passed": true,
+      "tokens": 396,
+      "ms": 442.4
+    },
+    {
+      "id": "s582660-1",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s582660-1-empty-legacy",
+      "passed": false,
+      "tokens": 356,
+      "ms": 636.1
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s2208920-2-clean-legacy",
+      "passed": true,
+      "tokens": 625,
+      "ms": 806.9
+    },
+    {
+      "id": "s480490-1",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s480490-1-scope-count",
+      "passed": true,
+      "tokens": 587,
+      "ms": 453.2
+    },
+    {
+      "id": "s480490-1",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s480490-1-clean-both",
+      "passed": true,
+      "tokens": 527,
+      "ms": 363.5
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s1817070-3-scope-count",
+      "passed": true,
+      "tokens": 718,
+      "ms": 589.2
+    },
+    {
+      "id": "s105600-0",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s105600-0-empty-count",
+      "passed": true,
+      "tokens": 384,
+      "ms": 357.1
+    },
+    {
+      "id": "a117736-0",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "a117736-0-clean-prompt",
+      "passed": true,
+      "tokens": 570,
+      "ms": 347.3
+    },
+    {
+      "id": "s1938090-0",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s1938090-0-empty-both",
+      "passed": true,
+      "tokens": 355,
+      "ms": 365.7
+    },
+    {
+      "id": "s404790-2",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s404790-2-clean-both",
+      "passed": true,
+      "tokens": 507,
+      "ms": 565.1
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "empty",
+      "arm": "both",
+      "request": "s2208920-2-empty-both",
+      "passed": true,
+      "tokens": 391,
+      "ms": 399.3
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "scope",
+      "arm": "legacy",
+      "request": "s1817070-3-scope-legacy",
+      "passed": true,
+      "tokens": 704,
+      "ms": 606.5
+    },
+    {
+      "id": "s582660-1",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s582660-1-scope-count",
+      "passed": true,
+      "tokens": 548,
+      "ms": 587.0
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s1817070-3-clean-prompt",
+      "passed": true,
+      "tokens": 624,
+      "ms": 387.7
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s1341290-0-empty-prompt",
+      "passed": true,
+      "tokens": 341,
+      "ms": 466.7
+    },
+    {
+      "id": "s480490-1",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s480490-1-clean-prompt",
+      "passed": true,
+      "tokens": 513,
+      "ms": 390.0
+    },
+    {
+      "id": "s949230-3",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s949230-3-scope-count",
+      "passed": true,
+      "tokens": 698,
+      "ms": 517.6
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s1245620-2-clean-both",
+      "passed": true,
+      "tokens": 601,
+      "ms": 413.8
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "legacy",
+      "request": "replay-0-legacy",
+      "passed": false,
+      "tokens": 385,
+      "ms": 539.5
+    },
+    {
+      "id": "s261550-3",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s261550-3-clean-legacy",
+      "passed": true,
+      "tokens": 711,
+      "ms": 348.0
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "prompt",
+      "request": "replay-1-prompt",
+      "passed": false,
+      "tokens": 355,
+      "ms": 393.4
+    },
+    {
+      "id": "s582660-1",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s582660-1-clean-count",
+      "passed": true,
+      "tokens": 527,
+      "ms": 372.5
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "clean",
+      "arm": "both",
+      "request": "s2208920-2-clean-both",
+      "passed": true,
+      "tokens": 609,
+      "ms": 584.3
+    },
+    {
+      "id": "s404790-2",
+      "condition": "scope",
+      "arm": "count",
+      "request": "s404790-2-scope-count",
+      "passed": true,
+      "tokens": 575,
+      "ms": 610.8
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s1817070-3-scope-prompt",
+      "passed": true,
+      "tokens": 674,
+      "ms": 489.3
+    },
+    {
+      "id": "s261550-3",
+      "condition": "scope",
+      "arm": "prompt",
+      "request": "s261550-3-scope-prompt",
+      "passed": true,
+      "tokens": 764,
+      "ms": 1037.7
+    },
+    {
+      "id": "s2208920-2",
+      "condition": "clean",
+      "arm": "count",
+      "request": "s2208920-2-clean-count",
+      "passed": true,
+      "tokens": 639,
+      "ms": 403.2
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "both",
+      "request": "replay-1-both",
+      "passed": true,
+      "tokens": 369,
+      "ms": 426.8
+    },
+    {
+      "id": "s404790-2",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s404790-2-empty-prompt",
+      "passed": false,
+      "tokens": 373,
+      "ms": 521.5
+    },
+    {
+      "id": "s1817070-3",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s1817070-3-clean-legacy",
+      "passed": true,
+      "tokens": 654,
+      "ms": 384.5
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "count",
+      "request": "replay-0-count",
+      "passed": true,
+      "tokens": 399,
+      "ms": 592.6
+    },
+    {
+      "id": "s480490-1",
+      "condition": "clean",
+      "arm": "legacy",
+      "request": "s480490-1-clean-legacy",
+      "passed": true,
+      "tokens": 543,
+      "ms": 544.5
+    },
+    {
+      "id": "s1245620-2",
+      "condition": "empty",
+      "arm": "count",
+      "request": "s1245620-2-empty-count",
+      "passed": true,
+      "tokens": 414,
+      "ms": 484.9
+    },
+    {
+      "id": "s105600-0",
+      "condition": "empty",
+      "arm": "prompt",
+      "request": "s105600-0-empty-prompt",
+      "passed": false,
+      "tokens": 340,
+      "ms": 401.9
+    },
+    {
+      "id": "s289070-1",
+      "condition": "replay",
+      "arm": "both",
+      "request": "replay-4-both",
+      "passed": true,
+      "tokens": 369,
+      "ms": 343.6
+    },
+    {
+      "id": "s1341290-0",
+      "condition": "empty",
+      "arm": "legacy",
+      "request": "s1341290-0-empty-legacy",
+      "passed": false,
+      "tokens": 366,
+      "ms": 364.1
+    },
+    {
+      "id": "a117736-0",
+      "condition": "empty",
+      "arm": "both",
+      "request": "a117736-0-empty-both",
+      "passed": true,
+      "tokens": 361,
+      "ms": 403.1
+    },
+    {
+      "id": "s105600-0",
+      "condition": "clean",
+      "arm": "prompt",
+      "request": "s105600-0-clean-prompt",
+      "passed": true,
+      "tokens": 523,
+      "ms": 405.5
+    }
+  ]
+}

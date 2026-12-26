@@ -1,0 +1,28 @@
+{
+  "RedisCommandTimeoutException": {
+    "primary": {
+      "mysql": 0,
+      "jvm": 0,
+      "redis": 19,
+      "both": 0
+    },
+    "faults": {
+      "mysql": 0,
+      "jvm": 0,
+      "redis": 0,
+      "both": 1
+    },
+    "scale": {
+      "mysql": 0,
+      "jvm": 0,
+      "redis": 65,
+      "both": 2
+    },
+    "gradient": {
+      "mysql": 0,
+      "jvm": 0,
+      "redis": 12,
+      "both": 0
+    }
+  }
+}

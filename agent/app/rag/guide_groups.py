@@ -9,13 +9,16 @@ from pydantic import Field, StringConstraints, model_validator
 from app.infrastructure import observability as obs
 from app.memory.compression import estimate
 from app.knowledge import client
+from app.rag.evidence import AUDIT_ROLE, evidence_packet
 from app.knowledge.contract import SearchRequest
 from app.runtime.loop import Arguments, Feedback, Stop, Tool
 from app.rag.consult import Consultation
 from app.rag.guide_policy import Focus
 
-EVIDENCE_PROMPT = (
-    "你是 Salegent 的厂商资料核对员。只调用一次 cite_guide，用户原话决定问题，检索句只帮助查找。"
+EVIDENCE_PROMPT = AUDIT_ROLE + (
+    "passage_count 是本批新增的正文数量。每项只可引用该项 candidates 中的编号，"
+    "candidate_count 为 0 时该项 ids 必须为空。补查时可沿用该项先前提供的正文。"
+    "只调用一次 cite_guide，用户原话决定问题，检索句只帮助查找。"
     "核实当前每个 part，按实际分组编号提交。即使某项缺资料，也保留其他项有依据的答案。"
     "用户会同时看到原文和厂商链接。明确列出的要求、选购建议、官方查询指引均可作为对应问题的直接依据。"
     "一段已经足够时只选一段，勿补充背景。某项只是已知前提、不是用户要问的问题才用 context。"
@@ -196,8 +199,10 @@ class GroupedConsultation(Consultation):
         if not self.pending:
             return await self.finish()
         return dict(product=self.target[0], release=self.target[1], platform=self.target[2],
-                    tasks=[dict(part=i, quote=self.groups[i].label, need=self.groups[i].query, candidates=self.groups[i].candidates)
-                           for i in self.pending], passages=list(fresh.values()),
+                    tasks=[dict(part=i, quote=self.groups[i].label, need=self.groups[i].query,
+                                candidate_count=len(self.groups[i].candidates),
+                                candidates=list(self.groups[i].candidates))
+                           for i in self.pending], **evidence_packet(fresh.values()),
                     retries_left=0 if self.retrying else MAX_READS-self.reads,
                     instruction=("只核对本次补查的 tasks，使用之前及本次正文。不得再补查。" if self.retrying else
                                  "对照原话，遗漏的问题放入 omitted。只从各项 candidates 选证。"

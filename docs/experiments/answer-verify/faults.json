@@ -1,0 +1,669 @@
+{
+  "model": "deepseek-flash",
+  "prompt_sha256": "474ba2c01402bd987a4469bc9d96ab672012142cb9a8d70d5201ed3f9149eff4",
+  "n": 48,
+  "counts": {
+    "value": 12,
+    "ref": 12,
+    "omission": 12,
+    "scope": 12
+  },
+  "corrected": {
+    "value": 11,
+    "ref": 12,
+    "omission": 11,
+    "scope": 12
+  },
+  "tokens": 29595,
+  "rows": [
+    {
+      "id": "s550650-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 594,
+      "missing": false,
+      "ms": 834.1,
+      "refs": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s394510-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 601,
+      "missing": false,
+      "ms": 527.7,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1966720-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 549,
+      "missing": false,
+      "ms": 560.8,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s359550-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 617,
+      "missing": false,
+      "ms": 555.4,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s387290-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 619,
+      "missing": false,
+      "ms": 605.8,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1245620-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 670,
+      "missing": false,
+      "ms": 748.6,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s814380-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 641,
+      "missing": false,
+      "ms": 763.4,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1086940-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 565,
+      "missing": false,
+      "ms": 557.1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s1341290-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 547,
+      "missing": false,
+      "ms": 508.1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s387290-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 634,
+      "missing": false,
+      "ms": 672.2,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s394360-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 593,
+      "missing": false,
+      "ms": 647.8,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1196590-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 636,
+      "missing": false,
+      "ms": 910.1,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s1196590-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 599,
+      "missing": false,
+      "ms": 660.3,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s1096900-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 577,
+      "missing": false,
+      "ms": 564.4,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "jb_ruby-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 599,
+      "missing": false,
+      "ms": 522.8,
+      "refs": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s105600-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 662,
+      "missing": false,
+      "ms": 720.1,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "jb_idea-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 686,
+      "missing": false,
+      "ms": 696.4,
+      "refs": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s782330-2",
+      "after": false,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 679,
+      "missing": false,
+      "ms": 911.3,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.minimum.cpu",
+        "s782330.windows.recommended.cpu"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "a111869-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 618,
+      "missing": false,
+      "ms": 577.6,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s1687950-1",
+      "after": false,
+      "action": "keep",
+      "invalid": false,
+      "tokens": 646,
+      "missing": false,
+      "ms": 384.1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s1938090-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 582,
+      "missing": false,
+      "ms": 786.4,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s1332010-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 557,
+      "missing": false,
+      "ms": 669.7,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "jb_datagrip-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 607,
+      "missing": false,
+      "ms": 597.8,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s582660-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 533,
+      "missing": false,
+      "ms": 548.6,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s480490-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 573,
+      "missing": false,
+      "ms": 642.4,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "a117736-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 622,
+      "missing": false,
+      "ms": 618.4,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s1938090-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 572,
+      "missing": false,
+      "ms": 1636.4,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s261550-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 794,
+      "missing": false,
+      "ms": 703.2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s304930-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 555,
+      "missing": false,
+      "ms": 671.5,
+      "refs": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "a111901-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 640,
+      "missing": false,
+      "ms": 621.1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1240440-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 561,
+      "missing": false,
+      "ms": 524.0,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s1551360-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 628,
+      "missing": false,
+      "ms": 530.4,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s2208920-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 690,
+      "missing": false,
+      "ms": 583.5,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s952060-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 659,
+      "missing": false,
+      "ms": 898.7,
+      "refs": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s2199970-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 740,
+      "missing": false,
+      "ms": 568.3,
+      "refs": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s264710-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 668,
+      "missing": false,
+      "ms": 508.4,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s404790-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 561,
+      "missing": false,
+      "ms": 851.9,
+      "refs": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s949230-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 668,
+      "missing": false,
+      "ms": 709.9,
+      "refs": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s264200-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 622,
+      "missing": false,
+      "ms": 816.4,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s1604030-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 577,
+      "missing": false,
+      "ms": 694.9,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s289070-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 620,
+      "missing": false,
+      "ms": 521.4,
+      "refs": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s2718190-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 639,
+      "missing": false,
+      "ms": 902.3,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s1817070-3",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 701,
+      "missing": false,
+      "ms": 622.2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s977950-2",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 628,
+      "missing": false,
+      "ms": 500.7,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "kind": "omission"
+    },
+    {
+      "id": "s1030300-1",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 568,
+      "missing": false,
+      "ms": 455.6,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "kind": "scope"
+    },
+    {
+      "id": "s105600-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 582,
+      "missing": false,
+      "ms": 709.6,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "kind": "value"
+    },
+    {
+      "id": "s945360-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 549,
+      "missing": false,
+      "ms": 908.9,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "kind": "ref"
+    },
+    {
+      "id": "s212680-0",
+      "after": true,
+      "action": "revise",
+      "invalid": false,
+      "tokens": 567,
+      "missing": false,
+      "ms": 560.8,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "kind": "value"
+    }
+  ]
+}

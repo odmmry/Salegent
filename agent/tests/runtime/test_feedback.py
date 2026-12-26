@@ -104,7 +104,10 @@ async def test_no_citation_returns_to_model_without_inventing_support(monkeypatc
                           say("资料无法核实这个插件。你有插件的完整名称吗？"))
     assert observation(model)["issue"] == "no_reference"
     assert len(model.call_args.args[1]) > 1
-    assert "passages" not in str(model.call_args.args[0])
+    messages = model.call_args.args[0]
+    observations = [json.loads(m["content"])["data"] for m in messages if m["role"] == "tool"]
+    assert observations and all(o["passage_count"] == 0 and o["passages"] == [] for o in observations)
+    assert all(o == {"cited": 0, "passage_count": 0, "passages": []} for o in observations[:-1])
     assert r["stop_reason"] == "clarify" and not r.get("evidence") and "无法核实" in r["answer"]
 
 

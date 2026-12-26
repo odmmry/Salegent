@@ -14,6 +14,7 @@ from openai import OpenAIError
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.memory.compression import BudgetExceeded, fit_request
+from app.rag.evidence import evidence_packet
 from app.runtime.tool_result import Feedback, Status, Stop, ToolResult
 
 
@@ -231,7 +232,7 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                             last = messages[i-1].get("tool_calls", [])
                             if not last or last[0]["function"]["name"] not in {"search_guide", "search_support", "cite_guide"}:
                                 break
-                            messages[i] = {**messages[i], "content": json.dumps(ToolResult(Status.SUCCESS, {"cited": 0}).observation())}
+                            messages[i] = {**messages[i], "content": json.dumps(ToolResult(Status.SUCCESS, {"cited": 0, **evidence_packet()}).observation())}
                         tools = original_tools
                         current_prompt = prompt
                         messages[0] = dict(role="system", content=prompt)

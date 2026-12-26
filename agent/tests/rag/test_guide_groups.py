@@ -95,7 +95,10 @@ async def test_retry_limit_and_rejected_passages_scrubbed():
                               say("暂时无法核实，请提供课程资料。"))
     assert result["stop_reason"] == "clarify" and not result.get("evidence")
     assert model.await_count == 4
-    assert "passages" not in str(model.call_args.args[0])
+    messages = model.call_args.args[0]
+    observations = [json.loads(m["content"])["data"] for m in messages if m["role"] == "tool"]
+    assert observations and all(o["passage_count"] == 0 and o["passages"] == [] for o in observations)
+    assert all(o == {"cited": 0, "passage_count": 0, "passages": []} for o in observations[:-1])
 
 
 async def test_parallelism_dedup_and_total_reads(monkeypatch):
@@ -260,3 +263,35 @@ async def test_partial_plans_locally(question, product, release, parts, gap):
     result = await run_agent_turn(question, OrderTools(None), model, shopping=Shopping(None, False, None, []))
     assert result["stop_reason"] == "partial" and gap in result["answer"]
     assert [e["id"] for e in result["evidence"]] == [key for _,_,key in parts]
+
+
+async def test_explicit_zero_and_independent_counts_after_retry():
+    turn = gg.GroupedConsultation(Q, [])
+    first = await turn.start(plan("安装空间", "zzqqvv"))
+    assert first["passage_count"] == len(first["passages"]) > 0
+    assert first["tasks"][1]["candidate_count"] == 0
+    assert first["tasks"][1]["candidates"] == []
+    second = await turn.choose(choices((1, ["inv_storage"], None), (2, [], "内存")))
+    assert second["tasks"][0]["candidate_count"] == len(second["tasks"][0]["candidates"]) > 0
+    assert first["tasks"][1]["candidates"] == []
+
+
+async def test_zero_is_visible_in_model_request():
+    result, model = await run(plan("zzqqvv"), cite((1, [], None)), say("尚无可用资料。"))
+    messages, _ = model.await_args_list[1].args
+    data = json.loads(messages[-1]["content"])["data"]
+    assert (data["passage_count"], data["passages"]) == (0, [])
+    assert data["tasks"][0]["candidate_count"] == 0
+    assert messages[0]["content"].startswith(gg.AUDIT_ROLE)
+    assert "evidence" not in result or not result["evidence"]
+
+
+async def test_retry_reusing_prior_passage_does_not_conflate_new_and_available():
+    turn = gg.GroupedConsultation(Q, [])
+    first = await turn.start(plan("安装空间", "zzqqvv"))
+    assert "inv_storage" in first["tasks"][0]["candidates"]
+    packet = await turn.choose(choices((1, ["inv_storage"], None), (2, [], "安装空间")))
+    assert (packet["passage_count"], packet["passages"]) == (0, [])
+    task, = packet["tasks"]
+    assert task["candidate_count"] == len(task["candidates"]) > 0
+    assert "inv_storage" in task["candidates"]

@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
+from app.rag.evidence import evidence_packet
+
 
 class Status(StrEnum):
     SUCCESS = "SUCCESS"
@@ -78,4 +80,8 @@ class ToolResult:
     def observation(self):
         if self.final is not None:
             raise ValueError("终止结果不允许写入模型上下文")
-        return {"status": self.status.value, "issue": self.issue, "data": self.data}
+        data = self.data
+        if self.issue in {"no_reference", "invalid_citation", "guide_unavailable"}:
+            # 保留无匹配、引用被拒和服务故障的区别，三者都没有可用正文。
+            data = {**data, **evidence_packet()}
+        return {"status": self.status.value, "issue": self.issue, "data": data}

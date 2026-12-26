@@ -552,7 +552,8 @@ def exercise(folder, log):
     def launch(cmd, env, url):
         proc = subprocess.Popen(cmd, env={**os.environ, **env}, stdout=log, stderr=log)
         processes.append(proc)
-        wait_for(lambda: urllib.request.urlopen(url, timeout=1).status == 200)
+        wait_for(lambda: urllib.request.urlopen(url, timeout=1).status == 200,
+                 seconds=75 if os.getenv("SALEGENT_CACHE_BENCH") == "1" else 25)
         return proc
 
     def tracking():
@@ -563,6 +564,7 @@ def exercise(folder, log):
         }, carrier_url + "/health")
 
     def store(**options):
+        target = options.get("SERVER_PORT", store_port)
         java = ROOT / ".tools/amazon-corretto-21.jdk/Contents/Home/bin/java"
         return launch([str(java) if java.exists() else "java", "-jar",
                        "backend/salegent-server/target/salegent-server-0.1.0.jar"], {
@@ -572,7 +574,7 @@ def exercise(folder, log):
             "SALEGENT_TRACKING_URL": carrier_url, "SALEGENT_TRACKING_KEY": carrier_key,
             "SALEGENT_TRACKING_INTERVAL_MS": "350",
             "SALEGENT_JWT_KEY": jwt, "SALEGENT_GATEWAY_KEY": secret, "SALEGENT_GATEWAY_URL": bank_url, **options,
-        }, base + "account/me")
+        }, f"http://127.0.0.1:{target}/api/user/account/me")
 
     def bank():
         return launch(["scripts/gateway"], {"GATEWAY_DB": str(db), "GATEWAY_PORT": gateway_port,
@@ -583,6 +585,9 @@ def exercise(folder, log):
             return conn.execute("SELECT status,remaining FROM payment WHERE paymentId=?", (payment,)).fetchall()
 
     try:
+        if os.getenv("SALEGENT_CACHE_BENCH") == "1":
+            from bench_cache import run
+            return run(database, sql, store, port)
         carrier = tracking()
         if os.getenv("SALEGENT_MIDDLEWARE_TEST") == "1":
             from check_middleware import exercise_infra
@@ -678,7 +683,8 @@ if __name__ == "__main__":
                 sql(f"USE {database};\n" + subprocess.check_output(["python3","scripts/data/seed_catalog.py"],text=True))
         for name in ("admin", "warehouse"):
             sql(f"USE {database}; " + seed(name, password))
-        with tempfile.TemporaryDirectory() as folder, open(".tools/gateway-test.log", "w") as log:
+        logfile = ".tools/cache-lab/java.log" if os.getenv("SALEGENT_CACHE_BENCH") == "1" else ".tools/gateway-test.log"
+        with tempfile.TemporaryDirectory() as folder, open(logfile, "w") as log:
             exercise(Path(folder), log)
     finally:
         sql(f"DROP DATABASE IF EXISTS {carrier_db}; DROP USER IF EXISTS '{carrier_db}'@'127.0.0.1';")

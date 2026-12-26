@@ -40,7 +40,7 @@ public class CatalogCache {
     public CatalogCache(ObjectMapper json, @Value("${salegent.redis.enabled}") boolean enabled,
                         @Value("${salegent.redis.password}") String password,
                         @Value("${salegent.redis.port:16379}") int port,
-                        @Value("${salegent.redis.local:true}") boolean localEnabled) {
+                        @Value("${salegent.redis.local:${salegent.redis.enabled:false}}") boolean localEnabled) {
         this.localEnabled = localEnabled;
         this.json = json;
         if (!enabled) { client = null; return; }
@@ -52,7 +52,10 @@ public class CatalogCache {
                 .disconnectedBehavior(ClientOptions.DisconnectedBehavior.REJECT_COMMANDS).build());
     }
 
-    public boolean enabled() { return client != null && System.currentTimeMillis() >= retryAt; }
+    /** 未显式指定时本地层跟随 Redis 开关。允许仅启用 JVM，Redis 故障时仍沿用直查降级。 */
+    public boolean enabled() {
+        return client == null ? localEnabled : System.currentTimeMillis() >= retryAt;
+    }
 
     private synchronized StatefulRedisConnection<String,String> connect() {
         if (connection == null && enabled()) connection = client.connect();
@@ -65,7 +68,7 @@ public class CatalogCache {
     }
 
     private Content read(String key) {
-        if (!enabled()) return null;
+        if (client == null || !enabled()) return null;
         try {
             var conn = connection != null ? connection : connect();
             if (conn == null) return null;

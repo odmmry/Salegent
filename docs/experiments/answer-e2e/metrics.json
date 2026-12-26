@@ -1,0 +1,6133 @@
+{
+  "model": "deepseek-flash",
+  "questions": 48,
+  "summary": {
+    "A": {
+      "n": 48,
+      "strict": 48,
+      "correct": 48,
+      "cited": 48,
+      "available": 48,
+      "invalid": 0,
+      "claims": 72,
+      "supported": 72,
+      "grounded": 72,
+      "calls": 48,
+      "prompt": 170294,
+      "completion": 1954,
+      "tokens": 172248,
+      "mean_tokens": 3588.5,
+      "mean_coverage": 1.0,
+      "p50_ms": 1568.2,
+      "p95_ms": 50956.1,
+      "strict_1": 24,
+      "strict_2": 24
+    },
+    "B": {
+      "n": 48,
+      "strict": 40,
+      "correct": 40,
+      "cited": 40,
+      "available": 40,
+      "invalid": 0,
+      "claims": 65,
+      "supported": 65,
+      "grounded": 64,
+      "calls": 48,
+      "prompt": 17044,
+      "completion": 1713,
+      "tokens": 18757,
+      "mean_tokens": 390.8,
+      "mean_coverage": 0.9062,
+      "p50_ms": 1448.8,
+      "p95_ms": 37056.1,
+      "strict_1": 23,
+      "strict_2": 17
+    },
+    "C": {
+      "n": 48,
+      "strict": 42,
+      "correct": 42,
+      "cited": 42,
+      "available": 42,
+      "invalid": 0,
+      "claims": 67,
+      "supported": 67,
+      "grounded": 65,
+      "calls": 48,
+      "prompt": 17136,
+      "completion": 1769,
+      "tokens": 18905,
+      "mean_tokens": 393.9,
+      "mean_coverage": 0.9167,
+      "p50_ms": 1551.3,
+      "p95_ms": 32866.8,
+      "strict_1": 23,
+      "strict_2": 19
+    },
+    "D": {
+      "n": 48,
+      "strict": 48,
+      "correct": 48,
+      "cited": 48,
+      "available": 48,
+      "invalid": 0,
+      "claims": 72,
+      "supported": 72,
+      "grounded": 72,
+      "calls": 96,
+      "prompt": 185757,
+      "completion": 2674,
+      "tokens": 188431,
+      "mean_tokens": 3925.6,
+      "mean_coverage": 1.0,
+      "p50_ms": 3025.1,
+      "p95_ms": 61352.4,
+      "strict_1": 24,
+      "strict_2": 24
+    },
+    "E": {
+      "n": 48,
+      "strict": 41,
+      "correct": 41,
+      "cited": 41,
+      "available": 42,
+      "invalid": 1,
+      "claims": 67,
+      "supported": 66,
+      "grounded": 64,
+      "calls": 96,
+      "prompt": 24713,
+      "completion": 2072,
+      "tokens": 26785,
+      "mean_tokens": 558.0,
+      "mean_coverage": 0.9062,
+      "p50_ms": 2814.2,
+      "p95_ms": 74642.9,
+      "strict_1": 23,
+      "strict_2": 18
+    }
+  },
+  "pairs": {
+    "A->D": {
+      "gained": [],
+      "lost": []
+    },
+    "B->C": {
+      "gained": [
+        "s952060-2",
+        "jb_ruby-2"
+      ],
+      "lost": []
+    },
+    "C->E": {
+      "gained": [],
+      "lost": [
+        "s550650-2"
+      ]
+    },
+    "A->C": {
+      "gained": [],
+      "lost": [
+        "jb_idea-3",
+        "s289070-1",
+        "s949230-3",
+        "s304930-3",
+        "s404790-2",
+        "s2199970-2"
+      ]
+    },
+    "C->D": {
+      "gained": [
+        "jb_idea-3",
+        "s289070-1",
+        "s949230-3",
+        "s304930-3",
+        "s404790-2",
+        "s2199970-2"
+      ],
+      "lost": []
+    }
+  },
+  "rows": [
+    {
+      "id": "a111869-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "available": true,
+      "prompt": 3760,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1005.6,
+      "tokens": 3806,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "a111869-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "available": true,
+      "prompt": 375,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1218.2,
+      "tokens": 421,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "a111869-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "available": true,
+      "prompt": 375,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1305.1,
+      "tokens": 421,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "a111869-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "available": true,
+      "prompt": 4085,
+      "completion": 61,
+      "calls": 2,
+      "ms": 2305.1,
+      "tokens": 4146,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "a111869-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "available": true,
+      "prompt": 561,
+      "completion": 53,
+      "calls": 2,
+      "ms": 2570.4,
+      "tokens": 614,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "a111869.ram",
+        "a111869.battery"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "a111901-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "a111901.storage"
+      ],
+      "available": true,
+      "prompt": 3907,
+      "completion": 37,
+      "calls": 1,
+      "ms": 1640.2,
+      "tokens": 3944,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a111901-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "a111901.storage"
+      ],
+      "available": true,
+      "prompt": 384,
+      "completion": 37,
+      "calls": 1,
+      "ms": 1368.5,
+      "tokens": 421,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a111901-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "a111901.storage"
+      ],
+      "available": true,
+      "prompt": 384,
+      "completion": 37,
+      "calls": 1,
+      "ms": 1562.8,
+      "tokens": 421,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a111901-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "a111901.storage"
+      ],
+      "available": true,
+      "prompt": 4254,
+      "completion": 52,
+      "calls": 2,
+      "ms": 2568.0,
+      "tokens": 4306,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a111901-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "a111901.storage"
+      ],
+      "available": true,
+      "prompt": 544,
+      "completion": 42,
+      "calls": 2,
+      "ms": 2953.3,
+      "tokens": 586,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a111901.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a117736-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "a117736.wifi"
+      ],
+      "available": true,
+      "prompt": 4403,
+      "completion": 22,
+      "calls": 1,
+      "ms": 1342.9,
+      "tokens": 4425,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a117736-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "a117736.wifi"
+      ],
+      "available": true,
+      "prompt": 407,
+      "completion": 22,
+      "calls": 1,
+      "ms": 1344.0,
+      "tokens": 429,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a117736-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "a117736.wifi"
+      ],
+      "available": true,
+      "prompt": 407,
+      "completion": 22,
+      "calls": 1,
+      "ms": 1539.8,
+      "tokens": 429,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a117736-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "a117736.wifi"
+      ],
+      "available": true,
+      "prompt": 4762,
+      "completion": 37,
+      "calls": 2,
+      "ms": 3007.3,
+      "tokens": 4799,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "a117736-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "a117736.wifi"
+      ],
+      "available": true,
+      "prompt": 575,
+      "completion": 27,
+      "calls": 2,
+      "ms": 2937.2,
+      "tokens": 602,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "a117736.wifi"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_datagrip-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "jb_datagrip.windows"
+      ],
+      "available": true,
+      "prompt": 3797,
+      "completion": 25,
+      "calls": 1,
+      "ms": 32615.4,
+      "tokens": 3822,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_datagrip-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "jb_datagrip.windows"
+      ],
+      "available": true,
+      "prompt": 324,
+      "completion": 25,
+      "calls": 1,
+      "ms": 28757.5,
+      "tokens": 349,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_datagrip-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "jb_datagrip.windows"
+      ],
+      "available": true,
+      "prompt": 324,
+      "completion": 25,
+      "calls": 1,
+      "ms": 32866.8,
+      "tokens": 349,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_datagrip-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "jb_datagrip.windows"
+      ],
+      "available": true,
+      "prompt": 4136,
+      "completion": 40,
+      "calls": 2,
+      "ms": 59198.1,
+      "tokens": 4176,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_datagrip-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "jb_datagrip.windows"
+      ],
+      "available": true,
+      "prompt": 456,
+      "completion": 30,
+      "calls": 2,
+      "ms": 62367.8,
+      "tokens": 486,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_datagrip.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_idea-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "available": true,
+      "prompt": 3773,
+      "completion": 90,
+      "calls": 1,
+      "ms": 9425.6,
+      "tokens": 3863,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "jb_idea-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "available": false,
+      "prompt": 334,
+      "completion": 25,
+      "calls": 1,
+      "ms": 14637.3,
+      "tokens": 359,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_idea.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_idea-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "available": false,
+      "prompt": 334,
+      "completion": 25,
+      "calls": 1,
+      "ms": 22453.7,
+      "tokens": 359,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_idea.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_idea-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "available": true,
+      "prompt": 4125,
+      "completion": 105,
+      "calls": 2,
+      "ms": 46478.0,
+      "tokens": 4230,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "jb_idea-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "jb_idea.windows",
+        "jb_idea.linux"
+      ],
+      "available": false,
+      "prompt": 475,
+      "completion": 30,
+      "calls": 2,
+      "ms": 133718.0,
+      "tokens": 505,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_idea.windows"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_ruby-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "available": true,
+      "prompt": 3636,
+      "completion": 48,
+      "calls": 1,
+      "ms": 99701.9,
+      "tokens": 3684,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "jb_ruby-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "available": false,
+      "prompt": 324,
+      "completion": 22,
+      "calls": 1,
+      "ms": 16820.6,
+      "tokens": 346,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "jb_ruby.display"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "jb_ruby-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "available": true,
+      "prompt": 333,
+      "completion": 48,
+      "calls": 1,
+      "ms": 29001.7,
+      "tokens": 381,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "jb_ruby-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "available": true,
+      "prompt": 3937,
+      "completion": 63,
+      "calls": 2,
+      "ms": 61352.4,
+      "tokens": 4000,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "jb_ruby-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "available": true,
+      "prompt": 505,
+      "completion": 55,
+      "calls": 2,
+      "ms": 36085.4,
+      "tokens": 560,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "jb_ruby.ram",
+        "jb_ruby.display"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1030300-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 3439,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1395.5,
+      "tokens": 3459,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1030300-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 346,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1444.6,
+      "tokens": 366,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1030300-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 346,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1459.3,
+      "tokens": 366,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1030300-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 3748,
+      "completion": 35,
+      "calls": 2,
+      "ms": 2758.5,
+      "tokens": 3783,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1030300-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 485,
+      "completion": 25,
+      "calls": 2,
+      "ms": 2886.5,
+      "tokens": 510,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1030300.mac.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s105600.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 3468,
+      "completion": 34,
+      "calls": 1,
+      "ms": 50956.1,
+      "tokens": 3502,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s105600.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 344,
+      "completion": 34,
+      "calls": 1,
+      "ms": 13584.1,
+      "tokens": 378,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s105600.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 344,
+      "completion": 34,
+      "calls": 1,
+      "ms": 11935.9,
+      "tokens": 378,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s105600.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 3768,
+      "completion": 49,
+      "calls": 2,
+      "ms": 37200.5,
+      "tokens": 3817,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s105600.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 486,
+      "completion": 39,
+      "calls": 2,
+      "ms": 41797.9,
+      "tokens": 525,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s105600.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s105600-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3467,
+      "completion": 58,
+      "calls": 1,
+      "ms": 5207.5,
+      "tokens": 3525,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s105600-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 58,
+      "calls": 1,
+      "ms": 60105.8,
+      "tokens": 406,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s105600-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 58,
+      "calls": 1,
+      "ms": 27766.1,
+      "tokens": 406,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s105600-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3790,
+      "completion": 73,
+      "calls": 2,
+      "ms": 22632.2,
+      "tokens": 3863,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s105600-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 531,
+      "completion": 65,
+      "calls": 2,
+      "ms": 84752.6,
+      "tokens": 596,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s105600.linux.minimum.cpu",
+        "s105600.linux.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1086940-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1086940.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 3422,
+      "completion": 22,
+      "calls": 1,
+      "ms": 26352.3,
+      "tokens": 3444,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1086940-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1086940.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 342,
+      "completion": 22,
+      "calls": 1,
+      "ms": 37056.1,
+      "tokens": 364,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1086940-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1086940.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 342,
+      "completion": 22,
+      "calls": 1,
+      "ms": 17828.4,
+      "tokens": 364,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1086940-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1086940.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 3719,
+      "completion": 37,
+      "calls": 2,
+      "ms": 40347.4,
+      "tokens": 3756,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1086940-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1086940.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 481,
+      "completion": 27,
+      "calls": 2,
+      "ms": 49132.4,
+      "tokens": 508,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1086940.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1096900-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "available": true,
+      "prompt": 2814,
+      "completion": 42,
+      "calls": 1,
+      "ms": 1583.8,
+      "tokens": 2856,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1096900-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "available": true,
+      "prompt": 300,
+      "completion": 42,
+      "calls": 1,
+      "ms": 1621.1,
+      "tokens": 342,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1096900-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "available": true,
+      "prompt": 300,
+      "completion": 42,
+      "calls": 1,
+      "ms": 1588.2,
+      "tokens": 342,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1096900-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "available": true,
+      "prompt": 3088,
+      "completion": 57,
+      "calls": 2,
+      "ms": 2725.1,
+      "tokens": 3145,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1096900-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "available": true,
+      "prompt": 456,
+      "completion": 49,
+      "calls": 2,
+      "ms": 2796.0,
+      "tokens": 505,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1096900.mac.minimum.os",
+        "s1096900.mac.minimum.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1196590-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3479,
+      "completion": 34,
+      "calls": 1,
+      "ms": 33487.3,
+      "tokens": 3513,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1196590-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 360,
+      "completion": 34,
+      "calls": 1,
+      "ms": 44060.0,
+      "tokens": 394,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1196590-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 360,
+      "completion": 34,
+      "calls": 1,
+      "ms": 33369.9,
+      "tokens": 394,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1196590-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3791,
+      "completion": 49,
+      "calls": 2,
+      "ms": 50943.2,
+      "tokens": 3840,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1196590-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 506,
+      "completion": 39,
+      "calls": 2,
+      "ms": 74642.9,
+      "tokens": 545,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1196590.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1196590-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 3703,
+      "completion": 50,
+      "calls": 1,
+      "ms": 1777.8,
+      "tokens": 3753,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1196590-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 355,
+      "completion": 50,
+      "calls": 1,
+      "ms": 1519.8,
+      "tokens": 405,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1196590-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 355,
+      "completion": 50,
+      "calls": 1,
+      "ms": 1529.5,
+      "tokens": 405,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1196590-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 4020,
+      "completion": 65,
+      "calls": 2,
+      "ms": 3073.7,
+      "tokens": 4085,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1196590-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 535,
+      "completion": 57,
+      "calls": 2,
+      "ms": 2697.9,
+      "tokens": 592,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1196590.windows.minimum.cpu",
+        "s1196590.windows.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1240440-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1240440.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 3468,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1489.8,
+      "tokens": 3488,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1240440-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1240440.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 335,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1420.5,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1240440-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1240440.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 335,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1437.3,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1240440-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1240440.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 3770,
+      "completion": 35,
+      "calls": 2,
+      "ms": 3213.1,
+      "tokens": 3805,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1240440-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1240440.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 466,
+      "completion": 25,
+      "calls": 2,
+      "ms": 2937.4,
+      "tokens": 491,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1240440.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1245620-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 3654,
+      "completion": 54,
+      "calls": 1,
+      "ms": 2094.3,
+      "tokens": 3708,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1245620-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 371,
+      "completion": 54,
+      "calls": 1,
+      "ms": 1943.1,
+      "tokens": 425,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1245620-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 394,
+      "completion": 54,
+      "calls": 1,
+      "ms": 1920.2,
+      "tokens": 448,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1245620-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 3998,
+      "completion": 69,
+      "calls": 2,
+      "ms": 3278.1,
+      "tokens": 4067,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1245620-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 582,
+      "completion": 61,
+      "calls": 2,
+      "ms": 2940.6,
+      "tokens": 643,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1245620.windows.recommended.cpu",
+        "s1245620.windows.both.dx"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1332010-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 3231,
+      "completion": 36,
+      "calls": 1,
+      "ms": 1394.7,
+      "tokens": 3267,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1332010-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 326,
+      "completion": 36,
+      "calls": 1,
+      "ms": 1756.3,
+      "tokens": 362,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1332010-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 331,
+      "completion": 36,
+      "calls": 1,
+      "ms": 1631.6,
+      "tokens": 367,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1332010-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 3513,
+      "completion": 51,
+      "calls": 2,
+      "ms": 2937.5,
+      "tokens": 3564,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1332010-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 491,
+      "completion": 43,
+      "calls": 2,
+      "ms": 2733.6,
+      "tokens": 534,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1332010.windows.both.dx",
+        "s1332010.windows.both.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1341290-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3501,
+      "completion": 31,
+      "calls": 1,
+      "ms": 1513.3,
+      "tokens": 3532,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1341290-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 324,
+      "completion": 31,
+      "calls": 1,
+      "ms": 1372.2,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1341290-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 324,
+      "completion": 31,
+      "calls": 1,
+      "ms": 1023.3,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1341290-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3768,
+      "completion": 46,
+      "calls": 2,
+      "ms": 2597.5,
+      "tokens": 3814,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1341290-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 460,
+      "completion": 36,
+      "calls": 2,
+      "ms": 2458.0,
+      "tokens": 496,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1341290.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1551360-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3943,
+      "completion": 34,
+      "calls": 1,
+      "ms": 1668.4,
+      "tokens": 3977,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1551360-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 378,
+      "completion": 34,
+      "calls": 1,
+      "ms": 1576.8,
+      "tokens": 412,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1551360-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 378,
+      "completion": 34,
+      "calls": 1,
+      "ms": 1392.5,
+      "tokens": 412,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1551360-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 4283,
+      "completion": 49,
+      "calls": 2,
+      "ms": 2593.4,
+      "tokens": 4332,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1551360-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 531,
+      "completion": 39,
+      "calls": 2,
+      "ms": 2687.3,
+      "tokens": 570,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1551360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1604030-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 3766,
+      "completion": 40,
+      "calls": 1,
+      "ms": 1560.6,
+      "tokens": 3806,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1604030-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 336,
+      "completion": 40,
+      "calls": 1,
+      "ms": 1385.3,
+      "tokens": 376,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1604030-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 336,
+      "completion": 40,
+      "calls": 1,
+      "ms": 1839.2,
+      "tokens": 376,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1604030-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 4061,
+      "completion": 55,
+      "calls": 2,
+      "ms": 2568.3,
+      "tokens": 4116,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1604030-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 492,
+      "completion": 47,
+      "calls": 2,
+      "ms": 3092.4,
+      "tokens": 539,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1604030.windows.minimum.cpu",
+        "s1604030.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1687950-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3691,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1443.3,
+      "tokens": 3737,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1687950-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 407,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1204.8,
+      "tokens": 453,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1687950-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 407,
+      "completion": 46,
+      "calls": 1,
+      "ms": 1482.8,
+      "tokens": 453,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1687950-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 4072,
+      "completion": 61,
+      "calls": 2,
+      "ms": 2550.4,
+      "tokens": 4133,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1687950-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 573,
+      "completion": 51,
+      "calls": 2,
+      "ms": 2539.7,
+      "tokens": 624,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1687950.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1817070-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 3444,
+      "completion": 62,
+      "calls": 1,
+      "ms": 1575.7,
+      "tokens": 3506,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1817070-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 419,
+      "completion": 62,
+      "calls": 1,
+      "ms": 1453.0,
+      "tokens": 481,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1817070-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 419,
+      "completion": 62,
+      "calls": 1,
+      "ms": 1482.0,
+      "tokens": 481,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1817070-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 3817,
+      "completion": 77,
+      "calls": 2,
+      "ms": 2768.1,
+      "tokens": 3894,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1817070-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 630,
+      "completion": 69,
+      "calls": 2,
+      "ms": 2763.5,
+      "tokens": 699,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1817070.windows.recommended.cpu",
+        "s1817070.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1938090-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3426,
+      "completion": 39,
+      "calls": 1,
+      "ms": 1649.9,
+      "tokens": 3465,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1938090-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 316,
+      "completion": 39,
+      "calls": 1,
+      "ms": 1207.6,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1938090-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 316,
+      "completion": 39,
+      "calls": 1,
+      "ms": 1263.6,
+      "tokens": 355,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1938090-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3710,
+      "completion": 54,
+      "calls": 2,
+      "ms": 3213.9,
+      "tokens": 3764,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1938090-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 455,
+      "completion": 44,
+      "calls": 2,
+      "ms": 2133.6,
+      "tokens": 499,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1938090.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1938090-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "available": true,
+      "prompt": 3150,
+      "completion": 43,
+      "calls": 1,
+      "ms": 1448.2,
+      "tokens": 3193,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1938090-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "available": true,
+      "prompt": 308,
+      "completion": 43,
+      "calls": 1,
+      "ms": 1415.1,
+      "tokens": 351,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1938090-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "available": true,
+      "prompt": 332,
+      "completion": 43,
+      "calls": 1,
+      "ms": 1384.0,
+      "tokens": 375,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1938090-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "available": true,
+      "prompt": 3417,
+      "completion": 58,
+      "calls": 2,
+      "ms": 2153.2,
+      "tokens": 3475,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1938090-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "available": true,
+      "prompt": 486,
+      "completion": 50,
+      "calls": 2,
+      "ms": 2469.2,
+      "tokens": 536,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s1938090.windows.recommended.dx",
+        "s1938090.windows.recommended.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s1966720-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3298,
+      "completion": 26,
+      "calls": 1,
+      "ms": 1360.8,
+      "tokens": 3324,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1966720-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 326,
+      "completion": 26,
+      "calls": 1,
+      "ms": 1330.3,
+      "tokens": 352,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1966720-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 326,
+      "completion": 26,
+      "calls": 1,
+      "ms": 1196.1,
+      "tokens": 352,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1966720-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3576,
+      "completion": 41,
+      "calls": 2,
+      "ms": 2520.7,
+      "tokens": 3617,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s1966720-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 460,
+      "completion": 31,
+      "calls": 2,
+      "ms": 2237.6,
+      "tokens": 491,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s1966720.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s212680-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s212680.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 3397,
+      "completion": 23,
+      "calls": 1,
+      "ms": 1071.7,
+      "tokens": 3420,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s212680-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s212680.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 23,
+      "calls": 1,
+      "ms": 1364.7,
+      "tokens": 371,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s212680-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s212680.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 23,
+      "calls": 1,
+      "ms": 1334.4,
+      "tokens": 371,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s212680-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s212680.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 3697,
+      "completion": 38,
+      "calls": 2,
+      "ms": 2822.0,
+      "tokens": 3735,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s212680-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s212680.windows.minimum.os"
+      ],
+      "available": true,
+      "prompt": 487,
+      "completion": 28,
+      "calls": 2,
+      "ms": 2613.9,
+      "tokens": 515,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s212680.windows.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s2199970-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 2923,
+      "completion": 70,
+      "calls": 1,
+      "ms": 1515.8,
+      "tokens": 2993,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2199970-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "available": false,
+      "prompt": 352,
+      "completion": 28,
+      "calls": 1,
+      "ms": 1309.8,
+      "tokens": 380,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s2199970.linux.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s2199970-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "available": false,
+      "prompt": 352,
+      "completion": 28,
+      "calls": 1,
+      "ms": 1347.9,
+      "tokens": 380,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s2199970.linux.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s2199970-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 3304,
+      "completion": 85,
+      "calls": 2,
+      "ms": 2611.3,
+      "tokens": 3389,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2199970-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s2199970.linux.recommended.cpu",
+        "s2199970.linux.recommended.graphics"
+      ],
+      "available": false,
+      "prompt": 502,
+      "completion": 33,
+      "calls": 2,
+      "ms": 2446.5,
+      "tokens": 535,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s2199970.linux.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s2208920-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 3675,
+      "completion": 65,
+      "calls": 1,
+      "ms": 1459.0,
+      "tokens": 3740,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2208920-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 393,
+      "completion": 65,
+      "calls": 1,
+      "ms": 1311.0,
+      "tokens": 458,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2208920-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 393,
+      "completion": 65,
+      "calls": 1,
+      "ms": 1444.2,
+      "tokens": 458,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2208920-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 4016,
+      "completion": 80,
+      "calls": 2,
+      "ms": 2863.1,
+      "tokens": 4096,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2208920-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 583,
+      "completion": 72,
+      "calls": 2,
+      "ms": 2672.3,
+      "tokens": 655,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2208920.windows.recommended.cpu",
+        "s2208920.windows.both.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s261550-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3701,
+      "completion": 81,
+      "calls": 1,
+      "ms": 1756.9,
+      "tokens": 3782,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s261550-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 427,
+      "completion": 81,
+      "calls": 1,
+      "ms": 1495.6,
+      "tokens": 508,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s261550-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 427,
+      "completion": 81,
+      "calls": 1,
+      "ms": 1429.4,
+      "tokens": 508,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s261550-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 4112,
+      "completion": 96,
+      "calls": 2,
+      "ms": 2711.4,
+      "tokens": 4208,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s261550-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 656,
+      "completion": 88,
+      "calls": 2,
+      "ms": 2832.4,
+      "tokens": 744,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s261550.windows.minimum.cpu",
+        "s261550.windows.minimum.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264200-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "available": true,
+      "prompt": 3482,
+      "completion": 63,
+      "calls": 1,
+      "ms": 1512.4,
+      "tokens": 3545,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264200-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "available": true,
+      "prompt": 341,
+      "completion": 63,
+      "calls": 1,
+      "ms": 1146.8,
+      "tokens": 404,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264200-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "available": true,
+      "prompt": 341,
+      "completion": 63,
+      "calls": 1,
+      "ms": 1405.7,
+      "tokens": 404,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264200-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "available": true,
+      "prompt": 3781,
+      "completion": 78,
+      "calls": 2,
+      "ms": 2263.9,
+      "tokens": 3859,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264200-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "available": true,
+      "prompt": 524,
+      "completion": 70,
+      "calls": 2,
+      "ms": 2735.9,
+      "tokens": 594,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s264200.windows.both.graphics",
+        "s264200.windows.both.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s264710-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3522,
+      "completion": 38,
+      "calls": 1,
+      "ms": 1510.9,
+      "tokens": 3560,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s264710-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 394,
+      "completion": 38,
+      "calls": 1,
+      "ms": 1391.2,
+      "tokens": 432,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s264710-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 394,
+      "completion": 38,
+      "calls": 1,
+      "ms": 1373.9,
+      "tokens": 432,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s264710-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3895,
+      "completion": 53,
+      "calls": 2,
+      "ms": 3168.0,
+      "tokens": 3948,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s264710-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 542,
+      "completion": 43,
+      "calls": 2,
+      "ms": 2758.9,
+      "tokens": 585,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s264710.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s2718190-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 2895,
+      "completion": 64,
+      "calls": 1,
+      "ms": 1209.4,
+      "tokens": 2959,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2718190-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 359,
+      "completion": 64,
+      "calls": 1,
+      "ms": 1382.5,
+      "tokens": 423,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2718190-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 359,
+      "completion": 64,
+      "calls": 1,
+      "ms": 1445.4,
+      "tokens": 423,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2718190-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 3231,
+      "completion": 79,
+      "calls": 2,
+      "ms": 2757.5,
+      "tokens": 3310,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s2718190-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "available": true,
+      "prompt": 555,
+      "completion": 71,
+      "calls": 2,
+      "ms": 2789.1,
+      "tokens": 626,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s2718190.linux.recommended.ram",
+        "s2718190.linux.recommended.graphics"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s289070-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3333,
+      "completion": 39,
+      "calls": 1,
+      "ms": 75176.6,
+      "tokens": 3372,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s289070-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "available": false,
+      "prompt": 342,
+      "completion": 5,
+      "calls": 1,
+      "ms": 15562.8,
+      "tokens": 347,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.0,
+      "supported": 0,
+      "claims": 0,
+      "refs": [],
+      "grounded": 0
+    },
+    {
+      "id": "s289070-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "available": false,
+      "prompt": 342,
+      "completion": 5,
+      "calls": 1,
+      "ms": 22040.3,
+      "tokens": 347,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.0,
+      "supported": 0,
+      "claims": 0,
+      "refs": [],
+      "grounded": 0
+    },
+    {
+      "id": "s289070-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3661,
+      "completion": 54,
+      "calls": 2,
+      "ms": 28772.3,
+      "tokens": 3715,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s289070-1",
+      "arm": "E",
+      "invalid": true,
+      "gold": [
+        "s289070.mac.minimum.graphics"
+      ],
+      "available": false,
+      "prompt": 452,
+      "completion": 50,
+      "calls": 2,
+      "ms": 55263.0,
+      "tokens": 502,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.0,
+      "supported": 0,
+      "claims": 1,
+      "refs": [],
+      "grounded": 0
+    },
+    {
+      "id": "s304930-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "available": true,
+      "prompt": 3345,
+      "completion": 35,
+      "calls": 1,
+      "ms": 1259.8,
+      "tokens": 3380,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s304930-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "available": false,
+      "prompt": 314,
+      "completion": 19,
+      "calls": 1,
+      "ms": 1525.4,
+      "tokens": 333,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s304930.windows.recommended.network"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s304930-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "available": false,
+      "prompt": 314,
+      "completion": 19,
+      "calls": 1,
+      "ms": 1029.5,
+      "tokens": 333,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s304930.windows.recommended.network"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s304930-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "available": true,
+      "prompt": 3611,
+      "completion": 50,
+      "calls": 2,
+      "ms": 2704.0,
+      "tokens": 3661,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s304930-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s304930.windows.minimum.ram",
+        "s304930.windows.recommended.network"
+      ],
+      "available": false,
+      "prompt": 447,
+      "completion": 24,
+      "calls": 2,
+      "ms": 2369.1,
+      "tokens": 471,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s304930.windows.recommended.network"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s359550-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "available": true,
+      "prompt": 3328,
+      "completion": 33,
+      "calls": 1,
+      "ms": 1449.6,
+      "tokens": 3361,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s359550-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "available": true,
+      "prompt": 372,
+      "completion": 33,
+      "calls": 1,
+      "ms": 1963.5,
+      "tokens": 405,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s359550-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "available": true,
+      "prompt": 389,
+      "completion": 33,
+      "calls": 1,
+      "ms": 1477.5,
+      "tokens": 422,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s359550-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "available": true,
+      "prompt": 3673,
+      "completion": 48,
+      "calls": 2,
+      "ms": 3042.9,
+      "tokens": 3721,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s359550-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "available": true,
+      "prompt": 567,
+      "completion": 40,
+      "calls": 2,
+      "ms": 2785.8,
+      "tokens": 607,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s359550.windows.both.dx",
+        "s359550.windows.both.network"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s387290-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 3993,
+      "completion": 19,
+      "calls": 1,
+      "ms": 1552.0,
+      "tokens": 4012,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 406,
+      "completion": 19,
+      "calls": 1,
+      "ms": 1428.9,
+      "tokens": 425,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 406,
+      "completion": 19,
+      "calls": 1,
+      "ms": 1570.8,
+      "tokens": 425,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 4355,
+      "completion": 34,
+      "calls": 2,
+      "ms": 2665.8,
+      "tokens": 4389,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.both.os"
+      ],
+      "available": true,
+      "prompt": 556,
+      "completion": 24,
+      "calls": 2,
+      "ms": 2602.7,
+      "tokens": 580,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.recommended.dx"
+      ],
+      "available": true,
+      "prompt": 4024,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1677.0,
+      "tokens": 4044,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.recommended.dx"
+      ],
+      "available": true,
+      "prompt": 409,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1411.6,
+      "tokens": 429,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.recommended.dx"
+      ],
+      "available": true,
+      "prompt": 409,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1795.5,
+      "tokens": 429,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.recommended.dx"
+      ],
+      "available": true,
+      "prompt": 4399,
+      "completion": 35,
+      "calls": 2,
+      "ms": 3561.9,
+      "tokens": 4434,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s387290-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s387290.windows.recommended.dx"
+      ],
+      "available": true,
+      "prompt": 560,
+      "completion": 25,
+      "calls": 2,
+      "ms": 3003.4,
+      "tokens": 585,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s387290.windows.recommended.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394360-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s394360.mac.both.os"
+      ],
+      "available": true,
+      "prompt": 3606,
+      "completion": 26,
+      "calls": 1,
+      "ms": 13829.8,
+      "tokens": 3632,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394360-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s394360.mac.both.os"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 26,
+      "calls": 1,
+      "ms": 26458.2,
+      "tokens": 374,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394360-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s394360.mac.both.os"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 26,
+      "calls": 1,
+      "ms": 25004.8,
+      "tokens": 374,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394360-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s394360.mac.both.os"
+      ],
+      "available": true,
+      "prompt": 3928,
+      "completion": 41,
+      "calls": 2,
+      "ms": 119673.7,
+      "tokens": 3969,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394360-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s394360.mac.both.os"
+      ],
+      "available": true,
+      "prompt": 487,
+      "completion": 31,
+      "calls": 2,
+      "ms": 44914.2,
+      "tokens": 518,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394360.mac.both.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394510-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s394510.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 3942,
+      "completion": 21,
+      "calls": 1,
+      "ms": 1528.3,
+      "tokens": 3963,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394510-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s394510.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 380,
+      "completion": 21,
+      "calls": 1,
+      "ms": 1427.0,
+      "tokens": 401,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394510-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s394510.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 380,
+      "completion": 21,
+      "calls": 1,
+      "ms": 1271.7,
+      "tokens": 401,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394510-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s394510.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 4282,
+      "completion": 36,
+      "calls": 2,
+      "ms": 3092.8,
+      "tokens": 4318,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s394510-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s394510.windows.both.ram"
+      ],
+      "available": true,
+      "prompt": 526,
+      "completion": 26,
+      "calls": 2,
+      "ms": 2962.6,
+      "tokens": 552,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s394510.windows.both.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s404790-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "available": true,
+      "prompt": 2802,
+      "completion": 38,
+      "calls": 1,
+      "ms": 1507.6,
+      "tokens": 2840,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s404790-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "available": false,
+      "prompt": 308,
+      "completion": 44,
+      "calls": 1,
+      "ms": 1036.2,
+      "tokens": 352,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s404790.windows.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s404790-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "available": false,
+      "prompt": 308,
+      "completion": 44,
+      "calls": 1,
+      "ms": 1590.5,
+      "tokens": 352,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s404790.windows.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s404790-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "available": true,
+      "prompt": 3068,
+      "completion": 53,
+      "calls": 2,
+      "ms": 3139.0,
+      "tokens": 3121,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s404790-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s404790.linux.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "available": false,
+      "prompt": 464,
+      "completion": 51,
+      "calls": 2,
+      "ms": 2132.9,
+      "tokens": 515,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s404790.windows.recommended.graphics",
+        "s404790.linux.minimum.os"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s480490-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3597,
+      "completion": 29,
+      "calls": 1,
+      "ms": 961.4,
+      "tokens": 3626,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s480490-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 29,
+      "calls": 1,
+      "ms": 984.9,
+      "tokens": 377,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s480490-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 348,
+      "completion": 29,
+      "calls": 1,
+      "ms": 1310.4,
+      "tokens": 377,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s480490-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 3892,
+      "completion": 44,
+      "calls": 2,
+      "ms": 2836.4,
+      "tokens": 3936,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s480490-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "available": true,
+      "prompt": 483,
+      "completion": 34,
+      "calls": 2,
+      "ms": 2382.8,
+      "tokens": 517,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s480490.windows.minimum.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s550650-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3511,
+      "completion": 47,
+      "calls": 1,
+      "ms": 18766.5,
+      "tokens": 3558,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s550650-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 334,
+      "completion": 47,
+      "calls": 1,
+      "ms": 11734.9,
+      "tokens": 381,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s550650-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 334,
+      "completion": 47,
+      "calls": 1,
+      "ms": 36657.0,
+      "tokens": 381,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s550650-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3781,
+      "completion": 62,
+      "calls": 2,
+      "ms": 44031.4,
+      "tokens": 3843,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s550650-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s550650.windows.both.os",
+        "s550650.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 491,
+      "completion": 37,
+      "calls": 2,
+      "ms": 31677.7,
+      "tokens": 528,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s550650.windows.recommended.cpu"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s582660-1",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s582660.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 3267,
+      "completion": 21,
+      "calls": 1,
+      "ms": 13113.4,
+      "tokens": 3288,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s582660-1",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s582660.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 329,
+      "completion": 21,
+      "calls": 1,
+      "ms": 26641.1,
+      "tokens": 350,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s582660-1",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s582660.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 329,
+      "completion": 21,
+      "calls": 1,
+      "ms": 14014.4,
+      "tokens": 350,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s582660-1",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s582660.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 3540,
+      "completion": 36,
+      "calls": 2,
+      "ms": 44949.8,
+      "tokens": 3576,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s582660-1",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s582660.windows.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 457,
+      "completion": 26,
+      "calls": 2,
+      "ms": 51784.6,
+      "tokens": 483,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s582660.windows.minimum.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s782330-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3488,
+      "completion": 61,
+      "calls": 1,
+      "ms": 32630.7,
+      "tokens": 3549,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s782330-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 382,
+      "completion": 61,
+      "calls": 1,
+      "ms": 32240.1,
+      "tokens": 443,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s782330-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 382,
+      "completion": 61,
+      "calls": 1,
+      "ms": 32469.9,
+      "tokens": 443,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s782330-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 3822,
+      "completion": 76,
+      "calls": 2,
+      "ms": 33971.8,
+      "tokens": 3898,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s782330-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "available": true,
+      "prompt": 571,
+      "completion": 68,
+      "calls": 2,
+      "ms": 33598.8,
+      "tokens": 639,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s782330.windows.both.storage",
+        "s782330.windows.recommended.cpu"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s814380-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s814380.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 3993,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1364.5,
+      "tokens": 4013,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s814380-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s814380.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 375,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1221.6,
+      "tokens": 395,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s814380-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s814380.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 375,
+      "completion": 20,
+      "calls": 1,
+      "ms": 1189.6,
+      "tokens": 395,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s814380-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s814380.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 4375,
+      "completion": 35,
+      "calls": 2,
+      "ms": 2344.3,
+      "tokens": 4410,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s814380-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s814380.windows.both.dx"
+      ],
+      "available": true,
+      "prompt": 523,
+      "completion": 25,
+      "calls": 2,
+      "ms": 2142.5,
+      "tokens": 548,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s814380.windows.both.dx"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s945360-0",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3602,
+      "completion": 24,
+      "calls": 1,
+      "ms": 1430.7,
+      "tokens": 3626,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s945360-0",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 330,
+      "completion": 24,
+      "calls": 1,
+      "ms": 1128.3,
+      "tokens": 354,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s945360-0",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 330,
+      "completion": 24,
+      "calls": 1,
+      "ms": 1585.9,
+      "tokens": 354,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s945360-0",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 3884,
+      "completion": 39,
+      "calls": 2,
+      "ms": 2316.0,
+      "tokens": 3923,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s945360-0",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "available": true,
+      "prompt": 465,
+      "completion": 29,
+      "calls": 2,
+      "ms": 2198.3,
+      "tokens": 494,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s945360.windows.minimum.graphics"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s949230-3",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 3814,
+      "completion": 54,
+      "calls": 1,
+      "ms": 32345.3,
+      "tokens": 3868,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s949230-3",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "available": false,
+      "prompt": 334,
+      "completion": 20,
+      "calls": 1,
+      "ms": 32288.2,
+      "tokens": 354,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s949230.windows.recommended.ram"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s949230-3",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "available": false,
+      "prompt": 340,
+      "completion": 20,
+      "calls": 1,
+      "ms": 32196.2,
+      "tokens": 360,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s949230.windows.minimum.ram"
+      ],
+      "grounded": 0
+    },
+    {
+      "id": "s949230-3",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "available": true,
+      "prompt": 4171,
+      "completion": 69,
+      "calls": 2,
+      "ms": 33509.2,
+      "tokens": 4240,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s949230-3",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s949230.windows.minimum.cpu",
+        "s949230.windows.recommended.ram"
+      ],
+      "available": false,
+      "prompt": 482,
+      "completion": 25,
+      "calls": 2,
+      "ms": 33394.7,
+      "tokens": 507,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.0,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s949230.windows.minimum.ram"
+      ],
+      "grounded": 0
+    },
+    {
+      "id": "s952060-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "available": true,
+      "prompt": 3754,
+      "completion": 56,
+      "calls": 1,
+      "ms": 27572.6,
+      "tokens": 3810,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s952060-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "available": false,
+      "prompt": 367,
+      "completion": 26,
+      "calls": 1,
+      "ms": 12416.5,
+      "tokens": 393,
+      "correct": false,
+      "cited": false,
+      "strict": false,
+      "coverage": 0.5,
+      "supported": 1,
+      "claims": 1,
+      "refs": [
+        "s952060.windows.both.storage"
+      ],
+      "grounded": 1
+    },
+    {
+      "id": "s952060-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "available": true,
+      "prompt": 375,
+      "completion": 56,
+      "calls": 1,
+      "ms": 14613.1,
+      "tokens": 431,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s952060-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "available": true,
+      "prompt": 4082,
+      "completion": 71,
+      "calls": 2,
+      "ms": 44562.4,
+      "tokens": 4153,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s952060-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "available": true,
+      "prompt": 563,
+      "completion": 63,
+      "calls": 2,
+      "ms": 37088.3,
+      "tokens": 626,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s952060.windows.minimum.cpu",
+        "s952060.windows.both.storage"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s977950-2",
+      "arm": "A",
+      "invalid": false,
+      "gold": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 3660,
+      "completion": 48,
+      "calls": 1,
+      "ms": 34029.7,
+      "tokens": 3708,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s977950-2",
+      "arm": "B",
+      "invalid": false,
+      "gold": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 363,
+      "completion": 48,
+      "calls": 1,
+      "ms": 29760.9,
+      "tokens": 411,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s977950-2",
+      "arm": "C",
+      "invalid": false,
+      "gold": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 363,
+      "completion": 48,
+      "calls": 1,
+      "ms": 5749.1,
+      "tokens": 411,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s977950-2",
+      "arm": "D",
+      "invalid": false,
+      "gold": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 3989,
+      "completion": 63,
+      "calls": 2,
+      "ms": 62031.8,
+      "tokens": 4052,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "grounded": 2
+    },
+    {
+      "id": "s977950-2",
+      "arm": "E",
+      "invalid": false,
+      "gold": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "available": true,
+      "prompt": 548,
+      "completion": 55,
+      "calls": 2,
+      "ms": 40082.7,
+      "tokens": 603,
+      "correct": true,
+      "cited": true,
+      "strict": true,
+      "coverage": 1.0,
+      "supported": 2,
+      "claims": 2,
+      "refs": [
+        "s977950.linux.minimum.os",
+        "s977950.linux.minimum.ram"
+      ],
+      "grounded": 2
+    }
+  ]
+}

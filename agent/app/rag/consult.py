@@ -1,6 +1,7 @@
 """软件选购咨询只读工具。检索和选证分两步，模型不提供链接或改写厂商结论。"""
 import asyncio
 from app.knowledge import client
+from app.rag.evidence import AUDIT_ROLE, evidence_packet
 from app.knowledge.contract import SearchRequest
 from time import perf_counter
 import re
@@ -26,8 +27,8 @@ class Citation(Arguments):
 def selection_packet(passages):
     """模型根据原始问题判断相关性。只展示经过知识服务核对的候选，不用关键词代理用户需求。"""
     return dict(
-        passages=[row.model_dump(include={"id", "product", "release", "platform", "heading", "text"})
-                  for row in passages],
+        **evidence_packet(row.model_dump(include={"id", "product", "release", "platform", "heading", "text"})
+                  for row in passages),
         instruction=(
             "调用 cite_guide。逐项核对用户原话中的要求，再选完整回答所需的最少编号，最多两条。"
             "若单条即可完整回答，只选一条。增加第二条前，检查删去它会遗漏用户明确询问的哪项要求。"
@@ -90,7 +91,8 @@ class Consultation:
 
     def tool(self):
         cite = Tool(Citation, "选出能直接回答用户问题的依据。主题或平台不匹配、仅提及同名产品时传空数组。",
-                    self.select, repair_args=True)
+                    self.select, repair_args=True, stage_prompt=AUDIT_ROLE + (
+                        "只调用一次 cite_guide，按原问题核对这批 passages。没有足够证据时 ids 传空数组。"))
         return Tool(GuideRequest, "查 SOLIDWORKS、Inventor、Revit、MATLAB、Unreal Engine（UE/虚幻引擎）、Unity 的渲染功能、开发条件、插件、工具箱、系统要求、虚拟机和安装条件。AutoCAD 接口另用 check_software。",
                     self.search, repair_args=True, followup={"cite_guide": cite})
 

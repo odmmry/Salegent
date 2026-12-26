@@ -1,0 +1,433 @@
+{
+  "case": "s289070-1",
+  "model": "deepseek-flash",
+  "repeats": 5,
+  "retrieval": {
+    "original": {
+      "pool": 100,
+      "topics": [
+        "native"
+      ],
+      "ranks": {
+        "bm25": 6,
+        "dense": 8,
+        "hybrid": 7
+      },
+      "final_rank_in_six": null
+    },
+    "synonym": {
+      "pool": 100,
+      "topics": [
+        "graphics"
+      ],
+      "ranks": {
+        "bm25": 3,
+        "dense": 3,
+        "hybrid": 1
+      },
+      "final_rank_in_six": 1
+    },
+    "scoped": {
+      "pool": 5,
+      "topics": [
+        "native"
+      ],
+      "ranks": {
+        "bm25": 5,
+        "dense": 2,
+        "hybrid": 4
+      },
+      "final_rank_in_six": 4
+    }
+  },
+  "tokens": 15800,
+  "summary": {
+    "blank": {
+      "success": 0,
+      "retained": 5,
+      "empty": 0
+    },
+    "blank_neutral": {
+      "success": 0,
+      "retained": 5,
+      "empty": 0
+    },
+    "explicit": {
+      "success": 5,
+      "retained": 0,
+      "empty": 5
+    },
+    "explicit_neutral": {
+      "success": 5,
+      "retained": 0,
+      "empty": 5
+    },
+    "rule": {
+      "success": 0,
+      "retained": 5,
+      "empty": 0
+    },
+    "irrelevant_six": {
+      "success": 5,
+      "retained": 0,
+      "empty": 5
+    },
+    "relevant_six": {
+      "success": 5,
+      "retained": 0,
+      "empty": 0
+    }
+  },
+  "rows": [
+    {
+      "variant": "blank",
+      "run": 0,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 385
+    },
+    {
+      "variant": "blank_neutral",
+      "run": 0,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 374
+    },
+    {
+      "variant": "explicit",
+      "run": 0,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 399
+    },
+    {
+      "variant": "explicit_neutral",
+      "run": 0,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 388
+    },
+    {
+      "variant": "rule",
+      "run": 0,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 420
+    },
+    {
+      "variant": "irrelevant_six",
+      "run": 0,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 563
+    },
+    {
+      "variant": "relevant_six",
+      "run": 0,
+      "action": "revise",
+      "missing": false,
+      "empty": false,
+      "success": true,
+      "retained": false,
+      "tokens": 631
+    },
+    {
+      "variant": "blank",
+      "run": 1,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 385
+    },
+    {
+      "variant": "blank_neutral",
+      "run": 1,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 374
+    },
+    {
+      "variant": "explicit",
+      "run": 1,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 399
+    },
+    {
+      "variant": "explicit_neutral",
+      "run": 1,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 388
+    },
+    {
+      "variant": "rule",
+      "run": 1,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 420
+    },
+    {
+      "variant": "irrelevant_six",
+      "run": 1,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 563
+    },
+    {
+      "variant": "relevant_six",
+      "run": 1,
+      "action": "revise",
+      "missing": false,
+      "empty": false,
+      "success": true,
+      "retained": false,
+      "tokens": 631
+    },
+    {
+      "variant": "blank",
+      "run": 2,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 385
+    },
+    {
+      "variant": "blank_neutral",
+      "run": 2,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 374
+    },
+    {
+      "variant": "explicit",
+      "run": 2,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 399
+    },
+    {
+      "variant": "explicit_neutral",
+      "run": 2,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 388
+    },
+    {
+      "variant": "rule",
+      "run": 2,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 420
+    },
+    {
+      "variant": "irrelevant_six",
+      "run": 2,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 563
+    },
+    {
+      "variant": "relevant_six",
+      "run": 2,
+      "action": "revise",
+      "missing": false,
+      "empty": false,
+      "success": true,
+      "retained": false,
+      "tokens": 631
+    },
+    {
+      "variant": "blank",
+      "run": 3,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 385
+    },
+    {
+      "variant": "blank_neutral",
+      "run": 3,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 374
+    },
+    {
+      "variant": "explicit",
+      "run": 3,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 399
+    },
+    {
+      "variant": "explicit_neutral",
+      "run": 3,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 388
+    },
+    {
+      "variant": "rule",
+      "run": 3,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 420
+    },
+    {
+      "variant": "irrelevant_six",
+      "run": 3,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 563
+    },
+    {
+      "variant": "relevant_six",
+      "run": 3,
+      "action": "revise",
+      "missing": false,
+      "empty": false,
+      "success": true,
+      "retained": false,
+      "tokens": 631
+    },
+    {
+      "variant": "blank",
+      "run": 4,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 385
+    },
+    {
+      "variant": "blank_neutral",
+      "run": 4,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 374
+    },
+    {
+      "variant": "explicit",
+      "run": 4,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 399
+    },
+    {
+      "variant": "explicit_neutral",
+      "run": 4,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 388
+    },
+    {
+      "variant": "rule",
+      "run": 4,
+      "action": "keep",
+      "missing": false,
+      "empty": false,
+      "success": false,
+      "retained": true,
+      "tokens": 420
+    },
+    {
+      "variant": "irrelevant_six",
+      "run": 4,
+      "action": "revise",
+      "missing": true,
+      "empty": true,
+      "success": true,
+      "retained": false,
+      "tokens": 563
+    },
+    {
+      "variant": "relevant_six",
+      "run": 4,
+      "action": "revise",
+      "missing": false,
+      "empty": false,
+      "success": true,
+      "retained": false,
+      "tokens": 631
+    }
+  ]
+}

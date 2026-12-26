@@ -1,0 +1,26 @@
+{
+  "model": "deepseek-flash",
+  "count": 9,
+  "totals": {
+    "answered": 3,
+    "partial": 3,
+    "clarify": 3
+  },
+  "passed": {
+    "answered": 3,
+    "partial": 3,
+    "clarify": 3
+  },
+  "mismatch": {},
+  "groups": 6,
+  "retried": 5,
+  "model_calls": 24,
+  "max_reads": 4,
+  "incomplete": [],
+  "usage": {
+    "attempts": 24,
+    "reported": 24,
+    "input_tokens": 110595,
+    "output_tokens": 4184
+  }
+}

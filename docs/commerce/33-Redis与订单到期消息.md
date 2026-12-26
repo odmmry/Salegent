@@ -36,6 +36,8 @@ curl -s http://127.0.0.1:18081/metrics | grep salegent_turn_leases_total
 3. [CatalogCache](../../backend/salegent-server/src/main/java/com/salegent/cache/CatalogCache.java) 仅在本机保留一份资料，最长 30 秒。Redis 中的旧版本在 240 至 300 秒后过期。缓存未命中时，同一 Java 进程合并并发回填。Redis 访问异常后回源 MySQL，等待 3 秒再试。
 4. 改价、预占库存和上下架都不需要删除规格缓存。商品展示时实时关联这些字段，下单时再次核对。直接用 SQL 改静态资料会绕过业务代码，数据导入也需在同一事务内更新 catalog_generation。
 
+[四组缓存压测与失效验证](../evaluation/62-商品目录四组缓存压测.md)分别测了直查、仅 JVM、仅 Redis 和两级缓存，另检查跨进程复用与单进程并发回填。
+
 每次查询仍会访问数据库。小目录下 Redis 的网络和 JSON 开销可能抵消省下的查询。本地目录当前按整体版本更新，不适合直接套用到海量 SKU 和高频资料编辑。
 
 ## 多进程会话协调

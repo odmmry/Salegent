@@ -1,0 +1,22 @@
+#!/bin/bash
+# 只在隔离 Redis 和 check-gateway 的一次性库中运行。
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+mkdir -p .tools/cache-lab
+project="salegent-test-$(openssl rand -hex 6)"
+test_compose() {
+  SALEGENT_REDIS_PORT=0 SALEGENT_RABBIT_PORT=0 scripts/infra -p "$project" "$@"
+}
+trap 'test_compose down -v' EXIT
+if [[ -f .tools/cache-lab/java.log ]]; then
+  mv .tools/cache-lab/java.log ".tools/cache-lab/java-$(date +%s).log"
+fi
+test_compose up -d --wait redis
+set -a
+source .tools/middleware.env
+set +a
+export SALEGENT_REDIS_PORT="$(test_compose port redis 6379 | awk -F: '{print $NF}')"
+[[ "$SALEGENT_REDIS_PORT" =~ ^[1-9][0-9]+$ ]]
+export SALEGENT_REDIS_HOST=127.0.0.1 TEST_PROJECT="$project" SALEGENT_CACHE_BENCH=1
+export SALEGENT_MIDDLEWARE_TEST=1
+agent/.venv/bin/python -u scripts/checks/check-gateway.py
