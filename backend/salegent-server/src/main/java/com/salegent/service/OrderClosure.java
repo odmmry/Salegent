@@ -49,7 +49,7 @@ public class OrderClosure {
         row.setCloseReason(reason);
     }
 
-    private List<Line> readItems(OrderRow row) {
+    public List<Line> readItems(OrderRow row) {
         try {
             return items.readValue(row.getItems());
         } catch (IOException ex) {

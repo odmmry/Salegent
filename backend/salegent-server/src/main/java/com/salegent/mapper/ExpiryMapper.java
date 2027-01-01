@@ -74,4 +74,54 @@ public interface ExpiryMapper {
 
     @Update("UPDATE expiry_outbox SET handled_at=UNIX_TIMESTAMP() WHERE order_id=#{id} AND handled_at IS NULL")
     int handled(String id);
+
+    // 按主键顺序锁定事件及对应订单，单批按通道限流。支付和取消仍争用同一订单行。
+    @Select("""
+        <script>
+        SELECT o.order_id,o.status,o.deadline,
+               CASE WHEN o.status='PENDING_PAYMENT' THEN CAST(p.items AS CHAR) END AS items
+        FROM expiry_outbox e FORCE INDEX (PRIMARY)
+        STRAIGHT_JOIN sale_order o ON o.order_id=e.order_id
+        STRAIGHT_JOIN checkout_proposal p ON p.proposal_id=o.proposal_id
+        WHERE e.handled_at IS NULL AND e.order_id IN
+          <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+        ORDER BY e.order_id FOR UPDATE OF e, o
+        </script>
+        """)
+    List<OrderRow> lockBatch(@Param("ids") List<String> ids);
+
+    @Update("""
+        <script>
+        UPDATE sale_order FORCE INDEX (PRIMARY) SET status='CLOSED',close_reason='TIMEOUT'
+        WHERE status='PENDING_PAYMENT' AND deadline &lt;= #{now} AND order_id IN
+          <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+        </script>
+        """)
+    int closeDue(@Param("ids") List<String> ids, @Param("now") long now);
+
+    record Release(String sku, int quantity) {}
+
+    @Update("""
+        <script>
+        UPDATE inventory FORCE INDEX (PRIMARY)
+        SET reserved=reserved-CASE sku_id
+          <foreach collection="items" item="r"> WHEN #{r.sku} THEN #{r.quantity} </foreach>
+        END
+        WHERE sku_id IN
+          <foreach collection="items" item="r" open="(" close=")" separator=",">#{r.sku}</foreach>
+        AND reserved &gt;= CASE sku_id
+          <foreach collection="items" item="r"> WHEN #{r.sku} THEN #{r.quantity} </foreach>
+        END ORDER BY sku_id
+        </script>
+        """)
+    int releaseBatch(@Param("items") List<Release> items);
+
+    @Update("""
+        <script>
+        UPDATE expiry_outbox FORCE INDEX (PRIMARY) SET handled_at=UNIX_TIMESTAMP()
+        WHERE handled_at IS NULL AND order_id IN
+          <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+        </script>
+        """)
+    int handleBatch(@Param("ids") List<String> ids);
 }

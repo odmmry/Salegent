@@ -1,0 +1,455 @@
+{
+  "width": 512,
+  "seconds": 60,
+  "elapsed": 61814,
+  "orders": 11741,
+  "withDrain": 12253,
+  "failed": {},
+  "peak": 513,
+  "mean": 512.53,
+  "errors": {},
+  "stages": {
+    "add": 12253,
+    "browse": 49,
+    "preview": 12253,
+    "confirm": 12253
+  },
+  "recover": {},
+  "nodes": {
+    "jvm3": 12059,
+    "jvm2": 12376,
+    "jvm1": 12373
+  },
+  "purchase": {
+    "n": 11741,
+    "p50": 2500.43,
+    "p95": 3502.58,
+    "p99": 4117.38,
+    "max": 4707.09
+  },
+  "latency": {
+    "add": {
+      "n": 12070,
+      "p50": 837.22,
+      "p95": 1397.89,
+      "p99": 1639.51,
+      "max": 2064.24
+    },
+    "browse": {
+      "n": 48,
+      "p50": 847.26,
+      "p95": 1343.46,
+      "p99": 1383.56,
+      "max": 1383.56
+    },
+    "preview": {
+      "n": 11887,
+      "p50": 819.42,
+      "p95": 1324.99,
+      "p99": 1631.98,
+      "max": 2483.22
+    },
+    "confirm": {
+      "n": 11741,
+      "p50": 836.42,
+      "p95": 1373.36,
+      "p99": 1631.9,
+      "max": 2164.03
+    }
+  },
+  "windows": [
+    {
+      "orders": 1816,
+      "requests": 5998,
+      "errors": 0,
+      "from": 0,
+      "p99": 3136.47
+    },
+    {
+      "orders": 1979,
+      "requests": 5987,
+      "errors": 0,
+      "from": 10,
+      "p99": 3751.33
+    },
+    {
+      "orders": 2039,
+      "requests": 6116,
+      "errors": 0,
+      "from": 20,
+      "p99": 3334.73
+    },
+    {
+      "orders": 1902,
+      "requests": 5680,
+      "errors": 0,
+      "from": 30,
+      "p99": 3612.24
+    },
+    {
+      "orders": 1964,
+      "requests": 5821,
+      "errors": 0,
+      "from": 40,
+      "p99": 4456.91
+    },
+    {
+      "orders": 2041,
+      "requests": 6144,
+      "errors": 0,
+      "from": 50,
+      "p99": 3143.26
+    }
+  ],
+  "tail": {
+    "attempts": 35698,
+    "matched": 35698,
+    "slowest": 357,
+    "meanOfSlowestPercent": {
+      "clientMs": 1774.11,
+      "connectMs": 4.17,
+      "upstreamHeaderMs": 1531.42,
+      "tomcatMs": 134.61
+    }
+  },
+  "samples": [
+    {
+      "s": 0.155,
+      "created": 0,
+      "unpublished": 0,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 3.257,
+      "created": 511,
+      "unpublished": 5,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 6.263,
+      "created": 1052,
+      "unpublished": 4,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 9.28,
+      "created": 1628,
+      "unpublished": 32,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 12.288,
+      "created": 2525,
+      "unpublished": 34,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 15.361,
+      "created": 2929,
+      "unpublished": 18,
+      "handled": 0,
+      "due": 1,
+      "oldest": 1
+    },
+    {
+      "s": 18.454,
+      "created": 3582,
+      "unpublished": 4,
+      "handled": 579,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 21.551,
+      "created": 4153,
+      "unpublished": 13,
+      "handled": 1269,
+      "due": 8,
+      "oldest": 0
+    },
+    {
+      "s": 24.617,
+      "created": 4732,
+      "unpublished": 2,
+      "handled": 2034,
+      "due": 3,
+      "oldest": 0
+    },
+    {
+      "s": 27.639,
+      "created": 5492,
+      "unpublished": 21,
+      "handled": 2618,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 30.66,
+      "created": 6069,
+      "unpublished": 31,
+      "handled": 3120,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 33.694,
+      "created": 6627,
+      "unpublished": 24,
+      "handled": 3697,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 36.769,
+      "created": 7178,
+      "unpublished": 18,
+      "handled": 4283,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 39.806,
+      "created": 7740,
+      "unpublished": 10,
+      "handled": 4951,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 42.859,
+      "created": 8229,
+      "unpublished": 4,
+      "handled": 5578,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 45.897,
+      "created": 8709,
+      "unpublished": 5,
+      "handled": 6184,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 48.932,
+      "created": 9504,
+      "unpublished": 16,
+      "handled": 6757,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 51.982,
+      "created": 10067,
+      "unpublished": 14,
+      "handled": 7251,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 55.04,
+      "created": 10766,
+      "unpublished": 9,
+      "handled": 7906,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 58.094,
+      "created": 11519,
+      "unpublished": 13,
+      "handled": 8278,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 61.113,
+      "created": 11890,
+      "unpublished": 17,
+      "handled": 8811,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 62.183,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 9110,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 63.267,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 9343,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 64.343,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 9563,
+      "due": 8,
+      "oldest": 0
+    },
+    {
+      "s": 65.389,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 9782,
+      "due": 159,
+      "oldest": 0
+    },
+    {
+      "s": 66.455,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 10131,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 67.503,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 10333,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 68.574,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 10623,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 69.642,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 10811,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 70.702,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11080,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 71.763,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11361,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 72.831,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11574,
+      "due": 1,
+      "oldest": 0
+    },
+    {
+      "s": 73.925,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11648,
+      "due": 11,
+      "oldest": 0
+    },
+    {
+      "s": 74.994,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11800,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 76.065,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 11943,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 77.13,
+      "created": 12253,
+      "unpublished": 0,
+      "handled": 12253,
+      "due": 0,
+      "oldest": 0
+    }
+  ],
+  "config": {
+    "old": false,
+    "previous": false,
+    "mode": "steady",
+    "pool": 6,
+    "threads": 12,
+    "paymentSeconds": 15,
+    "redisHits": 54,
+    "jvms": 3
+  },
+  "fault": {},
+  "database": {
+    "orders": 12253,
+    "uniqueProposals": 12253,
+    "outbox": 12253,
+    "published": 12253,
+    "handled": 12253,
+    "closed": 12253,
+    "open": 0,
+    "reserved": 0,
+    "cart": 0,
+    "retried": 0,
+    "mismatches": 0,
+    "receipts": 12253,
+    "lagP99": 1,
+    "lagMax": 1,
+    "early": 0,
+    "badSku": 0
+  },
+  "handlers": {
+    "processed": 12253,
+    "recovered": 0,
+    "parked": 0,
+    "batch_fallback": 0,
+    "db_requeue": 0,
+    "early_requeue": 0,
+    "settlement_failed": 0,
+    "publisher_retry": 3,
+    "duplicate_or_unknown": 0
+  },
+  "processedByBatchSize": {
+    "8": 8608,
+    "3": 429,
+    "7": 1155,
+    "5": 605,
+    "4": 516,
+    "2": 214,
+    "6": 498
+  },
+  "parkedReasons": {}
+}

@@ -16,6 +16,9 @@ import java.sql.SQLException;
 import java.sql.SQLRecoverableException;
 import java.sql.SQLTransientConnectionException;
 import java.util.UUID;
+import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 /** 一个通道一个回调，RabbitMQ 客户端按通道串行执行。退避时事务已经结束，不占用 JDBC 连接。 */
 @Slf4j
@@ -50,6 +53,32 @@ final class ExpiryDelivery implements DeliverCallback {
         return unavailable;
     }
 
+    private static String orderId(Delivery message) {
+        String id = UUID.fromString(new String(message.getBody(), StandardCharsets.UTF_8)).toString();
+        if (!id.equals(message.getProperties().getMessageId())) throw new IllegalArgumentException();
+        return id;
+    }
+
+    void batch(List<Delivery> messages) throws IOException {
+        Set<String> changed;
+        List<String> ids;
+        try {
+            ids = messages.stream().map(ExpiryDelivery::orderId).toList();
+            changed = new HashSet<>(processor.handleBatch(ids.stream().distinct().sorted().toList()));
+        } catch (RuntimeException ex) {
+            // 批次事务已回滚或提交结果未知。逐条重读回执，单独处理早到、数据库故障及毒消息。
+            log.warn("expiry_queue batch_fallback ({})", ex.getClass().getSimpleName());
+            // 由批缓冲统一处理 ACK 异常，避免在单条与批量入口各计一次失败。
+            for (var message : messages) settle(message.getEnvelope().getDeliveryTag(), message);
+            return;
+        }
+        backoffMs = 250;
+        for (String id : ids)
+            log.info("expiry_queue {} batch_size={}", changed.remove(id) ? "processed" : "duplicate_or_unknown", ids.size());
+        // 只确认当前批次中的 tag。确认失败不在同一通道重做已提交的业务。
+        for (var message : messages) channel.basicAck(message.getEnvelope().getDeliveryTag(), false);
+    }
+
     @Override
     public void handle(String consumerTag, Delivery message) throws IOException {
         long tag = message.getEnvelope().getDeliveryTag();
@@ -65,9 +94,7 @@ final class ExpiryDelivery implements DeliverCallback {
 
     private void settle(long tag, Delivery message) throws IOException {
         try {
-            String id = UUID.fromString(new String(message.getBody(), StandardCharsets.UTF_8)).toString();
-            if (!id.equals(message.getProperties().getMessageId())) throw new IllegalArgumentException();
-            boolean changed = processor.handle(id);
+            boolean changed = processor.handle(orderId(message));
             log.info("expiry_queue {}", changed ? "processed" : "duplicate_or_unknown");
         } catch (RuntimeException ex) {
             // 队列计时和订单时钟可能不一致。事务已回滚，稍后重投时重新读取截止时间。

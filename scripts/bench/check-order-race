@@ -79,8 +79,9 @@ export AGENT_URL=http://127.0.0.1:1 SALEGENT_TRACKING_URL=http://127.0.0.1:1 SAL
 export SALEGENT_STORE_URL="http://127.0.0.1:$api"
 export SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT=4000
 if [[ ${1:-} = --integration ]]; then
+  export SALEGENT_DISPOSABLE_ORDER_DB=1
   scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am \
-    -Dtest=OrderIT,CartIT,PaymentIT,ExpiryLeaseIT -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
+    -Dtest=OrderIT,CartIT,PaymentIT,ExpiryLeaseIT,ExpiryBatchTest,ExpiryDeliveryTest,ExpiryBrokerTest,OrderClosureTest -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
   grep -h 'Tests run' "$tmp/backend/salegent-server/target/surefire-reports/"*.txt
   exit 0
 fi

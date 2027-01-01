@@ -1,7 +1,6 @@
 package com.salegent.service.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.salegent.entity.OrderRow;
 import com.salegent.client.TrackingClient;
@@ -59,7 +58,7 @@ public class OrderServiceImpl implements OrderService {
             throw new UncheckedIOException(ex);
         }
         orders.saveProposal(row);
-        return view(row);
+        return view(row, items);
     }
 
     private OrderRow lockOwned(long owner, String proposalId) {
@@ -96,7 +95,7 @@ public class OrderServiceImpl implements OrderService {
         if (previous != null) return view(previous);
         // 已成交的重试仍取原单。失效的未成交请求不再排队争抢购物车和库存。
         checkExpiry(row, Instant.now().getEpochSecond());
-        List<Line> lines = view(row).items();
+        List<Line> lines = closure.readItems(row);
         for (Line line : lines) {
             if (!Objects.equals(orders.lockPurchasableQuantity(owner, line.skuId()), line.quantity())) throw changed();
         }
@@ -109,10 +108,10 @@ public class OrderServiceImpl implements OrderService {
             if (item.available() < line.quantity()) throw shortage();
             if (item.issue() != null) throw changed();
         }
-        // 普通读只用于提前拒绝。预占仍以数据库条件更新为准，任一行失败回滚整单。
+        // 购物车行已独占锁定。先删本账号的行，再锁竞争更激烈的库存；预占失败整单回滚。
+        for (Line line : lines) cartItems.remove(owner, line.skuId());
         for (Line line : lines) {
             if (orders.reserve(line) != 1) throw shortage();
-            cartItems.remove(owner, line.skuId());
         }
         long now = Instant.now().getEpochSecond();
         checkExpiry(row, now);
@@ -123,7 +122,7 @@ public class OrderServiceImpl implements OrderService {
         orders.insert(row);
         // 写入事件失败时下单、库存预占和购物车变更都会回滚。这里不连接消息服务器。
         if (queueEnabled) expiry.enqueue(row.getOrderId());
-        return view(row);
+        return view(row, lines);
     }
 
     public List<OrderVO> history(long owner) {
@@ -241,13 +240,13 @@ public class OrderServiceImpl implements OrderService {
     }
 
     private OrderVO view(OrderRow row) {
-        try {
-            List<Line> lines = json.readValue(row.getItems(), new TypeReference<>() {});
-            return new OrderVO(row.getProposalId(), row.getExpiresAt(), row.getOrderId(), row.getStatus(),
-                    row.getCreatedAt(), row.getDeadline(), row.getCloseReason(), row.getTransactionId(), row.isHadFailure(), row.getTotalFen(), lines, row.getTrackingNo(), events(row),
-                    row.getTrackingNo() != null && row.getDeliveredAt() == null && carrier.delayed(row.getTrackingNo()));
-        } catch (JsonProcessingException ex) {
-            throw new UncheckedIOException(ex);
-        }
+        return view(row, closure.readItems(row));
+    }
+
+    private OrderVO view(OrderRow row, List<Line> lines) {
+        return new OrderVO(row.getProposalId(), row.getExpiresAt(), row.getOrderId(), row.getStatus(),
+                row.getCreatedAt(), row.getDeadline(), row.getCloseReason(), row.getTransactionId(), row.isHadFailure(),
+                row.getTotalFen(), lines, row.getTrackingNo(), events(row),
+                row.getTrackingNo() != null && row.getDeliveredAt() == null && carrier.delayed(row.getTrackingNo()));
     }
 }

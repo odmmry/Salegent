@@ -1,0 +1,408 @@
+{
+  "width": 128,
+  "seconds": 60,
+  "elapsed": 61148,
+  "orders": 2974,
+  "withDrain": 3102,
+  "failed": {},
+  "peak": 129,
+  "mean": 127.41,
+  "errors": {
+    "add/http503": 28,
+    "confirm/http503": 37,
+    "preview/http503": 37,
+    "add/timeout": 13,
+    "preview/timeout": 12,
+    "confirm/timeout": 9,
+    "browse/timeout": 1,
+    "lookup/timeout": 1
+  },
+  "stages": {
+    "browse": 46,
+    "add": 3143,
+    "preview": 3151,
+    "confirm": 3144,
+    "lookup": 47
+  },
+  "recover": {
+    "resubmit": 42,
+    "found": 4,
+    "completed": 128
+  },
+  "nodes": {
+    "jvm3": 2855,
+    "jvm1": 3322,
+    "jvm2": 3318
+  },
+  "purchase": {
+    "n": 2974,
+    "p50": 1518.06,
+    "p95": 3849.35,
+    "p99": 24551.03,
+    "max": 25594
+  },
+  "latency": {
+    "browse": {
+      "n": 45,
+      "p50": 532.1,
+      "p95": 1358.82,
+      "p99": 20000.86,
+      "max": 20000.86
+    },
+    "add": {
+      "n": 3108,
+      "p50": 486.18,
+      "p95": 1354.77,
+      "p99": 13533.71,
+      "max": 20033.01
+    },
+    "preview": {
+      "n": 3078,
+      "p50": 416.26,
+      "p95": 1340.57,
+      "p99": 13274.92,
+      "max": 20046.63
+    },
+    "confirm": {
+      "n": 3016,
+      "p50": 494.33,
+      "p95": 1158.38,
+      "p99": 12313.56,
+      "max": 20032.71
+    },
+    "lookup": {
+      "n": 47,
+      "p50": 9264.09,
+      "p95": 17237.91,
+      "p99": 20002.05,
+      "max": 20002.05
+    }
+  },
+  "windows": [
+    {
+      "orders": 566,
+      "requests": 1857,
+      "errors": 0,
+      "from": 0,
+      "p99": 3343.63
+    },
+    {
+      "orders": 589,
+      "requests": 1763,
+      "errors": 0,
+      "from": 10,
+      "p99": 4204.76
+    },
+    {
+      "orders": 7,
+      "requests": 72,
+      "errors": 52,
+      "from": 20,
+      "p99": 1945.99
+    },
+    {
+      "orders": 0,
+      "requests": 69,
+      "errors": 69,
+      "from": 30,
+      "p99": 0
+    },
+    {
+      "orders": 715,
+      "requests": 2209,
+      "errors": 17,
+      "from": 40,
+      "p99": 25004.37
+    },
+    {
+      "orders": 1097,
+      "requests": 3324,
+      "errors": 0,
+      "from": 50,
+      "p99": 2200.24
+    }
+  ],
+  "samples": [
+    {
+      "s": 0.284,
+      "created": 0,
+      "unpublished": 0,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 3.379,
+      "created": 233,
+      "unpublished": 73,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 6.429,
+      "created": 376,
+      "unpublished": 6,
+      "handled": 0,
+      "due": 0,
+      "oldest": 1
+    },
+    {
+      "s": 9.504,
+      "created": 526,
+      "unpublished": 7,
+      "handled": 0,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 12.591,
+      "created": 732,
+      "unpublished": 20,
+      "handled": 0,
+      "due": 0,
+      "oldest": 1
+    },
+    {
+      "s": 15.597,
+      "created": 859,
+      "unpublished": 18,
+      "handled": 0,
+      "due": 87,
+      "oldest": 1
+    },
+    {
+      "s": 18.684,
+      "created": 1074,
+      "unpublished": 24,
+      "handled": 239,
+      "due": 17,
+      "oldest": 1
+    },
+    {
+      "s": 42.152,
+      "created": 1166,
+      "unpublished": 0,
+      "handled": 524,
+      "due": 638,
+      "oldest": 0
+    },
+    {
+      "s": 45.215,
+      "created": 1404,
+      "unpublished": 16,
+      "handled": 1162,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 48.281,
+      "created": 1750,
+      "unpublished": 29,
+      "handled": 1162,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 51.295,
+      "created": 2036,
+      "unpublished": 21,
+      "handled": 1162,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 54.327,
+      "created": 2286,
+      "unpublished": 22,
+      "handled": 1162,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 57.347,
+      "created": 2665,
+      "unpublished": 16,
+      "handled": 1170,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 60.418,
+      "created": 3019,
+      "unpublished": 45,
+      "handled": 1415,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 61.423,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 1494,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 62.488,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 1644,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 63.55,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 1786,
+      "due": 53,
+      "oldest": 0
+    },
+    {
+      "s": 64.641,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 1957,
+      "due": 15,
+      "oldest": 0
+    },
+    {
+      "s": 65.723,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2032,
+      "due": 30,
+      "oldest": 0
+    },
+    {
+      "s": 66.793,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2097,
+      "due": 38,
+      "oldest": 0
+    },
+    {
+      "s": 67.816,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2212,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 68.904,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2310,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 69.974,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2402,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 71.028,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2547,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 72.101,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2688,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 73.167,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2828,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 74.236,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 2947,
+      "due": 0,
+      "oldest": 0
+    },
+    {
+      "s": 75.331,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 3016,
+      "due": 14,
+      "oldest": 0
+    },
+    {
+      "s": 76.357,
+      "created": 3102,
+      "unpublished": 0,
+      "handled": 3102,
+      "due": 0,
+      "oldest": 0
+    }
+  ],
+  "config": {
+    "old": false,
+    "mode": "auto",
+    "pool": 6,
+    "threads": 12,
+    "paymentSeconds": 15,
+    "redisHits": 51,
+    "jvms": 3
+  },
+  "fault": {
+    "beforeKillOrders": 1162,
+    "kill": 20.17,
+    "stopped": 20.212,
+    "elected": 42.005,
+    "newServer": 2,
+    "atElectionOrders": 1166,
+    "writesObserved": 45.281,
+    "replicaOrders": 3102,
+    "online": 2
+  },
+  "database": {
+    "orders": 3102,
+    "uniqueProposals": 3102,
+    "outbox": 3102,
+    "published": 3102,
+    "handled": 3102,
+    "closed": 3102,
+    "open": 0,
+    "reserved": 0,
+    "cart": 0,
+    "retried": 18,
+    "mismatches": 0,
+    "receipts": 3102,
+    "lagP99": 21,
+    "lagMax": 22,
+    "early": 0,
+    "badSku": 0
+  },
+  "handlers": {
+    "processed": 3093,
+    "recovered": 9,
+    "parked": 0,
+    "db_requeue": 25,
+    "early_requeue": 0,
+    "settlement_failed": 0,
+    "publisher_retry": 11,
+    "duplicate_or_unknown": 27
+  },
+  "parkedReasons": {}
+}

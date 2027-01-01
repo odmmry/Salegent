@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
 
+import group_lab
 import replica_lab
 import verify_chain
 
@@ -46,16 +47,55 @@ def until(test, seconds=65):
     raise TimeoutError("lab not ready")
 
 
+def match_timings(tmp):
+    # Only anonymous in-window attempts. Join by sequence number before selecting the slowest 1%.
+    servlet = {}
+    for path in (tmp / "timing").glob("jvm*"):
+        for line in path.read_text().splitlines():
+            fields = line.split()
+            if len(fields) == 2 and all(x.isdigit() for x in fields):
+                servlet[int(fields[0])] = int(fields[1])
+    rows = []
+    traces = json.loads((tmp / "timings").read_text())
+    for seq, client, connect, header in traces:
+        if seq in servlet and header is not None and connect is not None:
+            rows.append((client, connect, header, servlet[seq]))
+    assert rows and len(rows) >= 0.95 * len(traces), (
+        len(rows),
+        len(servlet),
+        len(traces),
+    )
+    rows.sort(reverse=True)
+    slow = rows[: (len(rows) + 99) // 100]
+    labels = ["clientMs", "connectMs", "upstreamHeaderMs", "tomcatMs"]
+    return {
+        "attempts": len(traces),
+        "matched": len(rows),
+        "slowest": len(slow),
+        "meanOfSlowestPercent": {
+            k: round(sum(r[i] for r in slow) / len(slow), 2)
+            for i, k in enumerate(labels)
+        },
+    }
+
+
 def run(args, tmp, stack):
     pair = args.mode == "switch"
+    auto = args.mode == "auto"
     dbname = "chain_lab"
     home = Path(os.environ.get("MYSQL_HOME") or cmd("brew", "--prefix", "mysql@8.4"))
     jar = "salegent-server/target/salegent-server-0.1.0.jar"
-    if args.old:
-        data = sp.check_output(["git", "archive", "f50f36301a56187efea3520132245d6f0ef19ddc", "backend"])
+    previous = "da75e483b84e852754d05201e774c5985e4881f7"
+    if args.old or args.previous:
+        revision = (
+            previous if args.previous else "f50f36301a56187efea3520132245d6f0ef19ddc"
+        )
+        data = sp.check_output(["git", "archive", revision, "backend"])
         sp.run(["tar", "xf", "-", "-C", tmp], input=data, check=True)
     else:
-        shutil.copytree("backend", tmp / "backend", ignore=shutil.ignore_patterns("target"))
+        shutil.copytree(
+            "backend", tmp / "backend", ignore=shutil.ignore_patterns("target")
+        )
     back = tmp / "backend"
     with (tmp / "build").open("w") as out:
         sp.run(
@@ -119,10 +159,11 @@ def run(args, tmp, stack):
         ["sh", "-c", 'exec redis-server --requirepass "$REDIS_PASS" --save ""'],
     )
     with ExitStack() as ctx:
-        socks = [ctx.enter_context(socket.socket()) for i in range(5)]
+        socks = [ctx.enter_context(socket.socket()) for i in range(9)]
         for s in socks:
             s.bind(("127.0.0.1", 0))
-        dbport, second, *ports = [s.getsockname()[1] for s in socks]
+        dbport, second, third, *free = [s.getsockname()[1] for s in socks]
+        ports, seeds = free[:3], [f"127.0.0.1:{port}" for port in free[3:]]
     base = [
         home / "bin/mysqld",
         "--no-defaults",
@@ -134,7 +175,9 @@ def run(args, tmp, stack):
     rootpwd = secrets.token_hex(24)
     (tmp / "client.cnf").write_text("[client]\npassword=" + rootpwd + "\n")
     (tmp / "init").write_text(
-        "SET SESSION sql_log_bin=0;\nALTER USER 'root'@'localhost' IDENTIFIED BY '" + rootpwd + "';\n"
+        "SET SESSION sql_log_bin=0;\nALTER USER 'root'@'localhost' IDENTIFIED BY '"
+        + rootpwd
+        + "';\n"
     )
 
     def stop(proc):
@@ -170,7 +213,8 @@ def run(args, tmp, stack):
             "db.log",
         )
 
-    db = startdb(True)
+    if not auto:
+        db = startdb(True)
     primary = tmp
 
     def query(folder, q, schema):
@@ -202,9 +246,66 @@ def run(args, tmp, stack):
                 log("replica setup error", e.stderr.split(" at line")[0][:26])
             raise
 
+    if auto:
+        members = [tmp, tmp / "member2", tmp / "member3"]
+        sqlports = [dbport, second, third]
+
+        def startmember(i, options):
+            folder = members[i]
+            args0 = [
+                home / "bin/mysqld",
+                "--no-defaults",
+                f"--basedir={home}",
+                f"--datadir={folder}/data",
+                f"--log-error={folder}/mysql.log",
+            ]
+            if i:
+                folder.mkdir()
+                sp.run(args0 + ["--initialize-insecure"], check=True)
+            return launch(
+                args0
+                + options
+                + [
+                    "--bind-address=127.0.0.1",
+                    f"--port={sqlports[i]}",
+                    "--skip-name-resolve",
+                    f"--socket={folder}/db.sock",
+                    f"--pid-file={folder}/mysql.pid",
+                    "--mysqlx=OFF",
+                    "--secure-file-priv=NULL",
+                    "--innodb-flush-log-at-trx-commit=1",
+                    f"--init-file={tmp}/init",
+                ],
+                f"member{i}.log",
+            )
+
+        def member(i, q):
+            try:
+                return query(members[i], q, False)
+            except sp.CalledProcessError as err:
+                if q == "START GROUP_REPLICATION" or q.startswith("CHANGE REPLICATION"):
+                    log(re.sub(r"[a-f0-9]{25,}", "MASK", err.stderr[:200]))
+                raise
+
+        try:
+            group = group_lab.configure(startmember, member, until, seeds)
+        except Exception:
+            for folder in members:
+                if (folder / "mysql.log").exists():
+                    for line in (folder / "mysql.log").read_text().splitlines()[-8:]:
+                        if "password" not in line.lower() and (
+                            "ERROR" in line or "Warning" in line
+                        ):
+                            log(line[:195])
+            raise
+        db = group[0]
+        route = stack.enter_context(group_lab.endpoint(sqlports, member))
+        log("group online")
     until(lambda: sql("SELECT 1", False) == "1")
     if pair:
-        replica_lab.configure(tmp, home, dbport, second, master, follower, launch, until)
+        replica_lab.configure(
+            tmp, home, dbport, second, master, follower, launch, until
+        )
     sql(
         f"""CREATE DATABASE {dbname} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
         CREATE USER 'buyer'@'127.0.0.1' IDENTIFIED BY '{pwd}';
@@ -219,11 +320,15 @@ def run(args, tmp, stack):
     skus = sql("SELECT sku_id FROM inventory ORDER BY sku_id")
     assert len(skus.splitlines()) == 22
     (tmp / "skus").write_text(skus)
-    hosts = f"127.0.0.1:{dbport}"
+    hosts = f"127.0.0.1:{route if auto else dbport}"
     if pair:
         replica_lab.barrier(master, follower)
         hosts += f",127.0.0.1:{second}"
-    jdk = Path(os.environ.get("JAVA_HOME", root / ".tools/amazon-corretto-21.jdk/Contents/Home"))
+    jdk = Path(
+        os.environ.get(
+            "JAVA_HOME", root / ".tools/amazon-corretto-21.jdk/Contents/Home"
+        )
+    )
     env = dict(
         os.environ,
         SPRING_PROFILES_ACTIVE="mysql",
@@ -254,9 +359,23 @@ def run(args, tmp, stack):
     )
     procs = [
         launch(
-            [jdk / "bin/java", "-XX:ActiveProcessorCount=4", "-Xmx384m", "-jar", back / jar],
+            [
+                jdk / "bin/java",
+                "-XX:ActiveProcessorCount=4",
+                "-Xmx384m",
+                "-jar",
+                back / jar,
+            ],
             f"{i}.log",
-            env=dict(env, SERVER_PORT=str(port)),
+            env=dict(
+                env,
+                SERVER_PORT=str(port),
+                SERVER_TOMCAT_ACCESSLOG_ENABLED="true",
+                SERVER_TOMCAT_ACCESSLOG_DIRECTORY=str(tmp / "timing"),
+                SERVER_TOMCAT_ACCESSLOG_PREFIX=f"jvm{i}",
+                SERVER_TOMCAT_ACCESSLOG_PATTERN="%{X-Chain-Seq}i %{ms}T",
+                SERVER_TOMCAT_ACCESSLOG_ROTATE="false",
+            ),
         )
         for i, port in enumerate(ports)
     ]
@@ -265,30 +384,52 @@ def run(args, tmp, stack):
         until(
             lambda i=i, port=port: (
                 "expiry_queue connected" in (tmp / f"{i}.log").read_text()
-                and urlopen(f"http://127.0.0.1:{port}/api/user/product/schema", timeout=3).status == 200
+                and urlopen(
+                    f"http://127.0.0.1:{port}/api/user/product/schema", timeout=3
+                ).status
+                == 200
             )
         )
     config = (
-        (root / "infra/stack/default.conf")
-        .read_text()
-        .replace(
-            "server store:18080 resolve max_fails=1 fail_timeout=4s;",
-            "\n".join(
-                f"server host.docker.internal:{port} resolve max_fails=1 fail_timeout=4s;" for port in ports
-            ),
-        )
+        cmd("git", "show", previous + ":infra/stack/default.conf")
+        if args.previous
+        else (root / "infra/stack/default.conf").read_text()
+    ).replace(
+        "server store:18080 resolve max_fails=1 fail_timeout=4s;",
+        "\n".join(
+            f"server host.docker.internal:{port} resolve max_fails=1 fail_timeout=4s;"
+            for port in ports
+        ),
     )
     config = config.replace(
         "    listen 80;",
-        "    listen 80;\n    access_log off;\n    add_header X-Chain-Node $upstream_addr always;",
+        "    listen 80;\n    access_log off;\n    add_header X-Chain-Node $upstream_addr always;\n    add_header X-Chain-Header $upstream_header_time always;\n    add_header X-Chain-Connect $upstream_connect_time always;",
     )
     (tmp / "default.conf").write_text(config)
     _, wp = docker(
-        "nginx:alpine", 80, ["-v", str(tmp / "default.conf") + ":/etc/nginx/conf.d/default.conf:ro"], {}
+        "nginx:alpine",
+        80,
+        ["-v", str(tmp / "default.conf") + ":/etc/nginx/conf.d/default.conf:ro"],
+        {},
     )
-    until(lambda: urlopen("http://127.0.0.1:" + wp + "/api/user/product/schema", timeout=4).status == 200)
+    until(
+        lambda: (
+            urlopen(
+                "http://127.0.0.1:" + wp + "/api/user/product/schema", timeout=4
+            ).status
+            == 200
+        )
+    )
     load = launch(
-        ["node", "scripts/bench/chain.cjs", tmp, wp, str(args.width), str(args.seconds), args.mode],
+        [
+            "node",
+            "scripts/bench/chain.cjs",
+            tmp,
+            wp,
+            str(args.width),
+            str(args.seconds),
+            args.mode,
+        ],
         "driver.log",
     )
     until(lambda: load.poll() is not None or (tmp / "start").exists(), 150)
@@ -308,6 +449,20 @@ def run(args, tmp, stack):
         if any(p.poll() is not None for p in procs):
             raise RuntimeError("a store stopped unexpectedly")
         t = now()
+        if auto and t >= 20 and not fault:
+            assert group_lab.writer(member) == 0
+            fault["beforeKillOrders"] = int(sql("SELECT COUNT(*) FROM sale_order"))
+            fault["kill"] = now()
+            db.kill()
+            assert db.wait(timeout=10) == -9
+            fault["stopped"] = now()
+            until(lambda: group_lab.writer(member) in (1, 2), seconds=40)
+            i = group_lab.writer(member)
+            assert i in (1, 2)
+            primary = members[i]
+            fault.update(elected=now(), newServer=i + 1)
+            fault["atElectionOrders"] = int(sql("SELECT COUNT(*) FROM sale_order"))
+            log("elected", fault)
         if pair and t >= 20 and not fault:
             fault["start"] = now()
             replica_lab.promote(db, master, follower, fault, now)
@@ -322,7 +477,13 @@ def run(args, tmp, stack):
                 db.kill()
                 db.wait()
             log("killed", args.mode, t)
-        if not pair and fault and "restart" not in fault and t >= 20 + (12 if args.mode == "mq" else 5):
+        if (
+            not pair
+            and not auto
+            and fault
+            and "restart" not in fault
+            and t >= 20 + (12 if args.mode == "mq" else 5)
+        ):
             fault["restart"] = now()
             if args.mode == "mq":
                 cmd("docker", "start", mq)
@@ -345,6 +506,8 @@ def run(args, tmp, stack):
               COALESCE(MAX(IF(e.published_at IS NULL AND e.handled_at IS NULL,UNIX_TIMESTAMP()-o.created_at,NULL)),0)
               FROM expiry_outbox e JOIN sale_order o USING(order_id)""")
             count, pending, done, due, age = map(int, vals.split())
+            if auto and "elected" in fault and count > fault["atElectionOrders"]:
+                fault.setdefault("writesObserved", now())
             records.append(
                 {
                     "s": t,
@@ -359,7 +522,47 @@ def run(args, tmp, stack):
             if load.poll() == 0 and (count == done or t > args.seconds + args.drain):
                 break
         time.sleep(0.1)
+    if auto:
+        completed = json.loads((tmp / "completed").read_text())
+        # Client performance.now starts just after the file handshake. Leave a small clock margin.
+        fresh = [
+            (end, begin)
+            for begin, end in completed
+            if begin > 1000 * fault["elected"] + 50
+        ]
+        end, begin = min(fresh)
+        fault.update(
+            freshStart=round(begin / 1000, 3), freshConfirmed=round(end / 1000, 3)
+        )
+        assert db.poll() == -9 and group_lab.writer(member) == i
+        replica = 3 - i
+        replica_lab.barrier(lambda q: member(i, q), lambda q: member(replica, q))
+        fault["replicaOrders"] = int(
+            query(
+                members[replica],
+                "SELECT COUNT(*) FROM sale_order WHERE status='CLOSED'",
+                True,
+            )
+        )
+        fault["comparedRows"] = {}
+        for table, statement in {
+            "orders": "SELECT * FROM sale_order ORDER BY order_id",
+            "proposals": "SELECT * FROM checkout_proposal ORDER BY proposal_id",
+            "outbox": "SELECT * FROM expiry_outbox ORDER BY order_id",
+            "inventory": "SELECT * FROM inventory ORDER BY sku_id",
+            "receipts": "SELECT customer_id,HEX(request_id),sku_id,expected_unit_fen,expected_content_version,replayed,created_at FROM cart_add_receipt ORDER BY customer_id,request_id",
+            "cart": "SELECT * FROM cart_item ORDER BY customer_id,sku_id",
+        }.items():
+            expected = sql(statement)
+            assert expected == query(members[replica], statement, True), table
+            fault["comparedRows"][table] = len(expected.splitlines())
+        fault["online"] = int(
+            sql(
+                "SELECT COUNT(*) FROM performance_schema.replication_group_members WHERE MEMBER_STATE='ONLINE'"
+            )
+        )
     result = json.loads((tmp / "client").read_text())
+    result["tail"] = match_timings(tmp)
     counts = {}
     for k, v in result["nodes"].items():
         dest = k.split(",")[-1].strip().split(":")[-1]
@@ -378,7 +581,9 @@ def run(args, tmp, stack):
     orders = lines("""SELECT o.order_id,p.proposal_id,p.customer_id,p.items->>'$[0].skuId',p.total_fen
        FROM sale_order o JOIN checkout_proposal p USING(proposal_id)
        WHERE JSON_LENGTH(p.items)=1 AND p.items->>'$[0].quantity'='1'""")
-    receipts = lines("SELECT customer_id,BIN_TO_UUID(request_id),sku_id FROM cart_add_receipt")
+    receipts = lines(
+        "SELECT customer_id,BIN_TO_UUID(request_id),sku_id FROM cart_add_receipt"
+    )
 
     def project(*indices):
         return {"\t".join(row.split("\t")[i] for i in indices) for row in expected}
@@ -436,6 +641,7 @@ def run(args, tmp, stack):
             "processed",
             "recovered",
             "parked",
+            "batch_fallback",
             "db_requeue",
             "early_requeue",
             "settlement_failed",
@@ -443,12 +649,27 @@ def run(args, tmp, stack):
             "duplicate_or_unknown",
         ]
     }
-    redisinfo = cmd("docker", "exec", redis, "sh", "-c", 'REDISCLI_AUTH="$REDIS_PASS" redis-cli INFO stats')
-    hits = int(next(v.split(":")[1] for v in redisinfo.splitlines() if v.startswith("keyspace_hits:")))
+    redisinfo = cmd(
+        "docker",
+        "exec",
+        redis,
+        "sh",
+        "-c",
+        'REDISCLI_AUTH="$REDIS_PASS" redis-cli INFO stats',
+    )
+    hits = int(
+        next(
+            v.split(":")[1]
+            for v in redisinfo.splitlines()
+            if v.startswith("keyspace_hits:")
+        )
+    )
     result.update(
         samples=records,
         config={
             "old": args.old,
+            "previous": args.previous,
+            "traceVersion": 1,
             "mode": args.mode,
             "pool": args.pool,
             "threads": args.threads,
@@ -459,7 +680,16 @@ def run(args, tmp, stack):
         fault=fault,
         database=state,
         handlers=handlers,
-        parkedReasons=dict(collections.Counter(re.findall(r"expiry_queue parked \(([A-Za-z0-9_$]+)\)", logs))),
+        processedByBatchSize=dict(
+            collections.Counter(
+                re.findall(r"expiry_queue processed batch_size=([2-8])", logs)
+            )
+        ),
+        parkedReasons=dict(
+            collections.Counter(
+                re.findall(r"expiry_queue parked \(([A-Za-z0-9_$]+)\)", logs)
+            )
+        ),
     )
     log(state, handlers)
     print(json.dumps(result, indent=2), flush=True)
@@ -473,7 +703,10 @@ def run(args, tmp, stack):
         == result["withDrain"]
     )
     assert (
-        state["open"] == state["reserved"] and not state["cart"] and not int(held) and not result["failed"]
+        state["open"] == state["reserved"]
+        and not state["cart"]
+        and not int(held)
+        and not result["failed"]
     )
     # Preserve rejected experiments on stdout, then fail the command for any unmet gate.
     verify_chain.check(result)
@@ -481,15 +714,24 @@ def run(args, tmp, stack):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["steady", "mq", "db", "switch"])
-    ap.add_argument("--old", action="store_true")
+    ap.add_argument("mode", choices=["steady", "mq", "db", "switch", "auto"])
+    version = ap.add_mutually_exclusive_group()
+    version.add_argument("--old", action="store_true")
+    version.add_argument(
+        "--previous", action="store_true", help="Compare with da75e48 Java and Nginx"
+    )
     ap.add_argument("--width", type=int, choices=[48, 128, 256, 512], default=512)
-    ap.add_argument("--seconds", type=int, choices=[20, 60, 90, 120, 180, 300], default=60)
+    ap.add_argument(
+        "--seconds", type=int, choices=[20, 60, 90, 120, 180, 300], default=60
+    )
     ap.add_argument("--drain", type=int, default=60)
     ap.add_argument("--pool", type=int, choices=range(3, 13), default=6)
     ap.add_argument("--threads", type=int, choices=range(8, 33), default=12)
     args = ap.parse_args()
     if not __debug__ or (args.mode != "steady" and args.seconds < 60):
         ap.error("invalid test")
-    with tempfile.TemporaryDirectory(dir="/tmp", prefix="sgchain-") as folder, ExitStack() as stack:
+    with (
+        tempfile.TemporaryDirectory(dir="/tmp", prefix="sgchain-") as folder,
+        ExitStack() as stack,
+    ):
         run(args, Path(folder), stack)

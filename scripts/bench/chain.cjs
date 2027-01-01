@@ -29,8 +29,11 @@ const errors = {},
   recover = {},
   failures = {},
   durations = [],
+  completed = [],
   rows = []
 const seen = new Set()
+const timings = []
+let seq = 0
 const tick = () => clock() - start
 function track(t, delta) {
   const end = Math.min(t, duration)
@@ -41,9 +44,12 @@ function track(t, delta) {
 }
 function req(path, u, body, key, stage) {
   const t = tick()
+  const number = ++seq
+  let connect, header
   if (measuring) track(t, 1)
   return new Promise((resolve, reject) => {
     const headers = { 'Content-Type': 'application/json' }
+    if (measuring) headers['X-Chain-Seq'] = String(number)
     if (u) Object.assign(headers, { Cookie: u.cookie, 'X-Expected-Customer': u.id })
     if (key) headers['Idempotency-Key'] = key
     const r = http.request(
@@ -53,6 +59,8 @@ function req(path, u, body, key, stage) {
         res.on('data', (s) => (b += s))
         res.on('error', reject)
         res.on('end', () => {
+          connect = Number(res.headers['x-chain-connect']) * 1000
+          header = Number(res.headers['x-chain-header']) * 1000
           if (measuring) inc(nodes, res.headers['x-chain-node'] || 'none')
           if (res.statusCode !== 200)
             return reject(Object.assign(new Error(), { code: 'http' + res.statusCode }))
@@ -86,6 +94,7 @@ function req(path, u, body, key, stage) {
         const bin = bins[Math.floor(end / 10000)]
         if (bin) {
           bin.requests++
+          if (stage !== 'browse') timings.push([number, end - t, connect, header])
           ;(times[stage] ??= []).push(end - t)
         }
       }
@@ -136,12 +145,13 @@ async function purchase(u) {
         bin.orders++
         durations.push([end, end - begin])
       }
+      if (mode === 'auto') completed.push([begin, end])
       if (attempt) inc(recover, 'completed')
       return true
     } catch (e) {
       if (e.code === 'ERR_ASSERTION') throw e
       if (
-        !['db', 'switch'].includes(mode) ||
+        !['db', 'switch', 'auto'].includes(mode) ||
         !['http502', 'http503', 'http504', 'http500', 'ECONNRESET', 'EPIPE', 'timeout'].includes(e.code) ||
         ++attempt > 18 ||
         tick() - begin > 60000
@@ -186,7 +196,7 @@ async function main() {
       try {
         await req('product/storefront', null, null, null, 'browse')
       } catch (e) {
-        if (!['db', 'switch'].includes(mode)) throw e
+        if (!['db', 'switch', 'auto'].includes(mode)) throw e
       }
       await sleep(300)
     }
@@ -222,6 +232,8 @@ async function main() {
       p99: stats(durations.filter((x) => Math.floor(x[0] / 10000) === i).map((x) => x[1])).p99,
     })),
   }
+  if (mode === 'auto') fs.writeFileSync(dir + '/completed', JSON.stringify(completed))
+  fs.writeFileSync(dir + '/timings', JSON.stringify(timings))
   fs.writeFileSync(dir + '/client', JSON.stringify(report))
 }
 main()

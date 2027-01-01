@@ -92,7 +92,8 @@ public class ExpiryBroker {
         for (int i = 0; i < concurrency; i++) {
             Channel channel = connection.createChannel();
             channel.basicQos(prefetch);
-            channel.basicConsume(ready, false, new ExpiryDelivery(channel, processor, Thread::sleep),
+            var delivery = new ExpiryDelivery(channel, processor, Thread::sleep);
+            channel.basicConsume(ready, false, prefetch == 1 ? delivery : new ExpiryBuffer(channel, delivery),
                     tag -> channel.abort());
             consumers.add(channel);
         }
