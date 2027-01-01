@@ -87,6 +87,16 @@ async def run_agent_turn(
             else "有订单号查详情，有下单日期先按天查，缺条件才追问日期或订单号。每轮最多调用一个工具。"
         )
     )
+    if shopping and shopping.signed_in and isinstance(context, ChatContext) and context.next_choice:
+        # 只接续一轮。历史意图不构成执行授权，也不写入长期方案。
+        task = {
+            "independent": "另一个人的选购。若仍需要，按新对象的条件用 catalog(reset=true) 单独查询。",
+            "compare": "商品比较。按本次要求复核卡片或补查新商品。",
+            "preview": "刚刚已展示首选，未生成加购预览。若本轮仍明确要求预览，用 prepare_purchase 引用原卡片。",
+        }.get(context.next_choice)
+        context.next_choice = ""
+        if task:
+            prompt += "上轮仍未处理的是" + task + "以本轮新要求为准，不能把待办视为授权，避免重复已完成的部分。"
     previous = context.order_id
     order_pending = context.pending
     if shopping:

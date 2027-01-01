@@ -485,7 +485,7 @@ async def process_turn(body, token, guest, receipt, account, fingerprint):
         result["answer"] = prefix + "\n" + result["answer"]
     if memory.card:
         result["plan_memory"] = memory.card
-    if token and (conditions := saved_plan.extract(context)):
+    if token and not saved_plan.incomplete(context) and (conditions := saved_plan.extract(context)):
         result["savable"] = dict(conditions=conditions, snapshot=snapshot_id(conditions))
     obs.turns.labels(result["stop_reason"]).inc()
     obs.event(

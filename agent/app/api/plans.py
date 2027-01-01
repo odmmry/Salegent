@@ -34,6 +34,8 @@ async def plan(
                 raise HTTPException(422, "缺少选购会话")
             binding = await chat.chat_binding(token, account=owner)
             _, context = await asyncio.to_thread(chat.sessions.load, body.continuation, [binding])
+            if saved_plan.incomplete(context):
+                raise HTTPException(409, saved_plan.INCOMPLETE)
             conditions = saved_plan.extract(context)
             if not conditions or body.snapshot != chat.snapshot_id(conditions):
                 raise StaleSession

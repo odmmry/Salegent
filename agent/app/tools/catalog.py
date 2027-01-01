@@ -41,6 +41,8 @@ class Shopping:
         self.question = ""
         self.group_decisions = True
         self.shopping_plans = True
+        self.open_planning = True
+        self.check_handoff = True
         self.choice_lock = None
         self.review_scope = None
         self.pair_order = None
@@ -94,6 +96,12 @@ class Shopping:
 
     def checking_only(self):
         """核价和询库存不代表购买意愿。只约束这一轮能否展示确认卡，不替模型选择商品。"""
+        if self.check_handoff and self.signed_in:
+            # 单报已展示商品名只能定位对象，未授权发起购买流程。
+            subject = re.sub(r"[\s，。！？,.!?]+", "", self.question).casefold()
+            if subject and any(subject == re.sub(r"\s+", "", c["name"]).casefold()
+                               for c in self.context.cards + self.context.inspected):
+                return True
         if confirmation.preview_only(self.question):
             return False
         # 只看最后一次明确撤销之后的指令。“之前想买，现在不买了”不能被前半句重新授权。

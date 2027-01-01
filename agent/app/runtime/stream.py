@@ -22,6 +22,7 @@ _LABELS = {
     "retry_order_checks": "正在补查未完成项", "review_cancel": "正在核对取消条件",
     "check_refund": "正在核对售后资格", "list_payment_records": "正在查阅支付记录",
     "query_payment_status": "正在核对支付状态", "recall": "正在回看本次对话",
+    "recommend_saved": "正在按保存条件复核在售商品",
     "selection_memory": "正在核对选购方案", "request_login": "正在检查登录要求",
     "load_skill": "正在读取处理指南", "service": "正在查询服务信息",
 }

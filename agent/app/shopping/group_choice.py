@@ -214,6 +214,9 @@ async def review(shop, args):
 
 
 def remember(shop, args, conditions):
+    # 确认保存时需要保留排序顺序，不能只留下门槛。此处只改当前会话。
+    if shop.signed_in and shop.open_planning:
+        shop.context.requirements["preferences"] = [p.model_dump() for p in args.priorities]
     if args.budget_yuan is not None:
         shop.context.budget = args.budget_yuan
     if conditions:

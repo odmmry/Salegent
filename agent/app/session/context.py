@@ -31,6 +31,7 @@ class ChatContext(OrderContext):
     recent: list[str] = field(default_factory=list)
     seen: list[str] = field(default_factory=list)
     preview_name: str = ""
+    next_choice: str = ""
     previews: list[str] = field(default_factory=list)
     preview_snapshot: dict = field(default_factory=dict)
     budget: int | None = None
@@ -41,6 +42,7 @@ class ChatContext(OrderContext):
         self.seen, self.excluded_skus = [], []
         self.cards, self.inspected, self.recent, self.previews = [], [], [], []
         self.preview_name = ""
+        self.next_choice = ""
         self.preview_snapshot = {}
         self.guide, self.last_event, self.offer, self.adjustments = {}, {}, {}, {}
 

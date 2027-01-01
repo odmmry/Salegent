@@ -8,6 +8,14 @@ from app.shopping.schemas import Needs
 from app.memory.legacy_selection import upgrade
 
 
+INCOMPLETE = "还有无法存入方案的必要条件。请先将它们改成可核对的筛选项，或明确取消这些要求。当前条件未保存。"
+
+
+def incomplete(context):
+    # 不把顾客自由文本写入账号，也不能用一个缺少硬要求的快照让顾客确认。
+    return bool((context.requirements.get("must") or "").strip())
+
+
 def extract(context):
     """白名单排除自由文本、旧报价、商品、订单和工单。软件名称与版本保留供顾客核对。"""
     fields = {"brand", "preferences", "filters", "priority", "software", "also_required"}
