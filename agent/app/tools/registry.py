@@ -10,6 +10,7 @@ from pydantic import Field
 from app.rag.guide_groups import GroupedConsultation
 from app.runtime import parallel as read_batch
 from app.runtime.loop import Arguments, Stop, Tool
+from app.shopping import group_choice
 from app.shopping.display_protocol import model_view
 from app.shopping.attributes import SchemaRequest
 from app.shopping.schemas import Needs, Purchase, Search, Selection, Service
@@ -212,6 +213,7 @@ def build_tools(*, question, context, shopping, supplied_ids, refresh, actions: 
                     tools[name] = replace(tools[name], args=schema, repair_args=True,
                                           validation_context={"user_message": question})
         tools.update(shopping.tools)
+        hint += group_choice.install(shopping, tools)
         consultation = GroupedConsultation(question, context.history, previous=context.guide)
         context.guide = consultation.scope
         tools["search_guide"] = consultation.tool()

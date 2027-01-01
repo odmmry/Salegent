@@ -237,6 +237,7 @@ async def one(job, saved, session):
 
             shop = Shopping(http, False, None, list(ctx.recent))
             shop.attributes.schemas = schemas()
+            shop.group_decisions = False  # 复现当时的工具菜单与提示
             shop.compact_display = job["arm"] == "compact"
             shop.refresh_existing_pair = job["arm"] != "full"
             data = await run_agent_turn(

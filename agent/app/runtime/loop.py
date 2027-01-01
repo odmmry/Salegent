@@ -203,7 +203,7 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                     obs.event("tool_rejected", reason="invalid_args", tool=name, field=field)
                     if tool.repair_args and repair(hint, "invalid_args"):
                         # 已有候选、待选证或待补查时不能借纠错改换业务目标。
-                        if selecting_evidence or name in {"show_products", "retry_order_checks"}:
+                        if selecting_evidence or name in {"show_products", "decide_shortlist", "retry_order_checks"}:
                             next_actions = {name}
                         continue
                     if selecting_evidence:
@@ -262,10 +262,10 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                         if not repair("按工具返回的可选范围核对本次要求。不得扩大查询，范围不符请澄清。", "invalid_retry_scope"):
                             return finish(Stop("clarify", "请确认要补查的项目。"))
                         next_actions = {name}
-                    if feedback.issue == "invalid_selection" and name == "show_products" and repair_actions:
+                    if feedback.issue == "invalid_selection" and name in ("show_products", "decide_shortlist") and repair_actions:
                         if not repair("依照工具反馈修正卡片，只从已核对的候选中选择。", "invalid_selection"):
                             return finish(Stop("missing_cards", "暂未能核对商品与展示顺序，请重新选择。"))
-                        next_actions = {"show_products"}
+                        next_actions = {name}
                     if selecting_evidence:
                         # 已被选证步骤拒绝的正文不能成为下一步自由回答的材料。保留工具消息配对。
                         # 补查可能有两批资料。退回澄清前同时移除两批原文。

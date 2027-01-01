@@ -54,7 +54,7 @@ def usage(steps):
     return {k: sum(r[k] for r in items) if all(k in r for r in items) else None for k in fields}
 
 
-async def batch(jobs, path, run, live):
+async def batch(jobs, path, run, live, *, parallelism=3):
     ids = [j["id"] for j in jobs]
     if len(ids) != len(set(ids)):
         raise ValueError("任务号重复")
@@ -66,7 +66,7 @@ async def batch(jobs, path, run, live):
         raise ValueError("多余或重复记录")
     if len(saved) != len(ids) and not live:
         raise ValueError("归档不完整")
-    lock = asyncio.Semaphore(3)
+    lock = asyncio.Semaphore(parallelism)
 
     async def one(job, session=None):
         key = job["id"]

@@ -12,7 +12,7 @@ from app.response.cards import product_facts
 from app.response.validator import risky, unverified_compatibility
 from app.runtime.loop import Arguments, Feedback, Stop, Tool
 from app.session.context import ChatContext
-from app.shopping import candidates, criteria, store_ranking
+from app.shopping import group_choice, candidates, criteria, store_ranking
 from app.shopping.attributes import ProductAttributes, SchemaRequest
 from app.shopping.filters import options, priority_order
 from app.shopping.display_protocol import guidance
@@ -39,6 +39,9 @@ class Shopping:
         self.client, self.signed_in, self.page = client, signed_in, page
         self.recent = recent
         self.question = ""
+        self.group_decisions = True
+        self.choice_lock = None
+        self.review_scope = None
         self.pair_order = None
         self.pair_lock = None
         self.compact_display = os.getenv("SALEGENT_COMPACT_DISPLAY", "true") == "true"
@@ -270,6 +273,7 @@ class Shopping:
         return await candidates.catalog_page(self, inspect, after)
 
     async def catalog(self, args: Search):
+        self.review_scope = None
         if (
             self.offer_alternatives
             and args.priority is not None
@@ -516,6 +520,8 @@ class Shopping:
             if not self.ranking and len(self.candidates) == 2:
                 result["display"].update(pair_facts(list(self.candidates.values())))
                 result["display"]["if_comparing"] = "仅当用户让你比较两款并选出结论时：" + guidance(self)
+        if group_choice.ready(self):
+            result["shortlist"] = await group_choice.instructions(self)
         if hint := self.pending_display():
             result["next_step"] = hint
         if self.recent:
@@ -551,12 +557,16 @@ class Shopping:
     def display_actions(self):
         """候选已核实，补卡时沿用该集合。核对已有商品仍允许用户进入加购预览。"""
         actions = {"show_products"}
+        if group_choice.ready(self):
+            actions.add("decide_shortlist")
         if self.search.inspect_only and self.has_purchase_target():
             actions.add("prepare_purchase")
         return actions
 
     def pending_display(self):
         """明确请求推荐卡片时，文字答复不会建立可供后续选购的 SKU 顺序。"""
+        if group_choice.ready(self):
+            return "原清单中选一款用 decide_shortlist，按原序号查价或展示用 show_products。"
         if self.candidates:
             if self.ranking:
                 return "调用 show_products，仅传 skus 字符串数组，逐项复制 display.ranked_skus。无需填写其他字段。顺序和数量均不得改变。"
@@ -578,6 +588,8 @@ class Shopping:
         return display.focus_options(self, products)
 
     async def select(self, args: Selection):
+        if self.review_scope:
+            return Feedback("clarify","needs_permission",dict(guidance="本次取舍需用 decide_shortlist 核实；仅查看商品请用 catalog。"))
         return await display.select(self, args)
 
     async def purchase(self, args: Purchase):

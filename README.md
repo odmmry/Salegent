@@ -4,6 +4,8 @@
 
 [Agent 代码](agent/app) · [Java 商城](backend/salegent-server) · [交互界面](frontend/src/views/assistant) · [评测与复现](docs/evaluation/README.md) · [项目导航](docs/项目文件导航.md)
 
+**预算少 1 元，首选该换吗？** 在 8 个品类、88 段五轮合成对话中，整段通过数从 53 增至 85。把工具关掉，另测 24 个六款商品快照，模型直接选对 13 题，逐级保留并列项后选对 22 题。[查看对照实验、失败样例和成本](docs/agent/74-多商品决策与多轮泛化评测.md)
+
 ## 六个可以跟着代码走的场景
 
 | 用户怎么问 | 系统处理什么 | 代码和验证 |
