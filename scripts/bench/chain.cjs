@@ -5,6 +5,7 @@ const http = require('node:http'),
 const { randomUUID, randomBytes } = require('node:crypto')
 const { setTimeout: sleep } = require('node:timers/promises')
 const [dir, port, n, seconds, mode, rateArg] = process.argv.slice(2)
+const isolated = process.env.CHAIN_DOCKER === "1"
 const rate = Number(rateArg || 0)
 const width = Number(n),
   duration = Number(seconds) * 1000
@@ -33,7 +34,7 @@ const errors = {},
   completed = [],
   rows = []
 const seen = new Set()
-const timings = []
+const timings = [], slots = []
 let seq = 0
 const tick = () => clock() - start
 function track(t, delta) {
@@ -54,7 +55,7 @@ function req(path, u, body, key, stage) {
     if (u) Object.assign(headers, { Cookie: u.cookie, 'X-Expected-Customer': u.id })
     if (key) headers['Idempotency-Key'] = key
     const r = http.request(
-      { host: '127.0.0.1', port, agent, method: body ? 'POST' : 'GET', path: '/api/user/' + path, headers },
+      { host: isolated ? 'chain-gateway' : '127.0.0.1', port, agent, method: body ? 'POST' : 'GET', path: '/api/user/' + path, headers },
       (res) => {
         let b = ''
         res.on('data', (s) => (b += s))
@@ -95,7 +96,11 @@ function req(path, u, body, key, stage) {
         const bin = bins[Math.floor(end / 10000)]
         if (bin) {
           bin.requests++
-          if (stage !== 'browse') timings.push([number, end - t, connect, header])
+          if (stage !== 'browse') {
+            const trace = [number, end - t, connect, header]
+            if (isolated) trace.push(u.slot, stage)
+            timings.push(trace)
+          }
           ;(times[stage] ??= []).push(end - t)
         }
       }
@@ -190,12 +195,15 @@ async function openLoop(users) {
       continue
     }
     const u = free.shift()
+    u.slot = slot
     started.push(now - due)
     bins[Math.floor(now / 10000)].starts++
     const task = purchase(u).then(ok => {
       if (ok) {
-        scheduled.push(tick() - due)
-        finished.push(tick() - now)
+        const end = tick()
+        if (isolated) slots.push([slot, now, end])
+        scheduled.push(end - due)
+        finished.push(end - now)
         free.push(u)
       } else exhausted++
     }).catch(err => { fatal ??= err }).finally(() => inflight.delete(task))
@@ -228,6 +236,10 @@ async function main() {
   // Exercise the live directory before starting. Do not inject orders outside the window.
   for (let i = 0; i < 6; i++) await req('product/storefront')
   fs.writeFileSync(dir + '/start', String(Date.now()))
+  if (isolated) {
+    while (!fs.existsSync(dir + '/go')) await sleep(1)
+    fs.writeFileSync(dir + '/ack', '')
+  }
   start = clock()
   measuring = true
   const browse = (async () => {
@@ -275,6 +287,7 @@ async function main() {
     })),
   }
   if (mode === 'auto') fs.writeFileSync(dir + '/completed', JSON.stringify(completed))
+  if (isolated) fs.writeFileSync(dir + '/slots', JSON.stringify(slots))
   fs.writeFileSync(dir + '/timings', JSON.stringify(timings))
   fs.writeFileSync(dir + '/client', JSON.stringify(report))
 }

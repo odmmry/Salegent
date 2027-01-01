@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
 
+import checkout_probe
 import group_lab
 import replica_lab
 import verify_chain
@@ -53,11 +54,11 @@ def match_timings(tmp):
     for path in (tmp / "timing").glob("jvm*"):
         for line in path.read_text().splitlines():
             fields = line.split()
-            if len(fields) == 2 and all(x.isdigit() for x in fields):
+            if len(fields) >= 2 and all(x.isdigit() for x in fields[:2]):
                 servlet[int(fields[0])] = int(fields[1])
     rows = []
     traces = json.loads((tmp / "timings").read_text())
-    for seq, client, connect, header in traces:
+    for seq, client, connect, header, *_ in traces:
         if seq in servlet and header is not None and connect is not None:
             rows.append((client, connect, header, servlet[seq]))
     # Check the 95% coverage threshold in verify_chain after writing the raw evidence.
@@ -95,6 +96,8 @@ def run(args, tmp, stack):
             "backend", tmp / "backend", ignore=shutil.ignore_patterns("target")
         )
     back = tmp / "backend"
+    if args.partition:
+        checkout_probe.instrument(back)
     with (tmp / "build").open("w") as out:
         sp.run(
             [
@@ -129,6 +132,7 @@ def run(args, tmp, stack):
             net,
             "-p",
             f"127.0.0.1:{bind}:{port}",
+            *checkout_probe.partition(image, args.partition),
             *params,
             *(v for k in env for v in ["-e", k]),
             image,
@@ -367,6 +371,11 @@ def run(args, tmp, stack):
                 "-Xmx384m",
                 "-jar",
                 back / jar,
+                *(
+                    [f"--salegent.rabbit.recovery-size={args.recovery_size}"]
+                    if args.partition and not args.reference
+                    else []
+                ),
             ],
             f"{i}.log",
             env=dict(
@@ -375,7 +384,8 @@ def run(args, tmp, stack):
                 SERVER_TOMCAT_ACCESSLOG_ENABLED="true",
                 SERVER_TOMCAT_ACCESSLOG_DIRECTORY=str(tmp / "timing"),
                 SERVER_TOMCAT_ACCESSLOG_PREFIX=f"jvm{i}",
-                SERVER_TOMCAT_ACCESSLOG_PATTERN="%{X-Chain-Seq}i %{ms}T",
+                SERVER_TOMCAT_ACCESSLOG_PATTERN="%{X-Chain-Seq}i %{ms}T"
+                + (" %{poolCount}r %{poolNanos}r" if args.partition else ""),
                 SERVER_TOMCAT_ACCESSLOG_ROTATE="false",
             ),
         )
@@ -408,7 +418,7 @@ def run(args, tmp, stack):
         "    listen 80;\n    access_log off;\n    add_header X-Chain-Node $upstream_addr always;\n    add_header X-Chain-Header $upstream_header_time always;\n    add_header X-Chain-Connect $upstream_connect_time always;",
     )
     (tmp / "default.conf").write_text(config)
-    _, wp = docker(
+    gateway, wp = docker(
         "nginx:alpine",
         80,
         ["-v", str(tmp / "default.conf") + ":/etc/nginx/conf.d/default.conf:ro"],
@@ -422,24 +432,28 @@ def run(args, tmp, stack):
             == 200
         )
     )
+    io = tmp
+    driver = ["node", "scripts/bench/chain.cjs", tmp, wp]
+    if args.partition:
+        io, driver = checkout_probe.driver(tmp, stack, net, gateway, mq, redis)
     load = launch(
-        [
-            "node",
-            "scripts/bench/chain.cjs",
-            tmp,
-            wp,
-            str(args.width),
-            str(args.seconds),
-            args.mode,
-            str(args.rate),
-        ],
+        [*driver, str(args.width), str(args.seconds), args.mode, str(args.rate)],
         "driver.log",
     )
-    until(lambda: load.poll() is not None or (tmp / "start").exists(), 150)
-    if not (tmp / "start").exists():
-        log((tmp / "driver.log").read_text()[-350:])
+    until(lambda: load.poll() is not None or (io / "start").exists(), 150)
+    if not (io / "start").exists():
+        log((tmp / "driver.log").read_text()[-550:])
         raise RuntimeError("registration failed")
-    start = clock() - (time.time() - int((tmp / "start").read_text()) / 1000)
+    if args.partition:
+        start = clock()
+        (io / "go").touch()
+        while not (io / "ack").exists():
+            if clock() - start > 5:
+                raise TimeoutError("driver clock sync")
+            time.sleep(0.001)
+        sync = round((clock() - start) * 1000, 3)
+    else:
+        start = clock() - (time.time() - int((tmp / "start").read_text()) / 1000)
 
     def now():
         return round(clock() - start, 3)
@@ -535,6 +549,8 @@ def run(args, tmp, stack):
                     "oldest": age,
                 }
             )
+            if args.partition:
+                records[-1].update(checkout_probe.snapshot(sql))
             log(t, count, pending, done, due, age)
             if load.poll() == 0 and (count == done or t > args.seconds + args.drain):
                 break
@@ -578,7 +594,12 @@ def run(args, tmp, stack):
                 "SELECT COUNT(*) FROM performance_schema.replication_group_members WHERE MEMBER_STATE='ONLINE'"
             )
         )
+    if args.partition:
+        for file in ("client", "orders", "timings", "slots"):
+            shutil.copyfile(io / file, tmp / file)
     result = json.loads((tmp / "client").read_text())
+    if args.partition:
+        result["probe"] = checkout_probe.report(tmp, sync, result)
     result["tail"] = match_timings(tmp)
     counts = {}
     for k, v in result["nodes"].items():
@@ -716,6 +737,22 @@ def run(args, tmp, stack):
             )
         ),
     )
+    if args.partition:
+        result["probe"].update(
+            recoveryLimit=None if args.reference else args.recovery_size,
+            observedBatches=dict(
+                collections.Counter(
+                    re.findall(r"expiry_queue recovered batch_size=(\d+)", logs)
+                )
+            ),
+            fallbackReasons=dict(
+                collections.Counter(
+                    re.findall(
+                        r"expiry_queue batch_fallback \(([A-Za-z0-9_$]+)\)", logs
+                    )
+                )
+            ),
+        )
     log(state, handlers)
     print(json.dumps(result, indent=2), flush=True)
     assert (
@@ -771,7 +808,24 @@ if __name__ == "__main__":
     ap.add_argument("--drain", type=int, default=60)
     ap.add_argument("--pool", type=int, choices=range(3, 13), default=6)
     ap.add_argument("--threads", type=int, choices=range(8, 33), default=12)
+    ap.add_argument("--recovery-size", type=int, choices=[16, 32], default=32)
+    ap.add_argument(
+        "--partition",
+        action="store_true",
+        help="Dedicated driver vCPUs in a 10-vCPU Docker lab, with pool and host telemetry",
+    )
     args = ap.parse_args()
+    if args.recovery_size != 32 and (not args.partition or args.reference):
+        ap.error("batch override requires partitioned current backend")
+    if args.partition and (
+        not args.rate
+        or args.mode not in ("pause", "steady")
+        or args.old
+        or args.previous
+    ):
+        ap.error(
+            "partition requires fixed-rate pause or steady with current or reference code"
+        )
     if (args.fast_election or args.wait_writer) and args.mode != "auto":
         ap.error("election options need auto")
     if not 0 <= args.rate <= 1000 or (args.mode == "pause" and args.seconds < 120):

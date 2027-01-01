@@ -82,11 +82,11 @@ def summarize(result, mode, rate, seconds, flags):
     return row
 
 
-def series(folder, execute=False):
+def series(folder, execute=False, *, trials=plan, evaluate=summarize):
     if execute:
         folder.mkdir(parents=True, exist_ok=False)
     rejected = []
-    for name, mode, rate, seconds, flags in plan():
+    for name, mode, rate, seconds, flags in trials():
         out = folder / (name + ".json")
         failed = False
         if execute:
@@ -117,7 +117,7 @@ def series(folder, execute=False):
             )
         data = json.loads(out.read_text())
         try:
-            summary = summarize(data, mode, rate, seconds, flags)
+            summary = evaluate(data, mode, rate, seconds, flags)
         except AssertionError as error:
             rejected.append(name)
             a = data.get("arrivals", {})
