@@ -4,7 +4,8 @@ const http = require('node:http'),
   assert = require('node:assert/strict')
 const { randomUUID, randomBytes } = require('node:crypto')
 const { setTimeout: sleep } = require('node:timers/promises')
-const [dir, port, n, seconds, mode] = process.argv.slice(2)
+const [dir, port, n, seconds, mode, rateArg] = process.argv.slice(2)
+const rate = Number(rateArg || 0)
 const width = Number(n),
   duration = Number(seconds) * 1000
 assert.match(dir, /^\/tmp\/sgchain-[\w-]+$/)
@@ -169,6 +170,44 @@ function stats(a) {
   const p = (q) => +(a[Math.ceil(q * a.length) - 1] || 0).toFixed(2)
   return { n: a.length, p50: p(0.5), p95: p(0.95), p99: p(0.99), max: p(1) }
 }
+// Generate arrivals independently of completions. A user with an in-flight order
+// cannot be reused. A late or exhausted slot remains visible in the report.
+async function openLoop(users) {
+  const free = users.slice()
+  const started = [], scheduled = [], finished = [], inflight = new Set()
+  const planned = duration * rate / 1000
+  let skippedBusy = 0, skippedLate = 0, exhausted = 0, fatal
+  for (const b of bins) Object.assign(b, { starts: 0, missed: 0 })
+  for (let slot = 0; slot < planned; slot++) {
+    const due = slot * 1000 / rate
+    while (tick() < due) await sleep(Math.max(1, Math.floor(due - tick())))
+    const now = tick()
+    const b = bins[Math.floor(due / 10000)]
+    if (now >= duration || !free.length) {
+      if (now >= duration) skippedLate++
+      else skippedBusy++
+      b.missed++
+      continue
+    }
+    const u = free.shift()
+    started.push(now - due)
+    bins[Math.floor(now / 10000)].starts++
+    const task = purchase(u).then(ok => {
+      if (ok) {
+        scheduled.push(tick() - due)
+        finished.push(tick() - now)
+        free.push(u)
+      } else exhausted++
+    }).catch(err => { fatal ??= err }).finally(() => inflight.delete(task))
+    inflight.add(task)
+  }
+  while (tick() < duration) await sleep(1)
+  await Promise.all(inflight)
+  if (fatal) throw fatal
+  return { rate, planned, skippedLate, skippedBusy, exhausted,
+    dispatchLag: stats(started), scheduledLatency: stats(scheduled), serviceLatency: stats(finished) }
+}
+
 async function main() {
   const users = []
   for (let i = 0; i < width; i += 16) {
@@ -201,7 +240,9 @@ async function main() {
       await sleep(300)
     }
   })()
-  await Promise.all(
+  let arrivals
+  if (rate) arrivals = await openLoop(users)
+  else await Promise.all(
     users.map(async (u) => {
       while (tick() < duration) {
         if (!(await purchase(u))) break
@@ -213,6 +254,7 @@ async function main() {
   fs.writeFileSync(dir + '/orders', rows.join('\n') + '\n')
   const report = {
     width,
+    arrivals,
     seconds: duration / 1000,
     elapsed,
     orders: durations.length,

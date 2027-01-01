@@ -10,6 +10,36 @@ public interface ExpiryMapper {
     @Insert("INSERT INTO expiry_outbox(order_id,next_attempt) VALUES(#{id},UNIX_TIMESTAMP())")
     void enqueue(String id);
 
+    @Insert("INSERT INTO expiry_outbox(order_id,next_attempt,recover_at) VALUES(#{id},UNIX_TIMESTAMP(),#{deadline}+5)")
+    void enqueueWithDeadline(@Param("id") String id, @Param("deadline") long deadline);
+
+    // 只锁事件，不与支付争订单锁。旧写入方可能没有 recover_at，绝不能仅凭索引值关单。
+    @Select("""
+        SELECT e.order_id FROM expiry_outbox e FORCE INDEX (idx_expiry_recovery)
+        STRAIGHT_JOIN sale_order o ON o.order_id=e.order_id
+        WHERE e.handled_at IS NULL AND e.recover_at<=UNIX_TIMESTAMP()
+          AND o.deadline<=UNIX_TIMESTAMP()-5
+        ORDER BY e.recover_at,e.order_id LIMIT #{size} FOR UPDATE OF e SKIP LOCKED
+        """)
+    List<String> dueForRecovery(int size);
+
+    @Update("""
+        <script>
+        UPDATE expiry_outbox FORCE INDEX (PRIMARY) SET recover_at=UNIX_TIMESTAMP()+5
+        WHERE handled_at IS NULL AND recover_at &lt;= UNIX_TIMESTAMP() AND order_id IN
+          <foreach collection="ids" item="id" open="(" close=")" separator=",">#{id}</foreach>
+        </script>
+        """)
+    int leaseRecovery(@Param("ids") List<String> ids);
+
+    // 仅隔离明确失败的单条。已发布行同步旧补偿器的冷却时间，不改发布中的令牌和重试时间。
+    @Update("""
+        UPDATE expiry_outbox SET recover_at=UNIX_TIMESTAMP()+30,
+          next_attempt=IF(published_at IS NULL,next_attempt,UNIX_TIMESTAMP()+30)
+        WHERE order_id=#{id} AND handled_at IS NULL
+        """)
+    int deferRecovery(String id);
+
     // idx_delivery 的前三列加隐式主键。仅锁事件行，不把支付和订单行锁带入发布。
     @Select("""
         SELECT e.order_id, o.deadline

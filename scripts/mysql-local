@@ -137,6 +137,7 @@ SQL
 "${client[@]}" salegent <backend/sql/018_capacity_attribute.sql
 "${client[@]}" salegent <backend/sql/019_expiry_receipts.sql
 "${client[@]}" salegent <backend/sql/020_cart_add_receipt.sql
+"${client[@]}" salegent <backend/sql/021_expiry_recovery.sql
 "${client[@]}" salegent <<SQL
 GRANT INSERT, UPDATE(replayed), DELETE ON salegent.cart_add_receipt TO 'catalog_editor'@'127.0.0.1';
 GRANT INSERT ON salegent.spec_template TO 'catalog_editor'@'127.0.0.1';

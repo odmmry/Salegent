@@ -10,7 +10,7 @@ def check(d):
     cfg, db = d["config"], d["database"]
     n = d["withDrain"]
     samples, bins = d["samples"], d["windows"]
-    assert cfg["mode"] in {"steady", "mq", "db", "switch", "auto"}
+    assert cfg["mode"] in {"steady", "mq", "db", "switch", "auto", "pause"}
     assert n > 0 and d["orders"] > 0
     assert all(v >= 0 for sample in samples for v in sample.values())
     assert all(d["stages"][k] > 0 for k in ("add", "preview", "confirm", "browse"))
@@ -23,7 +23,30 @@ def check(d):
     assert db["closed"] == db["handled"] and db["published"] <= n
     assert not any(db[k] for k in ("cart", "badSku", "early", "mismatches"))
     assert not failed and d["orders"] <= n <= d["orders"] + d["width"]
-    assert d["width"] <= d["peak"] <= d["width"] + 1 and 0 < d["mean"] <= d["peak"]
+    assert 0 < d["mean"] <= d["peak"] <= d["width"] + 1
+    if "arrivals" in d:
+        a = d["arrivals"]
+        assert a["rate"] > 0 and a["planned"] == a["rate"] * d["seconds"] == n
+        assert not any(a[k] for k in ("skippedLate", "skippedBusy", "exhausted"))
+        assert sum(x["starts"] for x in bins) == n and not any(
+            x["missed"] for x in bins
+        )
+        for key in ("dispatchLag", "scheduledLatency", "serviceLatency"):
+            q = a[key]
+            assert q["n"] == n and 0 <= q["p50"] <= q["p95"] <= q["p99"] <= q["max"]
+        assert a["scheduledLatency"]["p99"] >= a["serviceLatency"]["p99"]
+    else:
+        assert d["width"] <= d["peak"]
+    if "lagHistogram" in db:
+        hist = sorted((int(k), v) for k, v in db["lagHistogram"].items())
+        assert sum(v for _, v in hist) == db["handled"] and all(v > 0 for _, v in hist)
+        assert hist[-1][0] == db["lagMax"] and hist[0][0] >= 0
+        cumulative = 0
+        for lag, num in hist:
+            cumulative += num
+            if 100 * cumulative >= 99 * db["handled"]:
+                assert lag == db["lagP99"]
+                break
     assert [b["from"] for b in bins] == list(range(0, d["seconds"], 10))
     assert sum(b["orders"] for b in bins) == d["orders"] == d["purchase"]["n"]
     assert (
@@ -60,13 +83,25 @@ def check(d):
         sizes = d["processedByBatchSize"]
         assert all(2 <= int(size) <= 8 and count > 0 for size, count in sizes.items())
         assert sum(sizes.values()) <= d["handlers"]["processed"]
-    if cfg["mode"] in ("steady", "mq"):
+    if cfg["mode"] in ("steady", "mq", "pause"):
         assert not d["errors"] and not d["recover"]
         assert all(d["stages"][k] == n for k in ("add", "preview", "confirm"))
     if cfg["old"]:
         assert cfg["mode"] == "steady"
         return "baseline snapshot"
-    assert n == db["closed"] == db["handled"] == db["published"]
+    assert n == db["closed"] == db["handled"]
+    if cfg.get("independentRecovery"):
+        # Closed orders may be handled by database recovery before the broker accepts a publish.
+        # Require an actual closed/handled row after the grace interval for each missing confirm.
+        assert not cfg["reference"] and not cfg["previous"]
+        assert (
+            n - db["published"]
+            == db["handledWithoutPublishConfirm"]
+            <= d["handlers"]["recovered"]
+        )
+        assert not d["handlers"]["recovery_failed"]
+    else:
+        assert n == db["published"]
     assert samples[-1]["handled"] == n
     assert d["handlers"]["processed"] + d["handlers"]["recovered"] == n
     if "parkedReasons" in d:
@@ -76,7 +111,7 @@ def check(d):
     )
     # A hard broker stop can interrupt ACKs after a successful DB commit.
     # Report those channel errors even when the final ledger balances.
-    if cfg["mode"] != "mq":
+    if cfg["mode"] not in ("mq", "pause"):
         assert not d["handlers"]["settlement_failed"]
     event = d["fault"]
     if cfg["mode"] in ("db", "switch"):
@@ -130,6 +165,24 @@ def check(d):
             <= event["caughtUp"]
             <= event["sourceStopped"]
             <= event["promoted"]
+        )
+    if cfg["mode"] == "pause":
+        assert (
+            60
+            <= event["pause"]
+            <= event["paused"]
+            < event["resume"]
+            <= event["resumed"]
+            < d["seconds"]
+        )
+        assert 33 <= event["resume"] - event["pause"] <= 37
+        down = [s for s in samples if event["paused"] < s["s"] < event["resume"]]
+        assert len(down) >= 5 and down[-1]["created"] > down[0]["created"]
+        peak = max(s["unpublished"] for s in down)
+        assert peak > 0 and any(
+            s["unpublished"] < peak * 0.1 and s["created"] > down[-1]["created"]
+            for s in samples
+            if event["resumed"] < s["s"] < d["seconds"]
         )
     if cfg["mode"] == "mq":
         assert 0 < event["kill"] < event["restart"] < d["seconds"]

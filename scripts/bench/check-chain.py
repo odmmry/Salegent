@@ -60,11 +60,7 @@ def match_timings(tmp):
     for seq, client, connect, header in traces:
         if seq in servlet and header is not None and connect is not None:
             rows.append((client, connect, header, servlet[seq]))
-    assert rows and len(rows) >= 0.95 * len(traces), (
-        len(rows),
-        len(servlet),
-        len(traces),
-    )
+    # Check the 95% coverage threshold in verify_chain after writing the raw evidence.
     rows.sort(reverse=True)
     slow = rows[: (len(rows) + 99) // 100]
     labels = ["clientMs", "connectMs", "upstreamHeaderMs", "tomcatMs"]
@@ -73,7 +69,7 @@ def match_timings(tmp):
         "matched": len(rows),
         "slowest": len(slow),
         "meanOfSlowestPercent": {
-            k: round(sum(r[i] for r in slow) / len(slow), 2)
+            k: round(sum(r[i] for r in slow) / len(slow), 2) if slow else None
             for i, k in enumerate(labels)
         },
     }
@@ -86,10 +82,12 @@ def run(args, tmp, stack):
     home = Path(os.environ.get("MYSQL_HOME") or cmd("brew", "--prefix", "mysql@8.4"))
     jar = "salegent-server/target/salegent-server-0.1.0.jar"
     previous = "da75e483b84e852754d05201e774c5985e4881f7"
-    if args.old or args.previous:
+    if args.old or args.previous or args.reference:
         revision = (
             previous if args.previous else "f50f36301a56187efea3520132245d6f0ef19ddc"
         )
+        if args.reference:
+            revision = "0e5b3aae852856c8e54dabd92dd615d3fadddccf"
         data = sp.check_output(["git", "archive", revision, "backend"])
         sp.run(["tar", "xf", "-", "-C", tmp], input=data, check=True)
     else:
@@ -288,7 +286,9 @@ def run(args, tmp, stack):
                 raise
 
         try:
-            group = group_lab.configure(startmember, member, until, seeds)
+            group = group_lab.configure(
+                startmember, member, until, seeds, fast=args.fast_election
+            )
         except Exception:
             for folder in members:
                 if (folder / "mysql.log").exists():
@@ -299,7 +299,9 @@ def run(args, tmp, stack):
                             log(line[:195])
             raise
         db = group[0]
-        route = stack.enter_context(group_lab.endpoint(sqlports, member))
+        route = stack.enter_context(
+            group_lab.endpoint(sqlports, member, fast=args.wait_writer)
+        )
         log("group online")
     until(lambda: sql("SELECT 1", False) == "1")
     if pair:
@@ -429,6 +431,7 @@ def run(args, tmp, stack):
             str(args.width),
             str(args.seconds),
             args.mode,
+            str(args.rate),
         ],
         "driver.log",
     )
@@ -451,6 +454,11 @@ def run(args, tmp, stack):
         t = now()
         if auto and t >= 20 and not fault:
             assert group_lab.writer(member) == 0
+            fault["fastElection"] = args.fast_election
+            fault["waitWriter"] = args.wait_writer
+            fault["memberExpelSeconds"] = int(
+                member(0, "SELECT @@GLOBAL.group_replication_member_expel_timeout")
+            )
             fault["beforeKillOrders"] = int(sql("SELECT COUNT(*) FROM sale_order"))
             fault["kill"] = now()
             db.kill()
@@ -468,6 +476,16 @@ def run(args, tmp, stack):
             replica_lab.promote(db, master, follower, fault, now)
             primary = tmp / "follower"
             log("switched", fault)
+        if args.mode == "pause" and t >= 60 and not fault:
+            fault["pause"] = now()
+            cmd("docker", "pause", mq)
+            fault["paused"] = now()
+            log("paused", fault)
+        if args.mode == "pause" and fault and "resumed" not in fault and t >= 95:
+            fault["resume"] = now()
+            cmd("docker", "unpause", mq)
+            fault["resumed"] = now()
+            log("resumed", fault)
         if args.mode in ("mq", "db") and t >= 20 and not fault:
             fault["kill"] = t
             if args.mode == "mq":
@@ -478,8 +496,7 @@ def run(args, tmp, stack):
                 db.wait()
             log("killed", args.mode, t)
         if (
-            not pair
-            and not auto
+            args.mode in ("mq", "db")
             and fault
             and "restart" not in fault
             and t >= 20 + (12 if args.mode == "mq" else 5)
@@ -617,6 +634,10 @@ def run(args, tmp, stack):
         )
     )
     state.update(mismatches=issues, receipts=len(receipts))
+    state["handledWithoutPublishConfirm"] = int(
+        sql("""SELECT COUNT(*) FROM expiry_outbox
+        JOIN sale_order USING(order_id) WHERE published_at IS NULL AND handled_at>=deadline+5""")
+    )
     delays = sorted(
         int(n)
         for n in sql(
@@ -625,6 +646,7 @@ def run(args, tmp, stack):
     )
     if delays:
         state.update(
+            lagHistogram=dict(collections.Counter(delays)),
             lagP99=delays[(len(delays) * 99 - 1) // 100],
             lagMax=max(delays),
             early=sum(x < 0 for x in delays),
@@ -640,6 +662,7 @@ def run(args, tmp, stack):
         for k in [
             "processed",
             "recovered",
+            "recovery_failed",
             "parked",
             "batch_fallback",
             "db_requeue",
@@ -668,7 +691,9 @@ def run(args, tmp, stack):
         samples=records,
         config={
             "old": args.old,
+            "reference": args.reference,
             "previous": args.previous,
+            "independentRecovery": not (args.reference or args.old or args.previous),
             "traceVersion": 1,
             "mode": args.mode,
             "pool": args.pool,
@@ -714,8 +739,27 @@ def run(args, tmp, stack):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["steady", "mq", "db", "switch", "auto"])
+    ap.add_argument("mode", choices=["steady", "mq", "db", "switch", "auto", "pause"])
+    ap.add_argument(
+        "--fast-election",
+        action="store_true",
+        help="Local lab only: no additional expel wait after suspicion",
+    )
+    ap.add_argument(
+        "--wait-writer",
+        action="store_true",
+        help="Coalesce and hold pending connection handshakes for up to 1.2s during elections",
+    )
     version = ap.add_mutually_exclusive_group()
+    version.add_argument(
+        "--reference", action="store_true", help="Build archived 0e5b3aa backend"
+    )
+    ap.add_argument(
+        "--rate",
+        type=int,
+        default=0,
+        help="Scheduled purchases/s, zero uses closed loop",
+    )
     version.add_argument("--old", action="store_true")
     version.add_argument(
         "--previous", action="store_true", help="Compare with da75e48 Java and Nginx"
@@ -728,6 +772,10 @@ if __name__ == "__main__":
     ap.add_argument("--pool", type=int, choices=range(3, 13), default=6)
     ap.add_argument("--threads", type=int, choices=range(8, 33), default=12)
     args = ap.parse_args()
+    if (args.fast_election or args.wait_writer) and args.mode != "auto":
+        ap.error("election options need auto")
+    if not 0 <= args.rate <= 1000 or (args.mode == "pause" and args.seconds < 120):
+        ap.error("invalid rate or duration")
     if not __debug__ or (args.mode != "steady" and args.seconds < 60):
         ap.error("invalid test")
     with (

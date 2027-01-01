@@ -81,7 +81,10 @@ export SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=4 SPRING_DATASOURCE_HIKARI_CONNE
 if [[ ${1:-} = --integration ]]; then
   export SALEGENT_DISPOSABLE_ORDER_DB=1
   scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am \
-    -Dtest=OrderIT,CartIT,PaymentIT,ExpiryLeaseIT,ExpiryBatchTest,ExpiryDeliveryTest,ExpiryBrokerTest,OrderClosureTest -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
+    -Dtest=OrderIT,CartIT,PaymentIT,ExpiryLeaseIT,ExpiryRecoveryTest,ExpiryBatchTest,ExpiryDeliveryTest,ExpiryBrokerTest,OrderClosureTest -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1 || {
+    grep -E '^\[ERROR\] (Tests run|.*(IT|Test)\.|.*java:\[)' "$tmp/tests.log" | head -n 20 >&2 || true
+    exit 1
+  }
   grep -h 'Tests run' "$tmp/backend/salegent-server/target/surefire-reports/"*.txt
   exit 0
 fi

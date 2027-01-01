@@ -121,7 +121,7 @@ public class OrderServiceImpl implements OrderService {
         row.setStatus("PENDING_PAYMENT");
         orders.insert(row);
         // 写入事件失败时下单、库存预占和购物车变更都会回滚。这里不连接消息服务器。
-        if (queueEnabled) expiry.enqueue(row.getOrderId());
+        if (queueEnabled) expiry.enqueueWithDeadline(row.getOrderId(), row.getDeadline());
         return view(row, lines);
     }
 

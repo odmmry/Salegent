@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,7 +52,7 @@ class ExpiryLeaseIT {
         for (String sku : skus) carts.add(owner, sku);
         var id = orders.confirm(owner, orders.preview(owner).proposalId()).orderId();
         jdbc.update("UPDATE sale_order SET deadline=? WHERE order_id=?", deadline, id);
-        events.enqueue(id);
+        events.enqueueWithDeadline(id, deadline);
         return id;
     }
 
@@ -213,7 +214,7 @@ class ExpiryLeaseIT {
     void firstAckLostAfterCommitThenWholeBatchRedeliveredPreservesOtherReservations() throws IOException {
         withCommittedOrders((owner, a, b) -> {
             // 两个 SKU 都另有真实预占，重复释放不会被 reserved >= quantity 掩盖。
-            String other = order(owner, Long.MAX_VALUE, A, B);
+            String other = order(owner, Long.MAX_VALUE - 5, A, B);
             assertReserved(2, 2);
             var lost = mock(Channel.class);
             var failure = new IOException("first ACK lost");
@@ -237,6 +238,120 @@ class ExpiryLeaseIT {
             assertOrders(true, a, b);
             assertOrders(false, other);
             assertReserved(1, 1);
+        });
+    }
+
+    @Test
+    void recoveryTakesOldestRegardlessOfPublicationButNeverEarlyOrDuringGrace() {
+        var user = new CustomerLoginDTO();
+        user.setUsername("recovery_order");
+        user.setPassword("lease-test-only");
+        long owner = customers.register(user).id();
+        int before = reserved();
+        jdbc.update("UPDATE inventory SET on_hand=reserved+10 WHERE sku_id=?", A);
+        String late = order(owner, 30), first = order(owner, 10), paid = order(owner, 20);
+        String verifying = order(owner, 40), future = order(owner, 4102444800L);
+        jdbc.update("UPDATE sale_order SET status='PAYMENT_VERIFYING' WHERE order_id=?", verifying);
+        jdbc.update("UPDATE sale_order SET status='PAID' WHERE order_id=?", paid);
+        // 模拟支付已经消耗一份库存，不允许补偿再减一份预占。
+        jdbc.update("UPDATE inventory SET on_hand=on_hand-1,reserved=reserved-1 WHERE sku_id=?", A);
+        jdbc.update("UPDATE expiry_outbox SET published_at=1 WHERE order_id IN (?,?)", paid, late);
+        // 模拟旧版本写入，索引时间为零，但真实截止日尚未到。
+        jdbc.update("UPDATE expiry_outbox SET recover_at=0 WHERE order_id=?", future);
+        String token = UUID.randomUUID().toString();
+        var inFlight = leases.acquire(8, token);
+        assertEquals(Set.of(first, verifying, future), inFlight.stream()
+                .map(com.salegent.entity.OrderRow::getOrderId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(List.of(first, paid), leases.acquireRecovery(2));
+        assertEquals(List.of(late, verifying), leases.acquireRecovery(4));
+        assertTrue(leases.acquireRecovery(4).isEmpty());
+        assertEquals(Set.of(first, late, paid, verifying),
+                processor.handleBatch(List.of(first, late, paid, verifying)));
+        assertEquals(before + 2, reserved());
+        assertEquals("PAID", jdbc.queryForObject("SELECT status FROM sale_order WHERE order_id=?", String.class, paid));
+        assertEquals("PAYMENT_VERIFYING", jdbc.queryForObject(
+                "SELECT status FROM sale_order WHERE order_id=?", String.class, verifying));
+        assertEquals(2, jdbc.queryForObject("""
+                SELECT COUNT(*) FROM expiry_outbox WHERE order_id IN (?,?) AND handled_at IS NOT NULL
+                AND published_at IS NULL AND claim=? AND attempts=1
+                """, Integer.class, first, verifying, token));
+        assertFalse(processor.handle(first));
+        // 如果发布确认随后真的到达，原令牌仍然有效。
+        assertEquals(3, leases.confirm(inFlight, token));
+        assertEquals(2, jdbc.queryForObject("""
+                SELECT COUNT(*) FROM expiry_outbox WHERE order_id IN (?,?)
+                AND handled_at IS NOT NULL AND published_at IS NOT NULL AND claim IS NULL
+                """, Integer.class, first, verifying));
+        // 未过宽限期的旧事件即使索引时间为零也不能领取。
+        jdbc.update("UPDATE sale_order SET deadline=UNIX_TIMESTAMP() WHERE order_id=?", future);
+        session.clearCache();
+        assertTrue(leases.acquireRecovery(4).isEmpty());
+        jdbc.update("UPDATE sale_order SET deadline=UNIX_TIMESTAMP()-5 WHERE order_id=?", future);
+        session.clearCache();
+        assertEquals(List.of(future), leases.acquireRecovery(4));
+    }
+
+    @Test
+    @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named = "SALEGENT_DISPOSABLE_ORDER_DB", matches = "1")
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    void independentConnectionsSkipLockedRowsAndRecoverAfterLeaseExpiry() throws IOException {
+        withCommittedOrders((owner, a, b) -> {
+            var tx = new TransactionTemplate(transactions);
+            tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+            var other = new TransactionTemplate(transactions);
+            other.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+            other.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+            tx.executeWithoutResult(status -> {
+                var locked = events.dueForRecovery(1);
+                assertEquals(1, locked.size());
+                String free = locked.contains(a) ? b : a;
+                other.executeWithoutResult(inner -> assertEquals(List.of(free), leases.acquireRecovery(2)));
+                assertEquals(1, events.leaseRecovery(locked));
+            });
+            assertTrue(leases.acquireRecovery(2).isEmpty());
+            // 一台领取后退出，另一台先收到 MQ，剩余一条租约到期后可重新接管。
+            assertTrue(processor.handle(a));
+            jdbc.update("UPDATE expiry_outbox SET recover_at=0 WHERE order_id IN (?,?)", a, b);
+            assertEquals(List.of(b), leases.acquireRecovery(2));
+            assertEquals(Set.of(b), processor.handleBatch(List.of(a, b)));
+            assertOrders(true, a, b);
+            assertReserved(0, 0);
+            assertTrue(leases.acquire(2, UUID.randomUUID().toString()).isEmpty());
+            assertEquals(2, jdbc.queryForObject("""
+                    SELECT COUNT(*) FROM expiry_outbox WHERE order_id IN (?,?) AND published_at IS NULL
+                    AND handled_at IS NOT NULL AND attempts=0 AND claim IS NULL
+                    """, Integer.class, a, b));
+        });
+    }
+
+    @Test
+    @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named = "SALEGENT_DISPOSABLE_ORDER_DB", matches = "1")
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    void failedRecoveryBatchIsolatesShortageAndRetriesOnlyAfterRepair() throws IOException {
+        withCommittedOrders((owner, a, b) -> {
+            jdbc.update("UPDATE inventory SET reserved=0 WHERE sku_id=?", B);
+            jdbc.update("UPDATE expiry_outbox SET published_at=1 WHERE order_id=?", b);
+            var recovery = new ExpiryRecovery(events, processor, leases, true, 8);
+            try {
+                recovery.reconcile();
+                assertOrders(true, a);
+                assertOrders(false, b);
+                assertReserved(0, 0);
+                assertEquals(1, jdbc.queryForObject("""
+                        SELECT COUNT(*) FROM expiry_outbox WHERE order_id=? AND handled_at IS NULL
+                        AND recover_at>UNIX_TIMESTAMP()+15 AND next_attempt=recover_at
+                        """, Integer.class, b));
+                jdbc.update("UPDATE inventory SET reserved=1 WHERE sku_id=?", B);
+                recovery.reconcile();
+                assertOrders(false, b);
+                assertReserved(0, 1);
+                jdbc.update("UPDATE expiry_outbox SET recover_at=0 WHERE order_id=?", b);
+                recovery.reconcile();
+                assertOrders(true, a, b);
+                assertReserved(0, 0);
+            } finally {
+                recovery.stop();
+            }
         });
     }
 

@@ -10,7 +10,7 @@ import uuid
 import replica_lab
 
 
-def flags(i, name, seeds):
+def flags(i, name, seeds, expel=1):
     return replica_lab.flags(i + 1) + [
         "--report-host=127.0.0.1",
         "--plugin-load-add=group_replication.so",
@@ -22,19 +22,20 @@ def flags(i, name, seeds):
         "--group-replication-group-seeds=" + ",".join(seeds),
         "--group-replication-ip-allowlist=127.0.0.1",
         "--group-replication-recovery-use-ssl=ON",
-        "--group-replication-member-expel-timeout=1",
+        f"--group-replication-member-expel-timeout={expel}",
         "--group-replication-unreachable-majority-timeout=10",
         "--group-replication-exit-state-action=OFFLINE_MODE",
         "--innodb-buffer-pool-size=128M",
     ]
 
 
-def configure(start, sql, until, seeds):
+def configure(start, sql, until, seeds, *, fast=False):
+    expel = 0 if fast else 1
     name = str(uuid.uuid4())
     secret = secrets.token_hex(15)
     processes = []
     for i in range(3):
-        processes.append(start(i, flags(i, name, seeds)))
+        processes.append(start(i, flags(i, name, seeds, expel)))
         until(lambda i=i: sql(i, "SELECT 1") == "1")
         sql(
             i,
@@ -71,6 +72,10 @@ def configure(start, sql, until, seeds):
         == "3"
         for i in range(3)
     )
+    assert all(
+        sql(i, "SELECT @@GLOBAL.group_replication_member_expel_timeout") == str(expel)
+        for i in range(3)
+    )
     assert writer(sql) == 0
     return processes
 
@@ -96,7 +101,7 @@ def writer(sql):
 
 
 @contextlib.contextmanager
-def endpoint(ports, sql):
+def endpoint(ports, sql, *, fast=False):
     """Loopback test adapter. Resolve the writer for new connections, forward opaque JDBC/TLS."""
     loop = asyncio.new_event_loop()
     thread = threading.Thread(target=loop.run_forever, daemon=True)
@@ -126,8 +131,14 @@ def endpoint(ports, sql):
         up = None
         jobs = []
         try:
+            # Let overlapping reconnects share fresh role probes during an election.
+            # Never cache a positive role or replay a transaction. Only pending TCP handshakes wait.
+            deadline = loop.time() + (1.2 if fast else 0)
             i = await resolve()
-            if i is None:
+            while fast and i is None and loop.time() < deadline and not client.at_eof():
+                await asyncio.sleep(0.05)
+                i = await resolve()
+            if i is None or client.at_eof():
                 return
             server, up = await asyncio.open_connection("127.0.0.1", ports[i])
             jobs = [
