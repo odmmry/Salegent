@@ -4,17 +4,18 @@
 
 [Agent 代码](agent/app) · [Java 商城](backend/salegent-server) · [交互界面](frontend/src/views/assistant) · [评测与复现](docs/evaluation/README.md) · [项目导航](docs/项目文件导航.md)
 
-## 五个可以跟着代码走的场景
+## 六个可以跟着代码走的场景
 
 | 用户怎么问 | 系统处理什么 | 代码和验证 |
 | --- | --- | --- |
+| “多花不超过 480 元就选接口多的。换成不足 480 呢？” | 模型逐项筛选、取交集并提交选择。程序复核决定性依据和差价。20 对合成留出题中，单次结构化决策通过数从 29/40 增至 39/40，总 Token 增加 84.8%。 | [四组对照与 481 元反例](docs/agent/72-双商品决策与独立复测.md) · [判分与回放](evaluation/decision) |
 | “顺序别换，哪款更便宜？如果只看内存呢？” | 展示位置与首选 SKU 分开记录，按最终卡片复算差额。出现矛盾就撤回该建议。 | [比较实现](agent/app/response/comparison.py) · [两轮模型对照与失败样本](docs/agent/71-商品比较与顺序对照.md) |
 | “一万元以内的台式机，三个不同品牌，内存越大越靠前，同内存选便宜的。” | 先取各品牌最佳配置，找回原候选池漏掉的 4499 元机型。另在十万条合成 SKU 中验证，明确排序的目录请求从 94 次降至 1 次。 | [漏选复现](docs/agent/68-明确排序与跨页选品.md) · [分组排序与实测](docs/agent/69-商城端排序与加购版本校验.md) |
 | “预算 8000，推荐两款。第二款有货吗？我还是要第一款。” | 推荐顺序与单独查看的商品分别保存。“第一款”绑定已展示的 SKU。同价改配会拦截旧卡，重新核对时显示配置差异，顾客再次确认后才加购。 | [购买预览](agent/app/tools/purchase.py) · [指代验收](docs/evaluation/44-多轮咨询与商品指代验收.md) |
 | “上次的电脑发货了吗？还能退吗？有过退款吗？” | 确认本人订单后并查三项。两项失败时可先补查物流，插话或重启后再查剩余项。 | [任务执行与恢复](agent/app/runtime/parallel.py) · [故障验证](scripts/checks/check_read_batch.py) · [模型对照与失败样本](docs/agent/70-Agent纠错与任务恢复.md) |
 | “为什么扣了两次款？” | 比对商城支付记录与模拟网关独立账本，区分重复通知和两笔成功交易。信息不足时展示核查入口，顾客确认后由商城建单。 | [核账服务](backend/salegent-server/src/main/java/com/salegent/service/impl/PaymentInquiryServiceImpl.java) · [工单流程](docs/commerce/31-重复扣款调查与人工核查.md) |
 
-**不配置模型也能复现。** 安装下方 Agent 依赖后运行 `agent/.venv/bin/python evaluation/comparison/experiment.py`，从存档复算 48 份回答。再执行 `agent/.venv/bin/python evaluation/comparison/stress.py`，检查交换顺序、价格变化或错选商品时，推荐是否仍有依据。
+**不配置模型也能复现。** 安装下方 Agent 依赖后用 `agent/.venv/bin/python evaluation/decision/results.py` 重算四组决策结果。运行 `agent/.venv/bin/python evaluation/comparison/experiment.py`，从存档复算 48 份回答。再执行 `agent/.venv/bin/python evaluation/comparison/stress.py`，检查交换顺序、价格变化或错选商品时，推荐是否仍有依据。
 
 ## 系统结构
 

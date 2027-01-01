@@ -4,6 +4,7 @@ from app.infrastructure import observability as obs
 from app.response.comparison import advice, difference, legacy_price, within_limits
 from app.response.product_facts import focus_fields, product_lines
 from app.response.validator import risky
+from app.shopping.pair import verify_pair
 
 
 def product_facts(cards, args, context, inspecting, *, bindings=None, metadata=None):
@@ -13,6 +14,10 @@ def product_facts(cards, args, context, inspecting, *, bindings=None, metadata=N
 def render_products(cards, args, context, inspecting, *, bindings=None, metadata=None, app_gap=None):
     """模型选择机型和比较维度，所有显示的数值均从入选配置回填。"""
     focus = focus_fields(cards, args, metadata)
+    verdict = verify_pair(cards, args, metadata)
+    if verdict:
+        focus = list(dict.fromkeys([*verdict.fields, *focus]))
+        args = args.model_copy(update={"focus": focus})
     if len(cards) == 2:
         key = args.comparison.field if args.comparison else (
             "price" if legacy_price(args.explanation) is not None else None
@@ -31,7 +36,12 @@ def render_products(cards, args, context, inspecting, *, bindings=None, metadata
     differences = {}
     if len(cards) == 2:
         differences = {key: d for key in focus if (d := difference(cards, key, metadata)) is not None}
-        note, outcome, recommended = advice(cards, args, differences, note)
+        if verdict:
+            note, outcome, recommended = verdict.note, verdict.status, verdict.sku
+        elif args.no_match:
+            note, outcome = "暂未选出符合全部条件的配置。", "unverified"
+        else:
+            note, outcome, recommended = advice(cards, args, differences, note)
         if recommended:
             item = next(c for c in cards if c["sku"] == recommended)
             if app_gap or not within_limits(item, context, metadata):
@@ -41,7 +51,7 @@ def render_products(cards, args, context, inspecting, *, bindings=None, metadata
     lines = [note] if note else []
     if not cards:
         lines.append("这次没选到符合要求的配置，可以调整筛选条件。")
-    elif not note and not inspecting and context.budget is not None:
+    elif not note and not inspecting and context.budget is not None and not args.unknown:
         lines.append(f"按 {context.budget:,} 元预算筛选，以下 {len(cards)} 款可供选择。")
     lines.extend(fact_rows)
     lines.extend(d.describe() for d in differences.values())

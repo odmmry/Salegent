@@ -14,6 +14,7 @@ from app.session.context import ChatContext
 from app.shopping import candidates, criteria, store_ranking
 from app.shopping.attributes import ProductAttributes, SchemaRequest
 from app.shopping.filters import options, priority_order
+from app.shopping.pair import PAIR_GUIDE, pair_facts
 from app.shopping.schemas import (
     Needs,
     Page,
@@ -36,6 +37,7 @@ class Shopping:
         self.client, self.signed_in, self.page = client, signed_in, page
         self.recent = recent
         self.question = ""
+        self.pair_lock = None
         self.partial_catalog = False
         self.unavailable_item = None
         self.purchase_failed = False
@@ -83,14 +85,24 @@ class Shopping:
 
     def checking_only(self):
         """核价和询库存不代表购买意愿。只约束这一轮能否展示确认卡，不替模型选择商品。"""
-        remaining, negated = re.subn(
-            r"(?:别|先不|不要|不用|暂不|不想|还不|不)(?:帮我|给我|急着)?(?:买|购买|下单|加购|加入购物车)",
-            "",
+        # 只看最后一次明确撤销之后的指令。“之前想买，现在不买了”不能被前半句重新授权。
+        veto = list(re.finditer(
+            r"(?:别|先不|不要|不用|暂时不|暂不|不想|还不|不)(?:再|帮我|给我|急着|打算)?"
+            r"(?:买|购买|下单|加购|加入购物车|结算|生成确认卡|给我预览)",
             self.question,
-        )
-        if re.search(r"买|加购|购物车|下单|预览|结算|就要|就选", remaining):
+        ))
+        if veto:
+            later = self.question[veto[-1].end():]
+            # “不买第二款，就买第一款”是新选择。“怎么买更划算”只是咨询。
+            return not re.search(
+                r"(?:就|要|决定|帮我|给我|改为|改成|现在|还是|直接|请)(?:购买|买|加购|下单|加入购物车)"
+                r"|(?:^|[，,。；;])\s*(?:买|加购|就要|就选)(?:第|这|那|刚才|原来)"
+                r"|(?:给我|请|我要|生成|展示|看一下|看看)[^，,。；;]{0,14}(?:加购预览|确认卡|购买预览)",
+                later,
+            )
+        if re.search(r"买|加购|购物车|下单|预览|结算|就要|就选", self.question):
             return False
-        return bool(negated or re.search(r"库存|有货|现货|余量|售价|价格|查价|多少钱|商品卡", remaining))
+        return bool(re.search(r"库存|有货|现货|余量|售价|价格|查价|多少钱|商品卡", self.question))
 
     def has_purchase_target(self):
         """预览只引用用户真正看到的卡片或详情页，不能把搜索中的临时候选当作用户选择。"""
@@ -496,6 +508,9 @@ class Shopping:
                 result["display"]["choose_one_per_group"] = list(groups.values())
         if self.search.limit > 1:
             result["display"]["focus_options"] = self.focus_options(self.candidates.values())
+            if not self.ranking and len(self.candidates) == 2:
+                result["display"].update(pair_facts(list(self.candidates.values())))
+                result["display"]["if_comparing"] = "仅当用户让你比较两款并选出结论时：" + PAIR_GUIDE
         if hint := self.pending_display():
             result["next_step"] = hint
         if self.recent:

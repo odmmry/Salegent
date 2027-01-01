@@ -20,7 +20,6 @@ from app.model.client import tool_options
 from app.runtime.tool_result import Stop
 from app.shopping.schemas import Search, Selection
 from app.tools.catalog import Shopping
-from app.tools.registry import shopping_tools
 from evaluation.comparison.cases import DEV, FIELDS, HOLDOUT
 
 PROMPT = """你是数码导购，只能依据当前目录。用户已选两款，按输入顺序在 show_products.skus 中保留这两款。
@@ -85,7 +84,8 @@ def requests(split):
 
 
 def schema(first=False):
-    spec = shopping_tools(Shopping(None, False, None, []))["show_products"].schema("show_products")
+    # 冻结当时的工具定义，避免后续新增可选参数导致首轮和复测无法离线复算。
+    spec = json.loads(Path(__file__).with_name("show_products_v1.json").read_text())
     if first:
         # 完整保留首轮部署时工具的顺序说明，仅用于复算首轮。
         spec["function"]["parameters"]["properties"]["skus"]["description"] = "从最推荐到次选排列，第一项为首选"

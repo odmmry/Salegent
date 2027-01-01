@@ -57,7 +57,7 @@ class ChatContext(OrderContext):
                 text = "展示了加购预览，未执行交易。"
             else:
                 # 比较结论和差价也属于本轮报价，不能在下一轮当成当前关系。
-                text = "\n".join(line for line in text.splitlines() if "价格与上次展示的 " not in line and not line.startswith(
+                text = "\n".join(line for line in text.splitlines() if "价格与上次展示的 " not in line and "差价 " not in line and not line.startswith(
                     ("第一款贵 ", "第二款贵 ", "两款价格相同。", "如果优先考虑省钱，", "如果优先考虑较高的价格，")
                 ))
                 for fact in result.get("fact_refs", ()):

@@ -6,6 +6,7 @@ from app.response.product_facts import FIELDS
 from app.runtime.loop import Feedback, Stop
 from app.shopping.attributes import SchemaRequest
 from app.shopping.schemas import Selection
+from app.shopping.pair import pair_facts, rule_key, verify_pair
 from app.shopping.shortlist import group_key
 
 
@@ -119,12 +120,29 @@ async def select(shop, args: Selection):
             focus_options=allowed,
             guidance="沿用已选 SKU，focus 仅用 focus_options 内的字段或省略。不可猜测缺失参数。",
         )
+    if args.plan or args.no_match:
+        if len(selected) != 2 or (args.no_match and (args.comparison or args.unknown)):
+            return selection_issue(shop, "decision", guidance="只能比较两款。未达标、缺资料、推荐三种结论互斥。")
+        if args.plan:
+            keys = [x.field for x in (*args.plan.limits, *args.plan.priorities)]
+            if any(key not in allowed for key in keys):
+                return selection_issue(shop, "rule", focus_options=allowed, guidance="条件仅使用目录内数值字段。")
     if args.comparison:
         choice = args.comparison
         if len(selected) != 2 or choice.sku not in {card["sku"] for card in selected} or choice.field not in allowed:
             return selection_issue(
                 shop, "comparison", focus_options=allowed,
                 guidance="只能比较两款已展示的 SKU，依据限已知数值字段。缺资料请移除 comparison 并标明 unknown。",
+            )
+    if shop.pair_lock is not None and rule_key(args) != shop.pair_lock:
+        return selection_issue(shop, "plan_changed", guidance="复核时不能删改约束或更换商品。")
+    if args.plan:
+        verdict = verify_pair(selected, args, shop.attributes.schemas)
+        if verdict.status == "conflict":
+            shop.pair_lock = rule_key(args)
+            return selection_issue(
+                shop, "plan_conflict", **pair_facts(selected),
+                guidance=verdict.note + "保留原序与条件，重新逐项计算 matched、eligible_skus、premium_ok 和最终选择。"
             )
     shop.cards = selected
     if shop.cards and not shop.search.inspect_only and (shop.ranking or shop.context.requirements.get("filters")):

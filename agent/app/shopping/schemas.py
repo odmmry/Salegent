@@ -162,7 +162,35 @@ class Comparison(Preference):
     sku: str = Field(min_length=1, max_length=128, description="有证据支持、在两款展示商品中的首选 SKU")
 
 
+class Cutoff(Arguments):
+    op: Literal["lt", "lte", "gt", "gte", "eq"]
+    value: float = Field(ge=0, le=1_000_000, allow_inf_nan=False)
+
+
+class Limit(Cutoff):
+    field: Code
+    matched: list[str] | None = Field(None, max_length=2,
+        description="单看本条件，逐个比较数值，列出符合本条的全部 SKU。不是最终交集。")
+
+
+class PairPlan(Arguments):
+    limits: list[Limit] = Field(default_factory=list, max_length=4,
+        description="两款各自必须满足的数值门槛。按目录单位换算。仅硬性条件，价差不放这里。")
+    priorities: list[Preference] = Field(default_factory=list, max_length=4,
+        description="合格后按优先级排序，前一项相等才看下一项。即使超出允许价差也先填原本看重的属性。")
+    extra_yuan: Cutoff | None = Field(None,
+        description="仅在愿为更优属性多付有限差价、超出则选低价时填写。比较较贵款减便宜款的差额，严格小于 lt，含上限 lte。")
+
+    eligible_skus: list[str] | None = Field(None, max_length=2,
+        description="逐款检查所有硬门槛，写全合格 SKU。每项都要满足。没有门槛则两款均合格；都不合格为 [] 并填 no_match=true。")
+    premium_ok: bool | None = Field(None,
+        description="仅有价差上限时填。差价小于上限=true，大于=false，相等时 lt=false、lte=true。false 时选价格低者，依据 price min。")
+
+
 class Selection(Arguments):
+    plan: PairPlan | None = Field(None,
+        description="只在比较两款且用户要选出结论时，先拆分硬限制、偏好和允许价差，再用 comparison 独立提交你的判断。没有可核实依据时仅填 unknown。")
+    no_match: bool = Field(False, description="已确认两款都不符合硬要求时为 true，缺资料请用 unknown。")
     comparison: Comparison | None = Field(
         None,
         description="比较两款时提交推荐 SKU、决定取舍的数值字段 field 及方向 direction（min 越小越好，max 越大越好）。只用可比较的 price 或品类属性。平局、依据不足或只展示时省略。",
