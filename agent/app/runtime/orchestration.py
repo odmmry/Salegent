@@ -1,5 +1,6 @@
 """按会话编排导购、知识咨询和查单，衔接工具执行与最终答复。"""
 
+import asyncio
 import re
 from dataclasses import asdict
 from datetime import datetime, timedelta
@@ -12,8 +13,9 @@ from app.response.validator import rationale, unverified_compatibility
 from app.runtime import parallel as read_batch
 from app.runtime.loop import Feedback, Stop, run_readonly
 from app.session.context import ChatContext, OrderContext
-from app.shopping import filters, reselection
+from app.shopping import filters, reselection, recompare
 from app.shopping.schemas import Service
+from app.shopping.display_protocol import guidance
 from app.skills.registry import TurnSkills
 from app.tools.catalog import Shopping
 from app.tools.orders import SHOP_ZONE, OrderTools
@@ -86,6 +88,7 @@ async def run_agent_turn(
         )
     )
     previous = context.order_id
+    order_pending = context.pending
     if shopping:
         if shopping.page and shopping.page.order_id:
             previous = str(shopping.page.order_id)
@@ -445,7 +448,20 @@ async def run_agent_turn(
         actions=actions,
     )
     prompt += hint
-    if shopping and (refs := shopping.references()):
+    pair = None
+    if shopping and not order_pending and not previous and "show_products" in tools and recompare.same_pair(shopping):
+        # 预取也在本轮时限内，不给模型额外预算。
+        try:
+            async with asyncio.timeout(max(0, deadline - monotonic())):
+                pair = await recompare.refresh_pair(shopping)
+        except TimeoutError:
+            return dict(answer="暂时无法核实两款商品，请稍后重试。", stop_reason="timeout",
+                        tools=["catalog"], model_calls=0, products=[], action=None)
+    if pair:
+        tools = {"show_products": tools["show_products"]}
+        prompt = recompare.INSTRUCTIONS + guidance(shopping)
+        question = f"当轮商品快照：{pair}\n用户消息：{question}"
+    elif shopping and (refs := shopping.references()):
         question = f"会话数据（历史不代表现状）：{refs}\n用户消息：{question}"
 
     def validate_text(text, feedback):
@@ -473,13 +489,15 @@ async def run_agent_turn(
         complete,
         render,
         seconds=max(0, deadline - monotonic()),
-        skills=TurnSkills(shopping.signed_in) if shopping and not shopping.confirmed_search else None,
+        skills=TurnSkills(shopping.signed_in) if shopping and not shopping.confirmed_search and not pair else None,
         history=context.history if shopping else (),
         check_text=validate_text if shopping else None,
         combine_calls=combine_calls if shopping and shopping.signed_in else None,
         repair_actions=shopping.display_actions if shopping else None,
         pending_output=shopping.pending_display if shopping else None,
     )
+    if pair:
+        result["tools"].insert(0, "catalog")
     if shopping:
         if recovered := await consultation.recover():
             result.update(answer=recovered.answer, stop_reason=recovered.reason)

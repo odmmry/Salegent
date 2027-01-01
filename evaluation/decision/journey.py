@@ -277,6 +277,8 @@ async def turn(case, *, client=None, replay=None):
     ):
         async with httpx.AsyncClient(base_url="https://synthetic.invalid", transport=transport) as http:
             shop = Shopping(http, False, None, list(ctx.recent))
+            shop.refresh_existing_pair = False
+            shop.compact_display = False  # 旧的请求指纹对应完整协议
             orders = OrderTools(None, transport=transport)
             data = await run_agent_turn(
                 case.question, orders, complete, context=ctx, shopping=shop, seconds=65

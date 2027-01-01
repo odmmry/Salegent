@@ -51,14 +51,17 @@ class Tool:
     # 仅供服务端校验原话。不能从拼接页面、摘要和会话数据后的模型消息反推用户请求。
     validation_context: dict | None = field(default=None, repr=False)
 
+    schema_view: Callable[[dict], dict] | None = None
+
     async def invoke(self, args: Arguments) -> ToolResult:
         return ToolResult.from_output(await self.execute(args))
 
     def schema(self, name):
-        return {"type": "function", "function": {
+        spec = {"type": "function", "function": {
             "name": name, "description": self.description,
             "parameters": compact_schema(self.args.model_json_schema()),
         }}
+        return self.schema_view(spec) if self.schema_view else spec
 
 
 async def run_readonly(question, prompt, tools: dict[str, Tool], complete, render,

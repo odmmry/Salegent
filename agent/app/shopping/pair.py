@@ -162,3 +162,19 @@ def rule_key(args):
         tuple((p.field, p.direction) for p in plan.priorities),
         (plan.extra_yuan.op, plan.extra_yuan.value) if plan.extra_yuan else None,
     )
+
+
+def price_checks(cards, plan):
+    """仅在模型提交的价格合格清单冲突时，反馈当前数值关系。不给推荐对象。"""
+    rows = []
+    for rule in plan.limits:
+        if rule.field != "price" or rule.matched is None:
+            continue
+        prices = {c["sku"]: Decimal(str(c["yuan"])) for c in cards}
+        if sorted(s for s, p in prices.items() if passes(p, rule)) == sorted(rule.matched):
+            continue
+        bound = Decimal(str(rule.value))
+        for sku, p in prices.items():
+            relation = "<" if p < bound else ">" if p > bound else "="
+            rows.append(dict(sku=sku, condition=rule.op, yuan=f"{p} {relation} {bound}"))
+    return {"price_checks": rows} if rows else {}

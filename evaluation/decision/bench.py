@@ -76,6 +76,7 @@ def cases(split, initial=False):
 
 def spec(arm, initial=False, reviewed=False):
     shop = setup_shop({})
+    shop.compact_display = False  # 恢复本实验使用的完整工具定义
     tool = (
         json.loads((HERE / "plan_initial.json").read_text())
         if initial or arm == "direct"

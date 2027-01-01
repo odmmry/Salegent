@@ -6,7 +6,7 @@ from app.response.product_facts import FIELDS
 from app.runtime.loop import Feedback, Stop
 from app.shopping.attributes import SchemaRequest
 from app.shopping.schemas import Selection
-from app.shopping.pair import pair_facts, rule_key, verify_pair
+from app.shopping.pair import pair_facts, price_checks, rule_key, verify_pair
 from app.shopping.shortlist import group_key
 
 
@@ -75,6 +75,8 @@ def selection_issue(shop, cause, **facts):
 async def select(shop, args: Selection):
     if not shop.candidates or any(s not in shop.candidates for s in args.skus):
         return selection_issue(shop, "sku", available=list(shop.candidates))
+    if shop.pair_order and tuple(args.skus) != shop.pair_order:
+        return selection_issue(shop, "order", order=shop.pair_order, guidance="原序完整展示两款，选择另填 comparison。")
     if shop.ranking and args.skus != list(shop.candidates):
         return selection_issue(
             shop, "ranking", ranked_skus=list(shop.candidates),
@@ -142,6 +144,7 @@ async def select(shop, args: Selection):
             shop.pair_lock = rule_key(args)
             return selection_issue(
                 shop, "plan_conflict", **pair_facts(selected),
+                **(price_checks(selected, args.plan) if shop.pair_order else {}),
                 guidance=verdict.note + "保留原序与条件，重新逐项计算 matched、eligible_skus、premium_ok 和最终选择。"
             )
     shop.cards = selected

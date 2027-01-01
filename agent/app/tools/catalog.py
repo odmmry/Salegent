@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import re
 
 import httpx
@@ -14,7 +15,8 @@ from app.session.context import ChatContext
 from app.shopping import candidates, criteria, store_ranking
 from app.shopping.attributes import ProductAttributes, SchemaRequest
 from app.shopping.filters import options, priority_order
-from app.shopping.pair import PAIR_GUIDE, pair_facts
+from app.shopping.display_protocol import guidance
+from app.shopping.pair import pair_facts
 from app.shopping.schemas import (
     Needs,
     Page,
@@ -37,7 +39,10 @@ class Shopping:
         self.client, self.signed_in, self.page = client, signed_in, page
         self.recent = recent
         self.question = ""
+        self.pair_order = None
         self.pair_lock = None
+        self.compact_display = os.getenv("SALEGENT_COMPACT_DISPLAY", "true") == "true"
+        self.refresh_existing_pair = True
         self.partial_catalog = False
         self.unavailable_item = None
         self.purchase_failed = False
@@ -510,7 +515,7 @@ class Shopping:
             result["display"]["focus_options"] = self.focus_options(self.candidates.values())
             if not self.ranking and len(self.candidates) == 2:
                 result["display"].update(pair_facts(list(self.candidates.values())))
-                result["display"]["if_comparing"] = "仅当用户让你比较两款并选出结论时：" + PAIR_GUIDE
+                result["display"]["if_comparing"] = "仅当用户让你比较两款并选出结论时：" + guidance(self)
         if hint := self.pending_display():
             result["next_step"] = hint
         if self.recent:

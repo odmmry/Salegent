@@ -10,6 +10,7 @@ from pydantic import Field
 from app.rag.guide_groups import GroupedConsultation
 from app.runtime import parallel as read_batch
 from app.runtime.loop import Arguments, Stop, Tool
+from app.shopping.display_protocol import model_view
 from app.shopping.attributes import SchemaRequest
 from app.shopping.schemas import Needs, Purchase, Search, Selection, Service
 from app.shopping.software import Inquiry
@@ -67,6 +68,7 @@ def shopping_tools(shop) -> dict[str, Tool]:
             Selection,
             "只选 catalog 返回的 SKU。用 focus 列事实字段，unknown 标明缺少的依据。比较两款时用 comparison，依据缺失时只填 unknown，不得从容量推断续航、从配置推断实测性能。无匹配选空数组。",
             shop.select,
+            schema_view=lambda spec: model_view(shop, spec),
             repair_args=True,
             available=lambda: bool(shop.candidates),
         ),
