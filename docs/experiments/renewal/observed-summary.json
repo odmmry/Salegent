@@ -1,0 +1,55 @@
+{
+  "customer": {
+    "completion_tokens": 564,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_tokens": 2298,
+    "requests": 8,
+    "reused": 8,
+    "total_tokens": 2862
+  },
+  "observed": {
+    "completion_tokens": 2026,
+    "decisions": 14,
+    "pairs": 7,
+    "prompt_cache_hit_tokens": 150528,
+    "prompt_tokens": 189918,
+    "requests": 34,
+    "reused": 9,
+    "right": 14,
+    "scores": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "total_tokens": 191944
+  }
+}

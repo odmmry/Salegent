@@ -77,6 +77,11 @@ async def run_agent_turn(
     if shopping:
         shopping.context = context
         shopping.question = question
+        if shopping.revise_plans and getattr(context, "pending_plan", None):
+            from app.tools.memory import refuses_read
+
+            if refuses_read(question) or re.search("算了|不用了|换个话题|取消|收回|撤回|重新开始|先不选",question):
+                context.pending_plan = {}
         if shopping.separate_tasks and getattr(context, "recipients", None):
             from app.tools.memory import withdraws_permission
 

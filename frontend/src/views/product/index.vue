@@ -98,7 +98,7 @@ function browse(saved = false) {
     </nav>
   </header>
   <ShoppingAssistant ref="assistant" @login="accountPanel?.open()" @product="viewSku"
-    @cart="cartPanel?.open()" @orders="cartPanel?.open(true, true)" />
+    @cart="cartPanel?.open()" @orders="cartPanel?.open(true, true)" @recover="cartPanel?.open(true, false, true)" />
   <main>
     <div class="update-banner" role="status" v-if="message">
       {{ message }} <button @click="message = ''">知道了</button>

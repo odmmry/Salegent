@@ -4,14 +4,16 @@ import { ref, onUnmounted } from 'vue'
 import { preview, confirmOrder, type Order } from '../../api/orders'
 import { RequestError } from '../../utils/request'
 import { money } from '../../utils/product'
+import { useCheckout } from '../../stores/checkout'
 import { useCart } from '../../stores/cart'
 import { useAccount } from '../../stores/account'
 
 const props = defineProps<{disabled:boolean; expired?:boolean}>()
-const emit = defineEmits(['orders','alternatives','working'])
+const emit = defineEmits(['orders','recover','alternatives','working'])
 const account = useAccount()
 const owner = account.customer?.id
 const cart = useCart()
+const checkout = useCheckout()
 const order = ref<Order>()
 const previousTotal = ref<number>()
 const state = ref<'start'|'review'|'unknown'|'changed'|'done'>('start')
@@ -54,6 +56,11 @@ async function execute(){
     <template v-if="state==='done'">
       订单尾号 {{order?.orderId?.slice(-8)}} · {{order?.status==='PENDING_PAYMENT'?'待付款':'已获取订单记录'}}
       <button @click="emit('orders')">查看订单与收银台</button>
+    </template>
+    <template v-else-if="checkout.pendingId && !busy">
+      <strong>上次下单结果待核对</strong>
+      <p>先查看原确认单，避免重复下单。核对不会自动提交或付款。</p>
+      <button :disabled="disabled" @click="emit('recover')">核对上次下单结果</button>
     </template>
     <template v-else-if="expired">旧确认已失效，请重新核对购物车。</template>
     <template v-else>

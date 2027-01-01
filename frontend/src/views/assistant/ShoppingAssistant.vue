@@ -46,7 +46,7 @@ type Message = { text: string; mine?: boolean; products?: Card[]; ranking?: Rank
   note?: string
   expired?: boolean
 }
-const emit = defineEmits(['login','cart','orders','product'])
+const emit = defineEmits(['login','cart','orders','recover','product'])
 const account = useAccount()
 const shop = useCatalog()
 const cart = useCart()
@@ -367,7 +367,7 @@ function navigate(action: string) {
   if (action === 'login') emit('login')
   else {
     close()
-    emit(action === 'cart' ? 'cart' : 'orders')
+    emit(action === 'cart' ? 'cart' : action === 'recover' ? 'recover' : 'orders')
   }
 }
 
@@ -605,14 +605,14 @@ async function send(value = question.value, transition?:Transition, resumeId?:st
           <div v-else class="result" role="status">
             {{ msg.status === 'cancelled' ? '已取消，未加入购物车' : msg.note }}
             <ChatCheckout v-if="msg.status==='added' && !msg.expired" :disabled="pending" @working="checkingOut=$event"
-              @orders="navigate('orders')" @alternatives="send('按原需求帮我重新推荐一款有货的其他机型')"/>
+              @orders="navigate('orders')" @recover="navigate('recover')" @alternatives="send('按原需求帮我重新推荐一款有货的其他机型')"/>
             <button v-if="msg.recheck && !msg.expired" class="link" :disabled="pending || cart.busy || recording || checkingOut"
               @click="send('重新核对这款商品的配置和价格',{refresh_preview:msg.products[0].sku})">重新核对这款 <Icon name="next"/></button>
             <button v-else-if="msg.status !== 'cancelled'" class="link" @click="navigate('cart')">查看购物车 <Icon name="next"/></button>
           </div>
         </template>
         <ChatCheckout v-else-if="msg.action==='checkout'" :disabled="pending" :expired="msg.expired" @working="checkingOut=$event"
-          @orders="navigate('orders')" @alternatives="send('按原需求帮我重新推荐一款有货的其他机型')"/>
+          @orders="navigate('orders')" @recover="navigate('recover')" @alternatives="send('按原需求帮我重新推荐一款有货的其他机型')"/>
         <CancelOrderCard v-else-if="msg.cancelTarget" :key="msg.cancelTarget" :target="msg.cancelTarget"
           :disabled="pending" :expired="msg.expired" @orders="navigate('orders')"/>
         <PaymentReviewCard v-else-if="msg.paymentReview" :key="msg.paymentReview.orderId" :review="msg.paymentReview"

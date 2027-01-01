@@ -214,6 +214,9 @@ def build_tools(*, question, context, shopping, supplied_ids, refresh, actions: 
                                           validation_context={"user_message": question})
         tools.update(shopping.tools)
         hint += group_choice.install(shopping, tools)
+        from app.tools import alternatives
+
+        hint += alternatives.install(shopping, tools)
         consultation = GroupedConsultation(question, context.history, previous=context.guide)
         context.guide = consultation.scope
         tools["search_guide"] = consultation.tool()

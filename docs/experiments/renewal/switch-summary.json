@@ -1,0 +1,100 @@
+{
+  "branches": {
+    "completion_tokens": 2796,
+    "decisions": 15,
+    "pairs": 1,
+    "prompt_cache_hit_tokens": 140928,
+    "prompt_tokens": 179574,
+    "requests": 33,
+    "reused": 0,
+    "right": 6,
+    "scores": [
+      [
+        true,
+        true
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "total_tokens": 182370
+  },
+  "control": {
+    "completion_tokens": 7937,
+    "decisions": 0,
+    "pairs": 0,
+    "prompt_cache_hit_tokens": 516096,
+    "prompt_tokens": 559977,
+    "requests": 64,
+    "reused": 0,
+    "right": 1,
+    "scores": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "total_tokens": 567914
+  },
+  "customer": {
+    "completion_tokens": 564,
+    "prompt_cache_hit_tokens": 1024,
+    "prompt_tokens": 2298,
+    "requests": 8,
+    "reused": 0,
+    "total_tokens": 2862
+  }
+}

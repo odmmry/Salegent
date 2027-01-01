@@ -52,6 +52,17 @@ public class OrderController {
         return Result.success(orders.confirm(owner.id(), id.toString()));
     }
 
+    @GetMapping("/proposals/{id}")
+    public Result<OrderVO> lookup(@ModelAttribute(value="owner", binding=false) CustomerVO owner, @PathVariable UUID id) {
+        return Result.success(orders.lookup(owner.id(), id.toString()));
+    }
+
+    @DeleteMapping("/proposals/{id}")
+    public Result<Void> discard(@ModelAttribute(value="owner", binding=false) CustomerVO owner, @PathVariable UUID id) {
+        orders.discard(owner.id(), id.toString());
+        return Result.success(null);
+    }
+
     @GetMapping
     public Result<List<OrderVO>> history(@ModelAttribute(value="owner", binding=false) CustomerVO owner) {
         return Result.success(orders.history(owner.id()));

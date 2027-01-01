@@ -4,11 +4,12 @@ const ask = useAssistant()
 import { ref, nextTick, watch } from 'vue'
 import { useCart } from '../../stores/cart'
 import { useAccount } from '../../stores/account'
+import { useCheckout } from '../../stores/checkout'
 import { money } from '../../utils/product'
 
 import OrderPanel from './OrderPanel.vue'
 
-const mode = ref<'cart' | 'checkout' | 'orders'>('cart')
+const mode = ref<'cart' | 'checkout' | 'orders' | 'recover'>('cart')
 function back() {
   mode.value = 'cart'
   cart.run()
@@ -17,18 +18,26 @@ function back() {
 const emit = defineEmits(['login'])
 const account = useAccount()
 const cart = useCart()
+const checkout = useCheckout()
 const visible = ref(false)
 const dialog = ref<HTMLDialogElement>()
 
-async function open(refresh = true, history = false) {
+async function open(refresh = true, history = false, recover = false) {
   if (!account.customer) return emit('login')
-  mode.value = history ? 'orders' : 'cart'
+  mode.value = recover ? 'recover' : history ? 'orders' : 'cart'
   visible.value = true
   if (refresh) cart.run()
   await nextTick()
   dialog.value?.showModal()
 }
-watch(() => account.customer?.id, () => dialog.value?.close())
+watch(() => account.customer?.id, async id => {
+  dialog.value?.close()
+  visible.value = false
+  if (id && checkout.pendingId) {
+    await nextTick()
+    if (id === account.customer?.id && checkout.pendingId) await open(true, false, true)
+  }
+}, { immediate: true })
 defineExpose({open})
 </script>
 
@@ -47,8 +56,9 @@ defineExpose({open})
           <button v-if="mode === 'cart'" :disabled="cart.busy" @click="cart.run()">刷新</button>
           <button aria-label="关闭购物车" class="dismiss" @click="dialog?.close()">×</button>
         </div>
-        <OrderPanel v-if="mode !== 'cart'" :checkout="mode === 'checkout'" @back="back" />
+        <OrderPanel v-if="mode !== 'cart'" :key="account.customer?.id" :mode="mode" @back="back" />
         <template v-else>
+        <button v-if="checkout.pendingId" class="recover" @click="mode = 'recover'">核对上次下单结果</button>
         <p v-if="cart.error"  role="alert">{{ cart.error }}</p>
         <button class="ask-context" @click="ask($event, {kind:'cart',label:'我的购物车'})">✦ 问问购物助手</button>
           <div class="rows" v-if="cart.data">
@@ -75,7 +85,7 @@ defineExpose({open})
         <div v-if="cart.data?.count" class="summary">
           <div>可购 {{ cart.data.payableCount }} 件 · 含运费<small>加入购物车不会锁定价格和库存</small></div>
           <strong>合计 {{ money(cart.data.totalFen) }}</strong>
-          <button class="checkout" :disabled="cart.busy || !cart.data.payableCount" @click="mode = 'checkout'">去结算</button>
+          <button class="checkout" :disabled="cart.busy || !cart.data.payableCount || !!checkout.pendingId" @click="mode = 'checkout'">去结算</button>
         </div>
         </template>
       </section>
@@ -85,6 +95,7 @@ defineExpose({open})
 
 <style scoped>
 .history{color:var(--blue)}
+.recover{margin-bottom:12px;padding:12px;border-radius:10px;background:#edf2ff;color:var(--blue);font-weight:600}
 .checkout{background:var(--blue);color:white;border-radius:10px;padding:11px 20px}
 .cart-button{position:relative;white-space:nowrap}
 .cart-button b{position:absolute;top:-10px;right:-11px;font-size:11px;color:white;background:var(--blue);border-radius:20px;min-width:17px;padding:0 4px}

@@ -137,6 +137,20 @@ def problem(hint):
     return Feedback("clarify", "needs_permission", {"guidance": hint})
 
 
+def priorities(req, schema):
+    field = (
+        "price"
+        if req.field in {"price", "价格", "售价"}
+        else next((x["key"] for x in schema["fields"] if req.field in (x["key"], x["label"])), None)
+    )
+    if not field or (field != "price" and not req.direction):
+        return problem("先核对品类数值字段，再说明升序或降序。")
+    preferences = [{"field": field, "direction": req.direction or "min"}]
+    if req.cheaper_on_tie and field != "price":
+        preferences.append({"field": "price", "direction": "min"})
+    return preferences
+
+
 class RecipientPlanner:
     def __init__(self, memory: PlanMemory):
         self.memory = memory
@@ -188,7 +202,19 @@ class RecipientPlanner:
             return problem("亲友称呼请照抄用户原话。")
         if req.source == "new" and req.reference:
             return problem("独立选购不读存档，请移除存档引用。")
-        if req.source != "new" and (req.field or req.direction or req.filters or req.cheaper_on_tie):
+        if (
+            shop.revise_plans
+            and previous
+            and req.source == "new"
+            and re.search("照旧|不变|保留|沿用|其他不改", shop.question)
+        ):
+            return problem("同一购买对象保留其他条件，请用 resume 只改指定的条件。")
+        patch = shop.revise_plans and req.source == "resume"
+        if (
+            not patch
+            and req.source != "new"
+            and (req.field or req.direction or req.filters or req.cheaper_on_tie)
+        ):
             return problem("沿用原条件只需提交对象与临时预算，若重设排序和门槛请用 new 明确给全。")
         if req.source == "saved":
             if who != "本人" or not scoped_permission(shop.question, (req.reference or "").strip(), others):
@@ -211,22 +237,32 @@ class RecipientPlanner:
                 if not plan or plan["version"] != version:
                     return problem("旧方案已变化，需重新确认。")
             rules = previous["rules"].copy()
+            if patch:
+                if (req.direction or req.cheaper_on_tie) and not req.field:
+                    return problem("请明确要调整的排序属性。")
+                if req.field:
+                    schema = await shop.attributes.describe(SchemaRequest(category=rules["category"]))
+                    if not isinstance(schema, dict):
+                        return schema
+                    prefs = priorities(req, schema)
+                    if not isinstance(prefs, list):
+                        return prefs
+                    rules["preferences"] = prefs
+                if req.filters:
+                    keys = {x.field for x in req.filters}
+                    rules["filters"] = [x for x in rules.get("filters", []) if x["field"] not in keys] + [
+                        x.model_dump() for x in req.filters
+                    ]
+
         else:
             if not req.category or not req.field:
                 return problem("新对象需给品类和明确排序字段。不要套用其他人的条件。")
             schema = await shop.attributes.describe(SchemaRequest(category=req.category))
             if not isinstance(schema, dict):
                 return schema
-            field = (
-                "price"
-                if req.field in {"price", "价格", "售价"}
-                else next((x["key"] for x in schema["fields"] if req.field in (x["key"], x["label"])), None)
-            )
-            if not field or (field != "price" and not req.direction):
-                return problem("先核对品类数值字段，再说明升序或降序。")
-            preferences = [{"field": field, "direction": req.direction or "min"}]
-            if req.cheaper_on_tie and field != "price":
-                preferences.append({"field": "price", "direction": "min"})
+            preferences = priorities(req, schema)
+            if not isinstance(preferences, list):
+                return preferences
             rules = {"category": schema["id"], "preferences": preferences}
             if req.filters:
                 rules["filters"] = [x.model_dump() for x in req.filters]
@@ -247,6 +283,14 @@ class RecipientPlanner:
         if len(set(keys)) != len(keys):
             return problem("每位购买对象只能有一组条件。")
         others = (set(keys) | set(shop.context.recipients)) - {"本人"}
+        if shop.revise_plans:
+            from app.tools.revision import uncertain_cap
+
+            if any(
+                t.budget_yuan is not None and uncertain_cap(shop.question, t.budget_yuan)
+                for t in args.tasks
+            ):
+                return Stop("clarify", "请确认修改的是谁的预算，新上限是多少元？原条件未变。")
         if shop.check_task_details and needs_amount(shop.question, args.tasks, others):
             return Stop("clarify", "这次是谁的预算有变化，新的上限是多少元？其他人的条件会保留。")
         pending = {}

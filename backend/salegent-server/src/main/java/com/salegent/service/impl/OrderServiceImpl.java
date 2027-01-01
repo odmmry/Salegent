@@ -60,11 +60,37 @@ public class OrderServiceImpl implements OrderService {
         return view(row);
     }
 
+    private OrderRow lockOwned(long owner, String proposalId) {
+        OrderRow row = orders.lockProposal(owner, proposalId);
+        if (row == null) throw new ResponseStatusException(NOT_FOUND, "确认单不存在或已过期");
+        return row;
+    }
+
+    /** 等待同一确认单上正在提交的事务结束。只读取快照或订单，不代替用户下单。 */
+    @Override
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public OrderVO lookup(long owner, String proposalId) {
+        OrderRow row = lockOwned(owner, proposalId);
+        OrderRow previous = orders.existing(proposalId);
+        if (previous != null) return view(previous);
+        if (Instant.now().getEpochSecond() >= row.getExpiresAt())
+            throw new ResponseStatusException(CONFLICT, "确认单已过期，请重新结算");
+        return view(row);
+    }
+
+    /** 和确认下单共用行锁。若提交先完成，放弃确认单绝不能变成取消订单。 */
+    @Override
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public void discard(long owner, String proposalId) {
+        lockOwned(owner, proposalId);
+        if (orders.discardProposal(owner, proposalId) != 1)
+            throw new ResponseStatusException(CONFLICT, "订单已经生成，请重新核对结果。");
+    }
+
     /** 同一确认单串行处理。重试优先返回原订单，包括已经关闭的订单。 */
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public OrderVO confirm(long owner, String proposalId) {
-        OrderRow row = orders.lockProposal(owner, proposalId);
-        if (row == null) throw new ResponseStatusException(NOT_FOUND, "确认单不存在或已过期");
+        OrderRow row = lockOwned(owner, proposalId);
         OrderRow previous = orders.existing(proposalId);
         if (previous != null) return view(previous);
         List<Line> lines = view(row).items();

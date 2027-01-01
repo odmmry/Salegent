@@ -49,7 +49,7 @@ def customer(c, conversation):
     }
 
 
-async def turn(q, key, arm, db, store, http, trace):
+async def turn(q, key, arm, db, store, http, trace, *, receipt=False):
     binding = "account:buyer"
 
     async def identity():
@@ -57,8 +57,12 @@ async def turn(q, key, arm, db, store, http, trace):
 
     revision, ctx = db.load(key, [binding]) if key else (0, loop.ChatContext())
     shop = loop.Shopping(http, True, None, list(ctx.recent))
+    shop.measure_gap = arm=="observed"
+    shop.branch_choices = arm in ("branches","observed")
+    shop.check_missing = arm in ("followup","branches","control","observed")
+    shop.revise_plans = arm in ("revision", "followup","control","branches","observed")
     shop.separate_tasks = arm != "previous"
-    shop.check_task_details = arm == "review"
+    shop.check_task_details = arm in ("review", "original", "revision", "followup","control","branches","observed")
     if key:
         shop.attach_recall(db, key, binding)
     memory = PlanMemory(db, identity, shop)
@@ -115,7 +119,10 @@ async def turn(q, key, arm, db, store, http, trace):
     key = db.commit(
         key, binding, revision, ctx, {"question": q, "answer": out["answer"]}, plan_guard=memory.guard
     )
-    return key, json.loads(loop.b.dump(data))
+    result = (key, json.loads(loop.b.dump(data)))
+    if receipt:
+        return *result, memory.guard, saved_plan.incomplete(ctx)
+    return result
 
 
 async def episode(job, old, session, opening):

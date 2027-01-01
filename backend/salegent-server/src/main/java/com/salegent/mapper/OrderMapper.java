@@ -10,6 +10,7 @@ import java.util.List;
 public interface OrderMapper {
     void saveProposal(OrderRow row);
     OrderRow lockProposal(@Param("owner") long owner, @Param("id") String id);
+    int discardProposal(@Param("owner") long owner, @Param("id") String id);
     OrderRow existing(@Param("id") String id);
     List<OrderRow> history(@Param("owner") long owner);
     OrderRow findOwned(@Param("owner") long owner, @Param("id") String id);

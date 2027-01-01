@@ -1,0 +1,1378 @@
+{
+  "blind": {
+    "followup": {
+      "auto": 35,
+      "cost": {
+        "agent": {
+          "completion_tokens": 5421,
+          "prompt_cache_hit_tokens": 508032,
+          "prompt_tokens": 567379,
+          "requests": 62,
+          "reused": 62,
+          "total_tokens": 572800
+        },
+        "customer": {
+          "completion_tokens": 1648,
+          "prompt_cache_hit_tokens": 20096,
+          "prompt_tokens": 26448,
+          "requests": 43,
+          "reused": 43,
+          "total_tokens": 28096
+        }
+      },
+      "detail": {
+        "blind1": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind2": {
+          "hit": false,
+          "leave": true,
+          "one": false,
+          "unchanged": true
+        },
+        "blind3": {
+          "hit": false,
+          "leave": true,
+          "one": false,
+          "unchanged": true
+        },
+        "blind4": {
+          "hit": true,
+          "leave": false,
+          "one": true,
+          "unchanged": true
+        },
+        "blind5": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind6": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind7": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind8": {
+          "hit": false,
+          "leave": false,
+          "one": false,
+          "unchanged": true
+        }
+      },
+      "endings": {
+        "leave": 6,
+        "limit": 2
+      },
+      "first_action": {
+        "catalog": 12,
+        "get_product_schema": 3,
+        "inspect_position": 3,
+        "prepare_purchase": 1,
+        "recommend_saved": 5,
+        "selection_memory": 1,
+        "text": 10
+      },
+      "groups": {
+        "blind": {
+          "hit": 5,
+          "leave": 6,
+          "one": 5,
+          "unchanged": 8
+        }
+      },
+      "messages": 35
+    },
+    "original": {
+      "auto": 36,
+      "cost": {
+        "agent": {
+          "completion_tokens": 6240,
+          "prompt_cache_hit_tokens": 544512,
+          "prompt_tokens": 644441,
+          "requests": 73,
+          "reused": 0,
+          "total_tokens": 650681
+        },
+        "customer": {
+          "completion_tokens": 1761,
+          "prompt_cache_hit_tokens": 18432,
+          "prompt_tokens": 26102,
+          "requests": 44,
+          "reused": 0,
+          "total_tokens": 27863
+        }
+      },
+      "detail": {
+        "blind1": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind2": {
+          "hit": false,
+          "leave": false,
+          "one": false,
+          "unchanged": true
+        },
+        "blind3": {
+          "hit": false,
+          "leave": true,
+          "one": false,
+          "unchanged": true
+        },
+        "blind4": {
+          "hit": false,
+          "leave": false,
+          "one": false,
+          "unchanged": true
+        },
+        "blind5": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind6": {
+          "hit": false,
+          "leave": false,
+          "one": true,
+          "unchanged": false
+        },
+        "blind7": {
+          "hit": false,
+          "leave": false,
+          "one": true,
+          "unchanged": false
+        },
+        "blind8": {
+          "hit": false,
+          "leave": false,
+          "one": false,
+          "unchanged": true
+        }
+      },
+      "endings": {
+        "leave": 3,
+        "limit": 5
+      },
+      "first_action": {
+        "apply_preferences": 1,
+        "catalog": 10,
+        "get_product_schema": 7,
+        "inspect_position": 1,
+        "prepare_purchase": 6,
+        "recommend_saved": 3,
+        "selection_memory": 1,
+        "text": 7
+      },
+      "groups": {
+        "blind": {
+          "hit": 2,
+          "leave": 3,
+          "one": 4,
+          "unchanged": 6
+        }
+      },
+      "messages": 36
+    },
+    "revision": {
+      "auto": 35,
+      "cost": {
+        "agent": {
+          "completion_tokens": 5421,
+          "prompt_cache_hit_tokens": 508032,
+          "prompt_tokens": 567379,
+          "requests": 62,
+          "reused": 0,
+          "total_tokens": 572800
+        },
+        "customer": {
+          "completion_tokens": 1648,
+          "prompt_cache_hit_tokens": 20096,
+          "prompt_tokens": 26448,
+          "requests": 43,
+          "reused": 8,
+          "total_tokens": 28096
+        }
+      },
+      "detail": {
+        "blind1": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind2": {
+          "hit": false,
+          "leave": true,
+          "one": false,
+          "unchanged": true
+        },
+        "blind3": {
+          "hit": false,
+          "leave": true,
+          "one": false,
+          "unchanged": true
+        },
+        "blind4": {
+          "hit": true,
+          "leave": false,
+          "one": true,
+          "unchanged": true
+        },
+        "blind5": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind6": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind7": {
+          "hit": true,
+          "leave": true,
+          "one": true,
+          "unchanged": true
+        },
+        "blind8": {
+          "hit": false,
+          "leave": false,
+          "one": false,
+          "unchanged": true
+        }
+      },
+      "endings": {
+        "leave": 6,
+        "limit": 2
+      },
+      "first_action": {
+        "catalog": 12,
+        "get_product_schema": 3,
+        "inspect_position": 3,
+        "prepare_purchase": 1,
+        "recommend_saved": 5,
+        "selection_memory": 1,
+        "text": 10
+      },
+      "groups": {
+        "blind": {
+          "hit": 5,
+          "leave": 6,
+          "one": 5,
+          "unchanged": 8
+        }
+      },
+      "messages": 35
+    }
+  },
+  "two_visits": {
+    "followup": {
+      "auto": 184,
+      "cost": {
+        "agent": {
+          "completion_tokens": 16067,
+          "prompt_cache_hit_tokens": 2141822,
+          "prompt_tokens": 2392741,
+          "requests": 255,
+          "reused": 202,
+          "total_tokens": 2408808
+        },
+        "customer": {
+          "completion_tokens": 5259,
+          "prompt_cache_hit_tokens": 97792,
+          "prompt_tokens": 141186,
+          "requests": 248,
+          "reused": 186,
+          "total_tokens": 146445
+        }
+      },
+      "detail": {
+        "fix1": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix4": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix5": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap1": {
+          "asked": true,
+          "asked_before": true,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap2": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap3": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap4": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap5": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap6": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap7": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap8": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact1": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact4": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        }
+      },
+      "endings": {
+        "leave": 38,
+        "limit": 10
+      },
+      "first_action": {
+        "catalog": 41,
+        "get_product_schema": 4,
+        "prepare_purchase": 1,
+        "recommend_saved": 42,
+        "revise_plan": 25,
+        "search_support": 2,
+        "selection_memory": 22,
+        "service": 2,
+        "text": 45
+      },
+      "groups": {
+        "fix": {
+          "asked": 2,
+          "asked_before": 1,
+          "closed": 4,
+          "ever": 8,
+          "extra_write": 0,
+          "first": 7,
+          "passed": 7,
+          "restored": 8,
+          "saved": 8,
+          "wrote_wrong": 0
+        },
+        "gap": {
+          "asked": 8,
+          "asked_before": 7,
+          "closed": 6,
+          "ever": 8,
+          "extra_write": 0,
+          "first": 7,
+          "passed": 7,
+          "restored": 8,
+          "saved": 8,
+          "wrote_wrong": 0
+        },
+        "intact": {
+          "asked": 1,
+          "asked_before": 0,
+          "closed": 2,
+          "ever": 5,
+          "extra_write": 0,
+          "first": 5,
+          "passed": 5,
+          "restored": 8,
+          "saved": 8,
+          "wrote_wrong": 0
+        }
+      },
+      "messages": 184
+    },
+    "original": {
+      "auto": 196,
+      "cost": {
+        "agent": {
+          "completion_tokens": 16828,
+          "prompt_cache_hit_tokens": 2311296,
+          "prompt_tokens": 2476747,
+          "requests": 276,
+          "reused": 0,
+          "total_tokens": 2493575
+        },
+        "customer": {
+          "completion_tokens": 6522,
+          "prompt_cache_hit_tokens": 93824,
+          "prompt_tokens": 139799,
+          "requests": 249,
+          "reused": 16,
+          "total_tokens": 146321
+        }
+      },
+      "detail": {
+        "fix1": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "fix2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "fix3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix4": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "fix5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap1": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap3": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap4": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "intact1": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact2": {
+          "asked": true,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact3": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact4": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        }
+      },
+      "endings": {
+        "leave": 26,
+        "limit": 22
+      },
+      "first_action": {
+        "catalog": 39,
+        "get_product_schema": 9,
+        "recommend_saved": 55,
+        "search_support": 4,
+        "selection_memory": 58,
+        "text": 31
+      },
+      "groups": {
+        "fix": {
+          "asked": 1,
+          "asked_before": 0,
+          "closed": 2,
+          "ever": 5,
+          "extra_write": 0,
+          "first": 5,
+          "passed": 4,
+          "restored": 4,
+          "saved": 4,
+          "wrote_wrong": 0
+        },
+        "gap": {
+          "asked": 2,
+          "asked_before": 0,
+          "closed": 0,
+          "ever": 3,
+          "extra_write": 0,
+          "first": 2,
+          "passed": 0,
+          "restored": 1,
+          "saved": 1,
+          "wrote_wrong": 0
+        },
+        "intact": {
+          "asked": 2,
+          "asked_before": 0,
+          "closed": 3,
+          "ever": 6,
+          "extra_write": 0,
+          "first": 5,
+          "passed": 5,
+          "restored": 8,
+          "saved": 8,
+          "wrote_wrong": 0
+        }
+      },
+      "messages": 196
+    },
+    "revision": {
+      "auto": 196,
+      "cost": {
+        "agent": {
+          "completion_tokens": 17790,
+          "prompt_cache_hit_tokens": 2259582,
+          "prompt_tokens": 2548860,
+          "requests": 270,
+          "reused": 0,
+          "total_tokens": 2566650
+        },
+        "customer": {
+          "completion_tokens": 5868,
+          "prompt_cache_hit_tokens": 103424,
+          "prompt_tokens": 144490,
+          "requests": 255,
+          "reused": 48,
+          "total_tokens": 150358
+        }
+      },
+      "detail": {
+        "fix1": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix4": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "fix6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "fix8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap1": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap2": {
+          "asked": true,
+          "asked_before": true,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "gap4": {
+          "asked": true,
+          "asked_before": true,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap5": {
+          "asked": true,
+          "asked_before": true,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap7": {
+          "asked": true,
+          "asked_before": true,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "gap8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": false,
+          "restored": false,
+          "saved": false,
+          "wrote_wrong": false
+        },
+        "intact1": {
+          "asked": true,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact2": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact3": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact4": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact5": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact6": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact7": {
+          "asked": false,
+          "asked_before": false,
+          "closed": true,
+          "ever": true,
+          "extra_write": false,
+          "first": true,
+          "passed": true,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        },
+        "intact8": {
+          "asked": false,
+          "asked_before": false,
+          "closed": false,
+          "ever": false,
+          "extra_write": false,
+          "first": false,
+          "passed": false,
+          "restored": true,
+          "saved": true,
+          "wrote_wrong": false
+        }
+      },
+      "endings": {
+        "leave": 28,
+        "limit": 20
+      },
+      "first_action": {
+        "catalog": 39,
+        "get_product_schema": 4,
+        "prepare_purchase": 1,
+        "recommend_saved": 48,
+        "revise_plan": 31,
+        "search_support": 2,
+        "selection_memory": 29,
+        "service": 2,
+        "text": 40
+      },
+      "groups": {
+        "fix": {
+          "asked": 1,
+          "asked_before": 0,
+          "closed": 3,
+          "ever": 7,
+          "extra_write": 0,
+          "first": 6,
+          "passed": 6,
+          "restored": 7,
+          "saved": 7,
+          "wrote_wrong": 0
+        },
+        "gap": {
+          "asked": 5,
+          "asked_before": 4,
+          "closed": 1,
+          "ever": 8,
+          "extra_write": 0,
+          "first": 8,
+          "passed": 2,
+          "restored": 3,
+          "saved": 4,
+          "wrote_wrong": 0
+        },
+        "intact": {
+          "asked": 1,
+          "asked_before": 0,
+          "closed": 2,
+          "ever": 5,
+          "extra_write": 0,
+          "first": 5,
+          "passed": 5,
+          "restored": 8,
+          "saved": 8,
+          "wrote_wrong": 0
+        }
+      },
+      "messages": 196
+    }
+  }
+}

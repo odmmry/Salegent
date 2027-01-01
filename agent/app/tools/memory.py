@@ -75,6 +75,11 @@ def withdraws_permission(text):
 def refuses_read(text):
     """不把否定句中的截断引文当成授权；禁止改写和禁止读取分开。"""
     text = re.sub(r"\s+", "", text)
+    if re.search(
+        r"(?:请勿|切勿|勿|禁止|不授权|不准|不许|不希望|严禁)(?:再|直接|擅自|随意)?(?:查|读|访问|调|用|看|获取|加载|打开|使|碰|取|翻)|(?:存档|方案|档案)[^。；！？]{0,8}(?:请勿|切勿|勿|禁止)(?:查|读|访问|调|用|看|获取|加载|打开|使|碰|取|翻)",
+        text,
+    ):
+        return True
     if withdraws_permission(text) or re.search(
         r"(?:别|不允许|不要|不准)(?:再)?(?:调取|调阅|翻阅|使用|取出|检索|碰|访问)[^。；！？]{0,12}(?:存档|档案|方案|偏好)|(?:存档|方案|档案)[^。；！？]{0,6}(?:先别|不要|不准|别)(?:再)?(?:使用|打开|调取|调阅|访问|碰|读|看|查)",
         text,
@@ -190,6 +195,10 @@ class PlanMemory:
             from app.tools.recipients import RecipientPlanner
 
             RecipientPlanner(self).attach()
+            if self.shop.revise_plans:
+                from app.tools.revision import RevisePlan
+
+                RevisePlan(self).attach()
             return
         self.shop.prompt += (
             "区分查看、沿用和保存。明确要求用已保存的方案选一款（含本次临时改预算）优先 recommend_saved，不要反复 view 或重问存档的数值。"
@@ -215,6 +224,37 @@ class PlanMemory:
         if not plan:
             return Stop("empty", "当前账号没有有效的已保存方案。你希望按什么条件挑选？")
         base = plan["conditions"]
+        if shop.revise_plans:
+            from app.tools.revision import (
+                ask,
+                may_save,
+                needs_cap,
+                unknown_amount,
+                unlimited,
+                wants_new_cap,
+            )
+
+            if (
+                (
+                    args.budget_yuan is None
+                    and needs_cap(shop.question)
+                    and "budget_yuan" not in base
+                    and not (shop.check_missing and unlimited(shop.question))
+                )
+                or (
+                    shop.check_missing
+                    and args.budget_yuan is None
+                    and not unlimited(shop.question)
+                    and (
+                        "budget_yuan" not in base
+                        and base.get("preferences")
+                        or wants_new_cap(shop.question)
+                    )
+                )
+                or unknown_amount(shop.question)
+                and "预算" in shop.question
+            ):
+                return ask(self, plan, may_save(shop.question), True)
         preferences = base.get("preferences")
         if not base.get("category") or not preferences:
             return Feedback(
@@ -306,6 +346,31 @@ class PlanMemory:
     async def manage(self, args):
         if self.shop.open_planning and refuses_read(self.shop.question):
             return Stop("clarify", "本次不读取已保存的方案，请说明这次的要求。")
+        if self.shop.revise_plans and args.action == "save" and self.shop.context.recipients:
+            task = self.shop.context.recipients.get("本人")
+            q = self.shop.question
+            if (
+                not task
+                or not re.search(r"本人|自己的|我的|我这|我那|我刚", q)
+                or not re.search("保存|帮我存|存下|记住|存起来|长期存", q)
+                or re.search(
+                    r"(?:我的|本人|我这|自己的)[^，。！？]{0,8}(?:不存|别存|不用存|不要保存|不保存|不用保存)",
+                    q,
+                )
+            ):
+                return Stop("clarify", "请确认是否只将本人这份条件长期保存。亲友条件不会写入存档。")
+            plan = await self.load()
+            if task["version"] and (not plan or task["version"] != plan["version"]):
+                return Stop("clarify", "原方案已变化，请重新核实本人条件。")
+            # 只投影本人的条件供签名快照确认，不改写其他人的任务。
+            saved_plan.restore(self.shop.context, deepcopy(task["rules"]))
+            self.card = {
+                "operation": "save",
+                "version": plan["version"] if plan else None,
+                "conditions": plan["conditions"] if plan else {},
+            }
+            self.record("save", "preview")
+            return Stop("preview", "请核对本人的选购条件，确认后才会保存。其他人的任务保持独立。")
         current = saved_plan.extract(self.shop.context)
         if self.shop.check_handoff and args.action == "save" and saved_plan.incomplete(self.shop.context):
             return Stop("clarify", saved_plan.INCOMPLETE)
@@ -320,6 +385,17 @@ class PlanMemory:
             "version": plan["version"] if plan else None,
             "conditions": plan["conditions"] if plan else {},
         }
+        if self.shop.revise_plans and self.shop.check_missing and args.action == "view" and plan:
+            from app.tools.revision import ask, unlimited, wants_new_cap
+
+            q = self.shop.question
+            if not unlimited(q) and (
+                "budget_yuan" not in plan["conditions"]
+                and plan["conditions"].get("preferences")
+                or wants_new_cap(q)
+                and not re.search(r"\d", q)
+            ):
+                return ask(self, plan, False, False)
         self.record(args.action, "preview")
         if args.action == "save":
             example = await self.save_example(current)

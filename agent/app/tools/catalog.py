@@ -43,6 +43,10 @@ class Shopping:
         self.shopping_plans = True
         self.open_planning = True
         self.check_handoff = True
+        self.measure_gap = True
+        self.branch_choices = True
+        self.check_missing = True
+        self.revise_plans = True
         self.separate_tasks = True
         self.check_task_details = True
         self.task_results = []
@@ -107,6 +111,12 @@ class Shopping:
                 and (self.context.recipients or re.search(
                     r"谢谢|再见|不变|行了|够了|不用了|可以了|就这样|卡片|商品卡", self.question
                 ))
+            ):
+                return True
+            if (
+                self.revise_plans and self.check_missing and self.context.shown_names
+                and re.search("就这款|就那款|就这台|不改了|不用再改|没什么要改|就它了|定这个",self.question)
+                and not re.search("加购|购物车|预览|确认卡|结算|购买|下单|要买|帮我买|就买|买下",self.question)
             ):
                 return True
             # 单报已展示商品名只能定位对象，未授权发起购买流程。
@@ -232,6 +242,8 @@ class Shopping:
         """页面和商品标识作为用户侧数据传入，不能覆盖系统指令。"""
         refs = {}
         ctx = self.context
+        if self.revise_plans and ctx.pending_plan:
+            refs["本人方案待补项"]="等待新预算。用户补金额后调用 revise_plan，引用本轮答复，不要重新建档。"
         if self.separate_tasks and ctx.recipients:
             refs["分人条件（重查用 plan_picks 的 resume，非购买授权）"] = {
                 name: {"source": "saved" if t["version"] else "new", "shown": t["shown"]}

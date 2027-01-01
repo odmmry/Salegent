@@ -12,6 +12,10 @@
         SELECT <include refid="snapshot"/> FROM checkout_proposal p
         WHERE p.proposal_id=#{id} AND p.customer_id=#{owner} FOR UPDATE
     </select>
+    <delete id="discardProposal">
+        DELETE FROM checkout_proposal WHERE proposal_id=#{id} AND customer_id=#{owner}
+        AND NOT EXISTS (SELECT 1 FROM sale_order o WHERE o.proposal_id=#{id})
+    </delete>
     <sql id="orders">
         SELECT <include refid="snapshot"/>, o.order_id, o.status, o.created_at, o.deadline, o.close_reason,
             s.tracking_no,s.packing_at,s.shipped_at,s.transit_at,s.delivered_at,s.completed_at,

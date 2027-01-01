@@ -2,25 +2,28 @@
 import { useAssistant } from '../assistant/assistant'
 const ask = useAssistant()
 import { onMounted, onUnmounted, ref, computed } from 'vue'
-import { preview, confirmOrder, cancelOrder, myOrders, pay, type Scenario, type Order } from '../../api/orders'
+import { preview, confirmOrder, lookupProposal, discardProposal, cancelOrder, myOrders, pay, type Scenario, type Order } from '../../api/orders'
 import RefundPanel from './RefundPanel.vue'
 import { myRefunds, type Refund } from '../../api/refunds'
 import ShipmentTimeline from '../../components/ShipmentTimeline.vue'
 import { shipmentLabels } from '../../api/orders'
 import { useAccount } from '../../stores/account'
 import { useCart } from '../../stores/cart'
+import { useCheckout } from '../../stores/checkout'
 import { useCatalog } from '../../stores/product'
 import { RequestError } from '../../utils/request'
 import { money } from '../../utils/product'
 
-const props = defineProps<{ checkout: boolean }>()
+const props = defineProps<{ mode: 'checkout' | 'orders' | 'recover' }>()
 const emit = defineEmits(['back'])
 const account = useAccount()
 const cart = useCart()
+const checkout = useCheckout()
 const shop = useCatalog()
 const owner = account.customer?.id
 const pending = ref(false)
 const refunds = ref<Refund[]>([])
+const refundUnavailable = ref(false)
 const orders = ref<Order[]>([])
 const error = ref('')
 const message = ref('')
@@ -29,6 +32,7 @@ const cashier = ref('')
 const scenario = ref<Scenario>('SUCCESS')
 const requestId = ref('')
 const draft = computed(() => orders.value[0]?.orderId === null)
+const reviewed = ref(false)
 const now = ref(Date.now() / 1000)
 const format = (seconds: number) => new Date(seconds * 1000).toLocaleString('zh-CN', { hour12: false })
 const timer = window.setInterval(() => { now.value = Date.now() / 1000 }, 1000)
@@ -49,7 +53,19 @@ const polling = window.setInterval(async () => {
     refreshing = false
   }
 }, 2000)
-onUnmounted(() => { clearInterval(timer); clearInterval(polling) })
+let disposed = false
+onUnmounted(() => { disposed = true; clearInterval(timer); clearInterval(polling) })
+
+// 订单核对已成功时，售后接口单独失败不能把订单恢复成“结果未知”。
+async function loadRefunds() {
+  try {
+    refunds.value = await myRefunds()
+    refundUnavailable.value = false
+  } catch (e) {
+    refundUnavailable.value = true
+    if (e instanceof RequestError && e.status === 401) await account.restore()
+  }
+}
 
 function openCashier(id: string) {
   cashier.value = id
@@ -73,17 +89,39 @@ async function submitPayment(order: Order) {
     pending.value = false
   }
 }
-onMounted(() => run(props.checkout ? 'preview' : 'history'))
+onMounted(() => {
+  if (props.mode === 'recover' && checkout.pendingId) return run('lookup', checkout.pendingId)
+  return run(props.mode === 'checkout' ? 'preview' : 'history')
+})
 
-// 确认超时后仍使用原确认单编号重试。仅在用户返回购物车重新结算时生成新编号。
-async function run(action: 'preview' | 'history' | 'confirm' | 'cancel', id = '') {
+// 核对只读。确认单仍有效时，由用户选择重试同一编号或使它失效。
+async function run(action: 'preview' | 'history' | 'confirm' | 'cancel' | 'lookup' | 'discard', id = '') {
   if (pending.value || account.customer?.id !== owner) return
   pending.value = true
+  reviewed.value = false
   error.value = message.value = ''
   try {
-    if (action === 'history') {
+    if (action === 'lookup') {
+      const result = await lookupProposal(id)
+      if (disposed || owner !== account.customer?.id) return
+      orders.value = [result]
+      if (result.orderId) {
+        checkout.finish(id)
+        message.value = '已找回上次提交的订单，请查看当前状态。'
+        await Promise.all([cart.run(), shop.load(true)])
+        if (result.transactionId) await loadRefunds()
+      } else {
+        reviewed.value = true
+        message.value = '暂未查到订单。以下是上次确认的商品，重试会重新核价和检查库存。'
+      }
+    } else if (action === 'discard') {
+      await discardProposal(id)
+      if (owner !== account.customer?.id) return
+      checkout.finish(id)
+      emit('back')
+    } else if (action === 'history') {
       orders.value = await myOrders()
-      refunds.value = await myRefunds()
+      await loadRefunds()
       cashier.value = confirmCancel.value = ''
     }
     else if (action === 'preview') orders.value = [await preview()]
@@ -92,12 +130,21 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel', id = ''
       if (owner !== account.customer?.id) return
       orders.value = action === 'confirm' ? [result] : orders.value.map(o => o.orderId === id ? result : o)
       confirmCancel.value = ''
-      message.value = result.status === 'CLOSED' ? '订单已关闭，预占已释放。' : '订单已创建，已为你预留库存。'
+      message.value = result.status === 'CLOSED' ? '订单已关闭，预占已释放。'
+        : result.status === 'PENDING_PAYMENT' ? '订单已创建，已为你预留库存。' : '已找回订单，请查看当前状态。'
       await Promise.all([cart.run(), shop.load(true)])
     }
   } catch (e) {
+    if (disposed || owner !== account.customer?.id) return
     if (e instanceof RequestError && e.status === 401) await account.restore()
-    error.value = e instanceof RequestError && e.status < 500 ? e.message : '请求结果未知，请查看我的订单核对，或重试当前操作。'
+    if (['confirm', 'lookup', 'discard'].includes(action)) {
+      orders.value = []
+      // 放弃时遇到 409 表示提交已先完成，必须保留编号继续核对。
+      if (e instanceof RequestError && (e.status === 404 || (action === 'lookup' && e.status === 409)))
+        checkout.finish(id)
+    }
+    error.value = e instanceof RequestError && e.status < 500 ? e.message
+      : checkout.pendingId ? '暂时无法确认下单结果，请核对后再操作。' : '请求结果未知，请查看我的订单核对，或重试当前操作。'
   } finally {
     pending.value = false
   }
@@ -113,6 +160,7 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel', id = ''
     <p v-if="message" role="status">{{ message }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="pending">正在处理…</p>
+    <button v-else-if="checkout.pendingId && !reviewed" class="primary" @click="run('lookup', checkout.pendingId)">核对上次下单结果</button>
     <p v-else-if="!orders.length && !error" class="empty">还没有订单</p>
     <section v-for="order in orders" :key="order.proposalId">
       <div class="bar">
@@ -136,7 +184,8 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel', id = ''
       <template v-if="!order.orderId">
         <p>仅提交以上商品。确认后请在 15 分钟内完成模拟付款。不会扣取真实资金。</p>
         <small>请在 {{ format(order.expiresAt) }} 前确认</small>
-        <button class="primary" :disabled="pending" @click="run('confirm', order.proposalId)">确认下单</button>
+        <button class="primary" :disabled="pending" @click="run('confirm', order.proposalId)">{{ reviewed ? '用原确认单重试' : '确认下单' }}</button>
+        <button v-if="reviewed" class="abandon" :disabled="pending" @click="run('discard', order.proposalId)">放弃本次结算，保留购物车</button>
       </template>
       <template v-else-if="order.status === 'PENDING_PAYMENT' && order.deadline">
         <p>{{ now < order.deadline ? '付款截止 ' + format(order.deadline) : '已到付款截止时间，等待系统关闭，请刷新订单。' }}</p>
@@ -170,7 +219,8 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel', id = ''
       <template v-else-if="order.transactionId">
         <ShipmentTimeline :order="order" />
         <small>模拟交易号 {{ order.transactionId }}</small>
-        <RefundPanel :order="order" :cases="refunds.filter(r => r.orderId === order.orderId)"
+        <p v-if="refundUnavailable" role="alert">暂时无法获取售后记录，请刷新订单后再操作。</p>
+        <RefundPanel v-else :order="order" :cases="refunds.filter(r => r.orderId === order.orderId)"
           @refresh="run('history')" />
       </template>
     </section>
@@ -190,6 +240,7 @@ small{display:block;color:var(--muted);margin:5px 0}
 .amount small{display:inline;font-size:13px;font-weight:400}
 .primary,.cancel,.danger{border-radius:10px;padding:10px 16px}
 .primary{width:100%;color:white;background:var(--blue);margin-top:14px}
+.abandon{display:block;margin:14px auto 0;color:var(--muted)}
 .cashier{padding:16px;background:#f4f7fc;border-radius:12px}
 .cashier select{display:block;padding:10px;width:100%;background:white;border:1px solid var(--line);border-radius:8px;margin-top:6px}
 .bar .pay{width:auto;margin:0;color:white}

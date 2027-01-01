@@ -9,6 +9,8 @@ public interface OrderService {
     OrderVO applyTracking(com.salegent.client.TrackingClient.Snapshot track);
     OrderVO advance(String id, Stage target);
     OrderVO preview(long owner);
+    OrderVO lookup(long owner, String proposalId);
+    void discard(long owner, String proposalId);
     OrderVO confirm(long owner, String proposalId);
     List<OrderVO> history(long owner);
     OrderVO close(long owner, String orderId, boolean timeout);

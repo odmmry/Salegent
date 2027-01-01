@@ -34,6 +34,45 @@ class OrderIT {
     }
 
     @Test
+    void lookupDoesNotConfirmAndDoesNotLeakAnotherCustomersSnapshot() {
+        long owner = buyer("lookup_owner");
+        long other = buyer("lookup_other");
+        cart.add(owner, "SP-AIR13-1");
+        int before = reserved();
+        OrderVO draft = orders.preview(owner);
+        String id = draft.proposalId();
+        assertEquals(draft, orders.lookup(owner, id));
+        assertEquals(404, assertThrows(ResponseStatusException.class, () -> orders.lookup(other, id))
+                .getStatusCode().value());
+        assertEquals(404, assertThrows(ResponseStatusException.class, () -> orders.discard(other, id))
+                .getStatusCode().value());
+        assertEquals(1, cart.list(owner).count());
+        assertEquals(before, reserved());
+        assertTrue(orders.history(owner).isEmpty());
+        orders.discard(owner, id);
+        assertEquals(404, assertThrows(ResponseStatusException.class, () -> orders.confirm(owner, id))
+                .getStatusCode().value());
+        assertEquals(1, cart.list(owner).count());
+        assertEquals(before, reserved());
+    }
+
+    @Test
+    void discardCannotCancelAnOrderAndLookupTracksItsStatus() {
+        long owner = buyer("lookup_confirmed");
+        cart.add(owner, "SP-AIR13-1");
+        int before = reserved();
+        String id = orders.preview(owner).proposalId();
+        OrderVO order = orders.confirm(owner, id);
+        assertEquals(order, orders.lookup(owner, id));
+        assertEquals(409, assertThrows(ResponseStatusException.class, () -> orders.discard(owner, id))
+                .getStatusCode().value());
+        assertEquals(before + 1, reserved());
+        OrderVO closed = orders.close(owner, order.orderId(), false);
+        assertEquals(closed, orders.lookup(owner, id));
+        assertEquals(before, reserved());
+    }
+
+    @Test
     void confirmAndCancelOnce() {
         long owner = buyer("order_test_a");
         cart.add(owner,"SP-AIR13-1");

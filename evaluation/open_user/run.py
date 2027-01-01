@@ -172,6 +172,8 @@ async def visit(c, v, arm, db, store, trace):
             revision, ctx = db.load(key, [binding]) if key else (0, loop.ChatContext())
             store.start(10 * v + messages, {})
             shop = loop.Shopping(http, True, None, list(ctx.recent))
+            shop.branch_choices = False
+            shop.revise_plans = False  # 保持当时的工具集合和提示
             shop.separate_tasks = arm == "separate"  # 历史版本没有分人选购工具
             shop.open_planning = arm != "before"
             shop.check_handoff = arm in ("checked", "separate")

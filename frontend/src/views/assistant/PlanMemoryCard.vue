@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 卡片只提交所见版本和快照编号，条件本身由服务端从本人会话读取。
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { summary, type MemoryCard, type Conditions } from './planSummary'
 
 const props = defineProps<{card:MemoryCard; current?:{snapshot:string;conditions:Conditions}
@@ -14,6 +14,15 @@ const fields:Record<string,string> = {brand:'品牌',preferences:'排序偏好',
 function labels(keys?:string[]) {
   return keys?.map(k=>fields[k]||k).join('、')
 }
+// 每次用两份可见快照算差异。确认请求仍只带服务端签发的快照和版本。
+const changes = computed(() => {
+  const before = props.card.conditions
+  const after = props.current?.conditions
+  if (!after || !props.card.version || props.card.operation !== 'save') return []
+  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])]
+  return keys.filter(k => JSON.stringify(before[k]) !== JSON.stringify(after[k]))
+    .map(k => fields[k] || k)
+})
 async function confirm() {
   const deleting = props.card.operation==='forget'
   if (busy.value || done.value || props.disabled || !props.active || (!deleting && !props.current)) return
@@ -29,7 +38,7 @@ async function confirm() {
     }
     if (!res.ok) throw new Error()
     done.value=true
-    note.value='已保存，30 天内可跨对话使用。'
+    note.value=deleting?'已删除保存的方案。':'已保存，30 天内可跨对话使用。'
     emit('changed',deleting)
   } catch {note.value='暂时无法确认，请在「我的选购方案」中核对。'}
   finally {busy.value=false}
@@ -44,6 +53,10 @@ async function confirm() {
       <small v-if="card.removed?.length">本次不限制{{ labels(card.removed) }}</small>
     </template>
     <template v-else>
+      <p v-if="active && !done && changes.length" class="difference">
+        <strong>请核对变更</strong>{{changes.join('、')}}
+        <span v-if="changes.includes('预算')">{{card.conditions.budget_yuan ?? '未设置'}} → {{ current?.conditions.budget_yuan != null ? current.conditions.budget_yuan + ' 元' : '不限' }}</span>
+      </p>
       <div v-if="card.version"><b>{{card.operation==='save'?'原方案':'已保存的条件'}}</b>{{summary(card.conditions)}}</div>
       <div v-if="card.operation==='save' && current && active && !done"><b>准备保存</b>{{summary(current.conditions)}}</div>
       <template v-if="active && !done">
@@ -60,5 +73,7 @@ async function confirm() {
 .memory-card{background:#f5f8ff;border:1px solid #dce5fb;padding:12px;border-radius:12px;margin-top:10px;color:#344464;white-space:normal;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 b,small{display:block}b{color:#1a315f}small{color:#526584;margin-top:4px}div+div{margin-top:8px}
 button{width:100%;padding:9px;margin-top:10px;border-radius:9px;background:var(--blue);color:white;font-weight:600}
+ .difference{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid #d5e2f6;color:#244b8f}
+.difference span{font-weight:600;font-variant-numeric:tabular-nums}
 button.remove{color:#ac3324;background:#fff;border:1px solid #edc7c2}
 </style>
