@@ -10,10 +10,10 @@ import Detail from './Detail.vue'
 
 import CartPanel from '../customer/CartPanel.vue'
 
-import ShoppingAssistant from '../assistant/ShoppingAssistant.vue'
+import AssistantEntry from '../assistant/AssistantEntry.vue'
 import { assistantKey } from '../assistant/assistant'
 
-const assistant = ref<InstanceType<typeof ShoppingAssistant>>()
+const assistant = ref<InstanceType<typeof AssistantEntry>>()
 provide(assistantKey, page => assistant.value?.open(page))
 
 function viewSku(sku: string) {
@@ -97,7 +97,7 @@ function browse(saved = false) {
       <Account ref="accountPanel" />
     </nav>
   </header>
-  <ShoppingAssistant ref="assistant" @login="accountPanel?.open()" @product="viewSku"
+  <AssistantEntry ref="assistant" @login="accountPanel?.open()" @product="viewSku"
     @cart="cartPanel?.open()" @orders="cartPanel?.open(true, true)" @recover="cartPanel?.open(true, false, true)" />
   <main>
     <div class="update-banner" role="status" v-if="message">

@@ -64,6 +64,7 @@ Redis 连接失败时降级到原来的本地锁和 SQLite 版本检查，允许
 
 - **发布确认**回答消息是否成功交给 RabbitMQ。投递失败或回执丢失，领取到期后可再次投递。旧发布者不能覆盖后来的领取标记。
 - **消费确认**回答业务是否处理完。处理完成但 ACK 丢失时，重复消息查不到未处理事件，不会再次释放库存。识别不了或处理失败的消息进入 expiry.failed，避免无限循环。
+- **已发布事件的回执核对**由各实例竞争执行。到期超过 5 秒仍没有回执时，复用消费事务处理，领取者失败后 30 秒可重领。详见[清空队列与回执回滚实验](36-到期事件接管与故障注入.md)。
 - **数据库补偿**仍每 30 秒检查超时订单。队列积压、转发失败或支付核实后重新回到待付款时，扫描可以补漏。正常付款期限为 15 分钟。到期消息只提供提醒，最终以数据库和支付状态为准。
 
 [事务写入](../../backend/salegent-server/src/main/java/com/salegent/service/impl/OrderServiceImpl.java) · [事件领取](../../backend/salegent-server/src/main/java/com/salegent/mapper/ExpiryMapper.java) · [投递、确认与消费](../../backend/salegent-server/src/main/java/com/salegent/messaging/ExpiryBroker.java) · [消费事务](../../backend/salegent-server/src/main/java/com/salegent/messaging/ExpiryProcessor.java)

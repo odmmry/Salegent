@@ -92,6 +92,46 @@ class OrderIT {
     }
 
     @Test
+    void soldOutSecondLineDoesNotReserveTheFirstOrRemoveCartItems() {
+        long owner = buyer("bundle_shortage");
+        cart.add(owner, "SP-AIR13-2");
+        cart.add(owner, "SP-AIR13-1");
+        OrderVO draft = orders.preview(owner);
+        assertEquals(2, draft.items().size());
+        int before = reserved();
+        jdbc.update("UPDATE inventory SET on_hand=reserved WHERE sku_id='SP-AIR13-2'");
+        session.clearCache();
+        var failure = assertThrows(ResponseStatusException.class, () -> orders.confirm(owner, draft.proposalId()));
+        assertEquals(409, failure.getStatusCode().value());
+        assertEquals("库存不足，请重新结算", failure.getReason());
+        assertEquals(before, reserved());
+        assertEquals(2, cart.list(owner).count());
+        assertTrue(orders.history(owner).isEmpty());
+    }
+
+    @Test
+    void expiredDraftCannotReserveButAnExpiredReceiptStillReturnsItsOrder() {
+        long owner = buyer("expired_receipt");
+        cart.add(owner, "SP-AIR13-1");
+        int before = reserved();
+        String stale = orders.preview(owner).proposalId();
+        String used = orders.preview(owner).proposalId();
+        var order = orders.confirm(owner, used);
+        jdbc.update("UPDATE checkout_proposal SET expires_at=0 WHERE customer_id=?", owner);
+        session.clearCache();
+        var replay = orders.confirm(owner, used);
+        assertEquals(0L, replay.expiresAt());
+        assertEquals(order.orderId(), replay.orderId());
+        assertEquals(order.status(), replay.status());
+        assertEquals(order.items(), replay.items());
+        var failure = assertThrows(ResponseStatusException.class, () -> orders.confirm(owner, stale));
+        assertEquals(409, failure.getStatusCode().value());
+        assertEquals("确认单已过期，请重新结算", failure.getReason());
+        assertEquals(before + 1, reserved());
+        assertEquals(1, orders.history(owner).size());
+    }
+
+    @Test
     void rejectChangedPriceAndOtherCustomer() {
         long owner = buyer("order_test_b");
         long other = buyer("order_test_c");

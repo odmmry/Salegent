@@ -1,3 +1,4 @@
+import { customerRequest } from './customerRequest'
 import { request } from '../utils/request'
 
 export const labels = {
@@ -19,9 +20,9 @@ export interface Refund {
 }
 export type Decision = 'APPROVE' | 'REJECT' | 'RECEIVE' | 'RESHIP'
 
-export const myRefunds = () => request<Refund[]>('/user/refunds', { cache: 'no-store' })
+export const myRefunds = () => customerRequest<Refund[]>('/user/refunds', { cache: 'no-store' })
 export function submitRefund(path: string, data: object) {
-  return request<Refund>('/user/refunds/' + path, {
+  return customerRequest<Refund>('/user/refunds/' + path, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
   })
 }
@@ -46,4 +47,4 @@ export interface RefundOptions {
 }
 
 export const refundOptions = (id: string) =>
-  request<RefundOptions>('/user/refunds/' + id + '/options', {cache:'no-store'})
+  customerRequest<RefundOptions>('/user/refunds/' + id + '/options', {cache:'no-store'})

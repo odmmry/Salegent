@@ -1,3 +1,4 @@
+import { tabSignal } from './tabSignal'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { currentCustomer, changeAccount, type Customer } from '../api/account'
@@ -32,13 +33,25 @@ export const useAccount = defineStore('account', () => {
     }
   }
 
+  let checkAfterSubmit = false
+  const notify = tabSignal('account', () => {
+    apply(null)
+    if (pending.value) checkAfterSubmit = true
+    else void restore()
+  })
+
   async function submit(action: 'login' | 'register' | 'logout', username: string, password: string) {
     revision++
     pending.value = true
     try {
       apply(await changeAccount(action, action === 'logout' ? undefined : { username, password }))
+      notify()
     } finally {
       pending.value = false
+      if (checkAfterSubmit) {
+        checkAfterSubmit = false
+        await restore()
+      }
     }
   }
   return { customer, enabled, pending, restore, submit }

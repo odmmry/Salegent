@@ -1,3 +1,5 @@
+import { customerRequest } from './customerRequest'
+import { useCart } from '../stores/cart'
 import { request, RequestError } from '../utils/request'
 import { useCheckout } from '../stores/checkout'
 
@@ -26,7 +28,7 @@ export interface Order {
 
 const base = '/user/orders'
 function post(path: string, signal?: AbortSignal) {
-  return request<Order>(base + path, {
+  return customerRequest<Order>(base + path, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal,
   })
 }
@@ -39,6 +41,7 @@ export async function preview() {
 // 购物车和对话结算共用同一个入口。请求发出前先留编号，超时、断网或身份失效时保留。
 export async function confirmOrder(id: string) {
   const checkout = useCheckout()
+  const cart = useCart()
   checkout.begin(id)
   try {
     const order = await post('/confirm/' + id, AbortSignal.timeout(15000))
@@ -47,21 +50,24 @@ export async function confirmOrder(id: string) {
   } catch (e) {
     if (e instanceof RequestError && [404, 409].includes(e.status)) checkout.finish(id)
     throw e
+  } finally {
+    // 提交结果未知时，另一页同样需要重新查购物车。这里不重试提交。
+    cart.orderChanged()
   }
 }
 
-export const lookupProposal = (id: string) => request<Order>(base + '/proposals/' + id, {
+export const lookupProposal = (id: string) => customerRequest<Order>(base + '/proposals/' + id, {
   cache: 'no-store', signal: AbortSignal.timeout(15000),
 })
-export const discardProposal = (id: string) => request<null>(base + '/proposals/' + id, {
+export const discardProposal = (id: string) => customerRequest<null>(base + '/proposals/' + id, {
   method: 'DELETE', signal: AbortSignal.timeout(15000),
 })
 export const cancelOrder = (orderId: string) => post('/' + orderId + '/cancel')
-export const myOrders = () => request<Order[]>(base, { cache: 'no-store' })
+export const myOrders = () => customerRequest<Order[]>(base, { cache: 'no-store' })
 
 export type Scenario = 'SUCCESS' | 'DECLINE' | 'DELAYED' | 'DUPLICATE' | 'LOST' | 'DROP_RESPONSE'
 export function pay(orderId: string, requestId: string, scenario: Scenario) {
-  return request<string>(base + '/' + orderId + '/payments', {
+  return customerRequest<string>(base + '/' + orderId + '/payments', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ requestId, scenario }),
   })

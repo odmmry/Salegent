@@ -135,6 +135,7 @@ SQL
 
 "${client[@]}" salegent <backend/sql/017_product_attributes.sql
 "${client[@]}" salegent <backend/sql/018_capacity_attribute.sql
+"${client[@]}" salegent <backend/sql/019_expiry_receipts.sql
 "${client[@]}" salegent <<SQL
 GRANT INSERT ON salegent.spec_template TO 'catalog_editor'@'127.0.0.1';
 GRANT INSERT ON salegent.category TO 'catalog_editor'@'127.0.0.1';

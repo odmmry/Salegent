@@ -59,6 +59,7 @@ defineExpose({open})
         <OrderPanel v-if="mode !== 'cart'" :key="account.customer?.id" :mode="mode" @back="back" />
         <template v-else>
         <button v-if="checkout.pendingId" class="recover" @click="mode = 'recover'">核对上次下单结果</button>
+        <p v-if="cart.stale" role="status">{{ cart.busy ? '正在核对购物车…' : '购物车尚未核实，请刷新后再操作。' }}</p>
         <p v-if="cart.error"  role="alert">{{ cart.error }}</p>
         <button class="ask-context" @click="ask($event, {kind:'cart',label:'我的购物车'})">✦ 问问购物助手</button>
           <div class="rows" v-if="cart.data">
@@ -71,11 +72,11 @@ defineExpose({open})
               <div class="controls">
                 <strong>{{ money(row.unitFen) }}</strong>
                 <div class="stepper">
-                  <button aria-label="减少一件" :disabled="cart.busy || row.quantity <= 1" @click="cart.run('PATCH', row.skuId)">−</button>
+                  <button aria-label="减少一件" :disabled="cart.busy || cart.stale || row.quantity <= 1" @click="cart.run('PATCH', row.skuId)">−</button>
                   {{ row.quantity }}
-                  <button aria-label="增加一件" :disabled="cart.busy || row.quantity >= row.available" @click="cart.run('POST', row.skuId)">+</button>
+                  <button aria-label="增加一件" :disabled="cart.busy || cart.stale || row.quantity >= row.available" @click="cart.run('POST', row.skuId)">+</button>
                 </div>
-                <button :disabled="cart.busy" @click="cart.run('DELETE', row.skuId)">移除</button>
+                <button :disabled="cart.busy || cart.stale" @click="cart.run('DELETE', row.skuId)">移除</button>
               </div>
             </div>
           </article>
@@ -85,7 +86,7 @@ defineExpose({open})
         <div v-if="cart.data?.count" class="summary">
           <div>可购 {{ cart.data.payableCount }} 件 · 含运费<small>加入购物车不会锁定价格和库存</small></div>
           <strong>合计 {{ money(cart.data.totalFen) }}</strong>
-          <button class="checkout" :disabled="cart.busy || !cart.data.payableCount || !!checkout.pendingId" @click="mode = 'checkout'">去结算</button>
+          <button class="checkout" :disabled="cart.busy || cart.stale || !cart.data.payableCount || !!checkout.pendingId" @click="mode = 'checkout'">去结算</button>
         </div>
         </template>
       </section>

@@ -18,10 +18,14 @@ public class CustomerIdentityAdvice {
 
     @ModelAttribute("owner")
     public CustomerVO owner(@CookieValue(name = CustomerTokenService.COOKIE, required = false) String token,
+                            @RequestHeader(name = "X-Expected-Customer", required = false) String expected,
                             HttpServletResponse response) {
         response.setHeader("Cache-Control", "no-store");
         CustomerVO customer = tokens.current(token);
         if (customer == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "请先登录");
+        // 仅防止旧页面误用刚切换的 Cookie。归属始终取自已验签的身份。
+        if (expected != null && !Long.toString(customer.id()).equals(expected))
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "登录账号已变化，请重新核对");
         return customer;
     }
 

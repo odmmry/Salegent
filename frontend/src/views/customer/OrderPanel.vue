@@ -33,6 +33,8 @@ const scenario = ref<Scenario>('SUCCESS')
 const requestId = ref('')
 const draft = computed(() => orders.value[0]?.orderId === null)
 const reviewed = ref(false)
+const previewVersion = ref(cart.version)
+const expired = computed(() => previewVersion.value !== cart.version)
 const now = ref(Date.now() / 1000)
 const format = (seconds: number) => new Date(seconds * 1000).toLocaleString('zh-CN', { hour12: false })
 const timer = window.setInterval(() => { now.value = Date.now() / 1000 }, 1000)
@@ -97,6 +99,8 @@ onMounted(() => {
 // 核对只读。确认单仍有效时，由用户选择重试同一编号或使它失效。
 async function run(action: 'preview' | 'history' | 'confirm' | 'cancel' | 'lookup' | 'discard', id = '') {
   if (pending.value || account.customer?.id !== owner) return
+  if (action === 'confirm' && expired.value) return
+  if (action === 'preview' || action === 'lookup') previewVersion.value = cart.version
   pending.value = true
   reviewed.value = false
   error.value = message.value = ''
@@ -132,7 +136,8 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel' | 'looku
       confirmCancel.value = ''
       message.value = result.status === 'CLOSED' ? '订单已关闭，预占已释放。'
         : result.status === 'PENDING_PAYMENT' ? '订单已创建，已为你预留库存。' : '已找回订单，请查看当前状态。'
-      await Promise.all([cart.run(), shop.load(true)])
+      if (action === 'cancel') await Promise.all([cart.run(), shop.load(true)])
+      else await shop.load(true)
     }
   } catch (e) {
     if (disposed || owner !== account.customer?.id) return
@@ -184,7 +189,8 @@ async function run(action: 'preview' | 'history' | 'confirm' | 'cancel' | 'looku
       <template v-if="!order.orderId">
         <p>仅提交以上商品。确认后请在 15 分钟内完成模拟付款。不会扣取真实资金。</p>
         <small>请在 {{ format(order.expiresAt) }} 前确认</small>
-        <button class="primary" :disabled="pending" @click="run('confirm', order.proposalId)">{{ reviewed ? '用原确认单重试' : '确认下单' }}</button>
+        <p v-if="expired && !pending" role="alert">购物车已变更，当前确认单已停用。{{ reviewed ? '请先核对原订单或放弃本次结算。' : '请返回购物车重新核对。' }}</p>
+        <button v-else class="primary" :disabled="pending" @click="run('confirm', order.proposalId)">{{ reviewed ? '用原确认单重试' : '确认下单' }}</button>
         <button v-if="reviewed" class="abandon" :disabled="pending" @click="run('discard', order.proposalId)">放弃本次结算，保留购物车</button>
       </template>
       <template v-else-if="order.status === 'PENDING_PAYMENT' && order.deadline">

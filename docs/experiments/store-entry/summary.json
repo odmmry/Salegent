@@ -1,0 +1,47 @@
+{
+  "chromium": "147.0.7727.15",
+  "node": "v25.9.0",
+  "before": {
+    "initial": {
+      "files": [
+        "/assets/ShipmentTimeline-CZWZRSwa.js",
+        "/assets/index-DB0xOBH1.js",
+        "/assets/product-DYaNvqaA.js"
+      ],
+      "jsBytes": 170786,
+      "jsGzipBytes": 64668
+    },
+    "opened": {
+      "files": [
+        "/assets/ShipmentTimeline-CZWZRSwa.js",
+        "/assets/index-DB0xOBH1.js",
+        "/assets/product-DYaNvqaA.js"
+      ],
+      "jsBytes": 170786,
+      "jsGzipBytes": 64668
+    }
+  },
+  "after": {
+    "initial": {
+      "files": [
+        "/assets/ShipmentTimeline-CSqEeZro.js",
+        "/assets/index-BO56uUq-.js",
+        "/assets/index-DyW09By5.js"
+      ],
+      "jsBytes": 129277,
+      "jsGzipBytes": 50617
+    },
+    "opened": {
+      "files": [
+        "/assets/ShipmentTimeline-CSqEeZro.js",
+        "/assets/ShoppingAssistant-D3JsbGpp.js",
+        "/assets/index-BO56uUq-.js",
+        "/assets/index-DyW09By5.js",
+        "/assets/paymentInquiry-BaxDBYsF.js"
+      ],
+      "jsBytes": 175261,
+      "jsGzipBytes": 67778
+    }
+  },
+  "failureIsolated": true
+}

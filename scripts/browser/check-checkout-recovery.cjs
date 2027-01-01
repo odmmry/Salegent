@@ -303,6 +303,7 @@ async function run() {
     assert.equal(await button('确认覆盖方案').count(),0)
     assert.deepEqual(errors,[])
     console.log('PASS 移动宽度展示新旧预算，仅确认后提交版本与快照，冲突后停用旧卡。')
+    await require('./check-cart-tabs.cjs')(browser, url)
   } finally {
     await browser.close()
   }

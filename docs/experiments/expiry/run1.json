@@ -1,0 +1,20 @@
+{
+  "purged": 10,
+  "replacements": 2,
+  "timeout": 8,
+  "paid": 1,
+  "cancelled": 1,
+  "reserved_delta": 0,
+  "event_lag_seconds": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ]
+}

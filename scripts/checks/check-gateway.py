@@ -590,6 +590,9 @@ def exercise(folder, log):
             return run(database, sql, store, port)
         carrier = tracking()
         if os.getenv("SALEGENT_MIDDLEWARE_TEST") == "1":
+            if os.getenv("SALEGENT_TAKEOVER_TEST") == "1":
+                from check_takeover import exercise as takeover
+                return takeover(store, stop, bank, database, sql, call, pay, status, wait_for, port)
             from check_middleware import exercise_infra
             return exercise_infra(store, stop, bank, database, sql, call, pay, status, wait_for, base)
         app = store()

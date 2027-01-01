@@ -1,0 +1,687 @@
+{
+  "mysql": "8.4.13",
+  "jvms": 2,
+  "pool_per_jvm": 4,
+  "warmup_each": 16,
+  "initial": {
+    "SP-AIR13-1": {
+      "on_hand": 8,
+      "reserved": 0,
+      "available": 8
+    },
+    "SP-AIR13-2": {
+      "on_hand": 4,
+      "reserved": 0,
+      "available": 4
+    }
+  },
+  "forced_rollback": {
+    "held_first_waited_second": true,
+    "status": 409,
+    "orders": 0,
+    "cart_rows": 2,
+    "stock": {
+      "SP-AIR13-1": {
+        "on_hand": 8,
+        "reserved": 0,
+        "available": 8
+      },
+      "SP-AIR13-2": {
+        "on_hand": 0,
+        "reserved": 0,
+        "available": 0
+      }
+    }
+  },
+  "service_sha256": "9c6665131f9f918a63e241704e24b5c8d3a3d1eeb730072a80404f515087df77",
+  "runs": [
+    {
+      "case": "rush",
+      "concurrency": 64,
+      "round": 1,
+      "ok": 8,
+      "shortage409": 2,
+      "generic409": 54,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 56,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 70.12,
+        "p95": 126.45,
+        "p99": 130.0,
+        "p100": 130.0
+      },
+      "start_spread_ms": 8.83,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 44,
+      "lock_row_lock_waits": 8,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 64,
+      "round": 1,
+      "ok": 64,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 84.65,
+        "p95": 124.93,
+        "p99": 128.63,
+        "p100": 128.63
+      },
+      "start_spread_ms": 13.88,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 424,
+      "lock_row_lock_waits": 63,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 64,
+      "round": 1,
+      "ok": 4,
+      "shortage409": 3,
+      "generic409": 57,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 120,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 150.84,
+        "p95": 200.86,
+        "p99": 214.01,
+        "p100": 214.01
+      },
+      "start_spread_ms": 20.51,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 146,
+      "lock_row_lock_waits": 36,
+      "inventory_updates": 68
+    },
+    {
+      "case": "rush",
+      "concurrency": 100,
+      "round": 1,
+      "ok": 8,
+      "shortage409": 2,
+      "generic409": 90,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 92,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 150.06,
+        "p95": 210.53,
+        "p99": 236.88,
+        "p100": 248.65
+      },
+      "start_spread_ms": 40.71,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 99,
+      "lock_row_lock_waits": 8,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 100,
+      "round": 1,
+      "ok": 100,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 121.8,
+        "p95": 205.13,
+        "p99": 207.78,
+        "p100": 208.04
+      },
+      "start_spread_ms": 16.82,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 689,
+      "lock_row_lock_waits": 99,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 100,
+      "round": 1,
+      "ok": 4,
+      "shortage409": 3,
+      "generic409": 93,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 192,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 185.61,
+        "p95": 231.24,
+        "p99": 242.35,
+        "p100": 248.63
+      },
+      "start_spread_ms": 21.28,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 196,
+      "lock_row_lock_waits": 65,
+      "inventory_updates": 104
+    },
+    {
+      "case": "rush",
+      "concurrency": 64,
+      "round": 2,
+      "ok": 8,
+      "shortage409": 3,
+      "generic409": 53,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 56,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 113.56,
+        "p95": 152.61,
+        "p99": 158.4,
+        "p100": 158.4
+      },
+      "start_spread_ms": 13.31,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 81,
+      "lock_row_lock_waits": 10,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 64,
+      "round": 2,
+      "ok": 64,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 103.08,
+        "p95": 162.74,
+        "p99": 171.44,
+        "p100": 171.44
+      },
+      "start_spread_ms": 11.9,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 601,
+      "lock_row_lock_waits": 63,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 64,
+      "round": 2,
+      "ok": 4,
+      "shortage409": 3,
+      "generic409": 57,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 120,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 243.01,
+        "p95": 326.43,
+        "p99": 334.64,
+        "p100": 334.64
+      },
+      "start_spread_ms": 9.89,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 251,
+      "lock_row_lock_waits": 44,
+      "inventory_updates": 68
+    },
+    {
+      "case": "rush",
+      "concurrency": 100,
+      "round": 2,
+      "ok": 8,
+      "shortage409": 3,
+      "generic409": 89,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 92,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 133.01,
+        "p95": 225.84,
+        "p99": 229.89,
+        "p100": 229.91
+      },
+      "start_spread_ms": 26.05,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 128,
+      "lock_row_lock_waits": 10,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 100,
+      "round": 2,
+      "ok": 100,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 104.46,
+        "p95": 200.27,
+        "p99": 207.25,
+        "p100": 213.58
+      },
+      "start_spread_ms": 19.92,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 679,
+      "lock_row_lock_waits": 99,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 100,
+      "round": 2,
+      "ok": 4,
+      "shortage409": 4,
+      "generic409": 92,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 192,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 95.6,
+        "p95": 249.29,
+        "p99": 254.61,
+        "p100": 265.0
+      },
+      "start_spread_ms": 33.64,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 105,
+      "lock_row_lock_waits": 62,
+      "inventory_updates": 104
+    },
+    {
+      "case": "rush",
+      "concurrency": 64,
+      "round": 3,
+      "ok": 8,
+      "shortage409": 3,
+      "generic409": 53,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 56,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 64.33,
+        "p95": 86.81,
+        "p99": 95.1,
+        "p100": 95.1
+      },
+      "start_spread_ms": 16.78,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 52,
+      "lock_row_lock_waits": 10,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 64,
+      "round": 3,
+      "ok": 64,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 92.19,
+        "p95": 124.92,
+        "p99": 128.44,
+        "p100": 128.44
+      },
+      "start_spread_ms": 12.93,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 379,
+      "lock_row_lock_waits": 63,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 64,
+      "round": 3,
+      "ok": 4,
+      "shortage409": 4,
+      "generic409": 56,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 120,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 90.7,
+        "p95": 123.91,
+        "p99": 129.47,
+        "p100": 129.47
+      },
+      "start_spread_ms": 15.03,
+      "in_flight_before_first_return": 64,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 134,
+      "lock_row_lock_waits": 44,
+      "inventory_updates": 68
+    },
+    {
+      "case": "rush",
+      "concurrency": 100,
+      "round": 3,
+      "ok": 8,
+      "shortage409": 1,
+      "generic409": 91,
+      "unexpected": 0,
+      "orders": 8,
+      "distinct_returned": 8,
+      "cart_rows": 92,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 8,
+          "available": 0
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 123.36,
+        "p95": 184.56,
+        "p99": 208.45,
+        "p100": 212.67
+      },
+      "start_spread_ms": 50.87,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 56,
+      "lock_row_lock_waits": 8,
+      "inventory_updates": 8
+    },
+    {
+      "case": "replay",
+      "concurrency": 100,
+      "round": 3,
+      "ok": 100,
+      "shortage409": 0,
+      "generic409": 0,
+      "unexpected": 0,
+      "orders": 1,
+      "distinct_returned": 1,
+      "cart_rows": 0,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 1,
+          "available": 7
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 0,
+          "available": 4
+        }
+      },
+      "latency_ms": {
+        "p50": 98.49,
+        "p95": 142.31,
+        "p99": 144.88,
+        "p100": 146.41
+      },
+      "start_spread_ms": 30.18,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 494,
+      "lock_row_lock_waits": 99,
+      "inventory_updates": 1
+    },
+    {
+      "case": "bundle",
+      "concurrency": 100,
+      "round": 3,
+      "ok": 4,
+      "shortage409": 3,
+      "generic409": 93,
+      "unexpected": 0,
+      "orders": 4,
+      "distinct_returned": 4,
+      "cart_rows": 192,
+      "stock": {
+        "SP-AIR13-1": {
+          "on_hand": 8,
+          "reserved": 4,
+          "available": 4
+        },
+        "SP-AIR13-2": {
+          "on_hand": 4,
+          "reserved": 4,
+          "available": 0
+        }
+      },
+      "latency_ms": {
+        "p50": 149.26,
+        "p95": 203.53,
+        "p99": 210.03,
+        "p100": 211.97
+      },
+      "start_spread_ms": 28.6,
+      "in_flight_before_first_return": 100,
+      "lock_deadlocks": 0,
+      "lock_row_lock_time": 198,
+      "lock_row_lock_waits": 60,
+      "inventory_updates": 104
+    }
+  ]
+}

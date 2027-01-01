@@ -73,8 +73,7 @@ public class OrderServiceImpl implements OrderService {
         OrderRow row = lockOwned(owner, proposalId);
         OrderRow previous = orders.existing(proposalId);
         if (previous != null) return view(previous);
-        if (Instant.now().getEpochSecond() >= row.getExpiresAt())
-            throw new ResponseStatusException(CONFLICT, "确认单已过期，请重新结算");
+        checkExpiry(row, Instant.now().getEpochSecond());
         return view(row);
     }
 
@@ -93,22 +92,29 @@ public class OrderServiceImpl implements OrderService {
         OrderRow row = lockOwned(owner, proposalId);
         OrderRow previous = orders.existing(proposalId);
         if (previous != null) return view(previous);
+        // 已成交的重试仍取原单。失效的未成交请求不再排队争抢购物车和库存。
+        checkExpiry(row, Instant.now().getEpochSecond());
         List<Line> lines = view(row).items();
         for (Line line : lines) {
             if (!Objects.equals(orders.lockQuantity(owner, line.skuId()), line.quantity())
                     || orders.lockListing(line.skuId()) == null) throw changed();
         }
-        Map<String, Line> latest = new HashMap<>();
-        for (CartVO.Item item : cart.list(owner).items()) {
-            if (item.issue() == null) latest.put(item.skuId(), snapshot(item));
-        }
+        Map<String, CartVO.Item> latest = new HashMap<>();
+        for (CartVO.Item item : cart.list(owner).items()) latest.put(item.skuId(), item);
+        // 先核完整单。后面的商品已缺货时，避免给前面的热销商品加写锁后再回滚。
         for (Line line : lines) {
-            if (!line.equals(latest.get(line.skuId()))) throw changed();
-            if (orders.reserve(line) != 1) throw new ResponseStatusException(CONFLICT, "库存不足，请重新结算");
+            CartVO.Item item = latest.get(line.skuId());
+            if (item == null || !line.equals(snapshot(item))) throw changed();
+            if (item.available() < line.quantity()) throw shortage();
+            if (item.issue() != null) throw changed();
+        }
+        // 普通读只用于提前拒绝。预占仍以数据库条件更新为准，任一行失败回滚整单。
+        for (Line line : lines) {
+            if (orders.reserve(line) != 1) throw shortage();
             cartItems.remove(owner, line.skuId());
         }
         long now = Instant.now().getEpochSecond();
-        if (now >= row.getExpiresAt()) throw new ResponseStatusException(CONFLICT, "确认单已过期，请重新结算");
+        checkExpiry(row, now);
         row.setOrderId(UUID.randomUUID().toString());
         row.setCreatedAt(now);
         row.setDeadline(now + paymentSeconds);
@@ -143,6 +149,14 @@ public class OrderServiceImpl implements OrderService {
         row.setStatus("CLOSED");
         row.setCloseReason(reason);
         return view(row);
+    }
+
+    private void checkExpiry(OrderRow row, long now) {
+        if (now >= row.getExpiresAt()) throw new ResponseStatusException(CONFLICT, "确认单已过期，请重新结算");
+    }
+
+    private ResponseStatusException shortage() {
+        return new ResponseStatusException(CONFLICT, "库存不足，请重新结算");
     }
 
     private ResponseStatusException changed() {

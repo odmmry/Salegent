@@ -96,7 +96,7 @@ public class ExpiryBroker {
                 publisher.basicPublish("", wait > 0 ? delay : ready, true, props, id.getBytes(StandardCharsets.UTF_8));
                 publisher.waitForConfirmsOrDie(3000);
                 if (returned.get()) throw new IOException("到期队列不存在");
-                events.confirmed(id, token);
+                events.confirmed(id, token, row.getDeadline());
             }
         } catch (Exception e) {
             // 未确认或确认后未记账的消息允许重投，旧发布者不能覆盖已接手的领取标记。

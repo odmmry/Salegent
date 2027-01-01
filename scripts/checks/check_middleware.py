@@ -101,7 +101,7 @@ def exercise_infra(store, stop, bank, database, sql, call, pay, status, wait_for
         return next(v for g in product()["groups"] for v in g["variants"] if v["skuId"]=="SP-AIR13-1")
 
     report = {}
-    bank()
+    gateway = bank()
     app = store(SALEGENT_REDIS_ENABLED="false", SALEGENT_RABBIT_ENABLED="false",
                 SALEGENT_ORDER_PAYMENTSECONDS="6", SALEGENT_ORDER_SWEEPSTARTMS="11000")
     call("account/register", {"username":"middleware_test","password":secrets.token_hex(12)})
@@ -115,9 +115,9 @@ def exercise_infra(store, stop, bank, database, sql, call, pay, status, wait_for
     print("PASS baseline", report)
     stop(app)
 
-    def integrated(local="true"):
+    def integrated(local="true", sweep="180000"):
         return store(SALEGENT_REDIS_ENABLED="true", SALEGENT_REDIS_LOCAL=local, SALEGENT_RABBIT_ENABLED="true",
-                     SALEGENT_ORDER_PAYMENTSECONDS="6", SALEGENT_ORDER_SWEEPSTARTMS="180000")
+                     SALEGENT_ORDER_PAYMENTSECONDS="6", SALEGENT_ORDER_SWEEPSTARTMS=sweep)
     app = integrated("false")
     os.environ["SALEGENT_REDIS_ENABLED"]="true"
     redis = Redis(host="127.0.0.1",port=int(os.environ["SALEGENT_REDIS_PORT"]),
@@ -199,8 +199,21 @@ def exercise_infra(store, stop, bank, database, sql, call, pay, status, wait_for
         stop(app)
     finally:
         compose("exec","-T","rabbit","rabbitmqctl","start_app")
-    integrated()
+    app = integrated()
     wait_for(lambda: event(offline,"handled_at IS NOT NULL"))
     assert status(offline)=="CLOSED" and inventory()==reserved
     print("PASS RabbitMQ 不可用时下单并杀掉商城，重启后从未投递事件恢复")
+    # 付款正在核实时不能释放。回执已经完成，支付后来失败时要由常规扫描再次核对。
+    stop(gateway)
+    uncertain, _ = pay("DECLINE")
+    wait_for(lambda: event(uncertain, "handled_at IS NOT NULL"))
+    assert status(uncertain) == "PAYMENT_VERIFYING" and inventory() == reserved + 1
+    bank()
+    wait_for(lambda: status(uncertain) == "PENDING_PAYMENT", seconds=32)
+    assert inventory() == reserved + 1
+    stop(app)
+    integrated(sweep="1000")
+    wait_for(lambda: status(uncertain) == "CLOSED")
+    assert event(uncertain, "handled_at IS NOT NULL") and inventory() == reserved
+    print("PASS 到期时支付核实中保留预占，网关恢复后判定失败，普通扫描再关单释放")
     Path(".tools/middleware-report.json").write_text(json.dumps(report,indent=2)+"\n")

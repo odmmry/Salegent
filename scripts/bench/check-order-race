@@ -1,0 +1,100 @@
+#!/bin/bash
+# 只允许本机临时实例。标准输出仅包含聚合结果。
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+umask 077
+tmp=$(mktemp -d /tmp/salegent-race.XXXXXXXX)
+dbpid= java_pid= second_pid=
+cleanup() {
+  local pid
+  for pid in "$second_pid" "$java_pid" "$dbpid"; do
+    if [[ -n "$pid" ]]; then
+      kill "$pid" 2>/dev/null || true
+      wait "$pid" 2>/dev/null || true
+    fi
+  done
+  rm -rf -- "$tmp"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+trap 'echo "Temporary benchmark failed" >&2; grep -Eh "ERROR|Caused by:" "$tmp"/*.log 2>/dev/null | tail -n 8 >&2 || true' ERR
+mysql_home="${MYSQL_HOME:-$(brew --prefix mysql@8.4)}"
+java="${JAVA_HOME:-$PWD/.tools/amazon-corretto-21.jdk/Contents/Home}/bin/java"
+[[ -x "$java" ]] || java=java
+if [[ $# -gt 1 || (${1:-} != "" && ${1:-} != --baseline && ${1:-} != --integration) ]]; then
+  echo "usage: $0 [--baseline|--integration]" >&2
+  exit 2
+fi
+rsync -aq --exclude target backend/ "$tmp/backend/"
+service=salegent-server/src/main/java/com/salegent/service/impl/OrderServiceImpl.java
+if [[ ${1:-} = --baseline ]]; then
+  git show "3f6ab1f99c9f55e328866b6c7b88fd7cb636cda9:backend/$service" > "$tmp/backend/$service"
+fi
+read -r db api second < <(python3 - <<'PY'
+import socket
+sockets = [socket.socket() for _ in range(3)]
+for sock in sockets:
+    sock.bind(("127.0.0.1", 0))
+print(*(s.getsockname()[1] for s in sockets))
+PY
+)
+mysqld=("$mysql_home/bin/mysqld" --no-defaults "--basedir=$mysql_home" "--datadir=$tmp/data" "--log-error=$tmp/mysql.log")
+"${mysqld[@]}" --initialize-insecure
+secret=$(openssl rand -hex 24)
+printf "[client]\npassword=%s\n" "$secret" > "$tmp/client.cnf"
+printf "ALTER USER 'root'@'localhost' IDENTIFIED BY '%s';\n" "$secret" > "$tmp/init"
+"${mysqld[@]}" --bind-address=127.0.0.1 --port="$db" --skip-name-resolve --socket="$tmp/db.sock" \
+  --init-file="$tmp/init" --pid-file="$tmp/mysql.pid" --mysqlx=OFF --skip-log-bin --secure-file-priv=NULL &
+dbpid=$!
+sql=("$mysql_home/bin/mysql" "--defaults-file=$tmp/client.cnf" --protocol=socket "--socket=$tmp/db.sock" -uroot -Ns --default-character-set=utf8mb4)
+for i in {1..100}; do
+  if "${sql[@]}" -e 'SELECT 1' >/dev/null 2>&1; then break; fi
+  kill -0 "$dbpid"
+  sleep .1
+done
+export SALEGENT_DB_PASSWORD=$(openssl rand -hex 24)
+"${sql[@]}" <<SQL
+CREATE DATABASE order_race CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+CREATE USER 'racer'@'127.0.0.1' IDENTIFIED BY '$SALEGENT_DB_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE ON order_race.* TO 'racer'@'127.0.0.1';
+SQL
+for path in "$tmp"/backend/sql/[0-9]*.sql; do
+  "${sql[@]}" order_race < "$path"
+  if [[ "$path" = "$tmp"/backend/sql/001_* ]]; then
+    python3 scripts/data/seed_catalog.py | "${sql[@]}" order_race
+  fi
+done
+export SPRING_PROFILES_ACTIVE=mysql SPRING_DATASOURCE_USERNAME=racer
+export SPRING_DATASOURCE_URL="jdbc:mysql://127.0.0.1:$db/order_race?sslMode=REQUIRED&characterEncoding=UTF-8"
+export SALEGENT_JWT_KEY=$(openssl rand -base64 32) SALEGENT_COOKIE_SECURE=false
+export SALEGENT_GATEWAY_KEY=$(openssl rand -hex 32) SALEGENT_TRACKING_KEY=$(openssl rand -hex 32)
+export SALEGENT_GATEWAY_WORKER=false SALEGENT_ORDER_SWEEPSTARTMS=2592000000 SALEGENT_TRACKING_INTERVAL_MS=2592000000
+export SALEGENT_REDIS_ENABLED=false SALEGENT_RABBIT_ENABLED=false
+export AGENT_URL=http://127.0.0.1:1 SALEGENT_TRACKING_URL=http://127.0.0.1:1 SALEGENT_GATEWAY_URL=http://127.0.0.1:1
+export SALEGENT_STORE_URL="http://127.0.0.1:$api"
+export SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT=4000
+if [[ ${1:-} = --integration ]]; then
+  scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am \
+    -Dtest=OrderIT,CartIT,PaymentIT -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
+  grep -h 'Tests run' "$tmp/backend/salegent-server/target/surefire-reports/"*.txt
+  exit 0
+fi
+scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am -DskipTests package >"$tmp/build.log" 2>&1
+jar="$tmp/backend/salegent-server/target/salegent-server-0.1.0.jar"
+start() {
+  SERVER_PORT="$1" SERVER_ADDRESS=127.0.0.1 "$java" -XX:ActiveProcessorCount=4 -Xmx320m -jar "$jar" >"$tmp/$1.log" 2>&1 &
+}
+start "$api"
+java_pid=$!
+start "$second"
+second_pid=$!
+for p in "$api" "$second"; do
+  for i in {1..200}; do
+    kill -0 "$java_pid" "$second_pid"
+    if grep -q "Tomcat started on port $p " "$tmp/$p.log"; then break; fi
+    sleep .2
+  done
+  grep -q "Tomcat started on port $p " "$tmp/$p.log"
+  curl --noproxy '*' -fsS --max-time 5 "http://127.0.0.1:$p/api/user/product/schema" >/dev/null
+done
+python3 -I scripts/bench/order_race.py "$tmp" "$mysql_home/bin/mysql" "$api" "$second" "$service" "${1:-}"

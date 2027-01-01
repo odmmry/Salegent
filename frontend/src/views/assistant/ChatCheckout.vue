@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** 用户点核对后才创建 Java 确认单。未知结果复用原确认单，绝不重建订单重试。 */
-import { ref, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { preview, confirmOrder, type Order } from '../../api/orders'
 import { RequestError } from '../../utils/request'
 import { money } from '../../utils/product'
@@ -15,6 +15,8 @@ const owner = account.customer?.id
 const cart = useCart()
 const checkout = useCheckout()
 const order = ref<Order>()
+const previewVersion = ref(cart.version)
+const stale = computed(() => !!order.value && previewVersion.value !== cart.version)
 const previousTotal = ref<number>()
 const state = ref<'start'|'review'|'unknown'|'changed'|'done'>('start')
 const busy = ref(false)
@@ -24,7 +26,12 @@ onUnmounted(()=>{ disposed=true })
 
 async function execute(){
   if (!owner || owner!==account.customer?.id || props.disabled || props.expired || busy.value || state.value==='done') return
+  if (stale.value) {
+    previousTotal.value = order.value?.totalFen
+    order.value = undefined
+  }
   const target = order.value?.proposalId
+  if (!target) previewVersion.value = cart.version
   busy.value=true
   emit('working', true)
   error.value=''
@@ -33,7 +40,6 @@ async function execute(){
     if (disposed || owner!==account.customer?.id) return
     order.value=row
     state.value=row.orderId ? 'done':'review'
-    if (row.orderId) await cart.run()
   } catch(e) {
     if (e instanceof RequestError && e.status===401) await account.restore()
     else if (e instanceof RequestError && [404,409].includes(e.status)) {
@@ -63,6 +69,10 @@ async function execute(){
       <button :disabled="disabled" @click="emit('recover')">核对上次下单结果</button>
     </template>
     <template v-else-if="expired">旧确认已失效，请重新核对购物车。</template>
+    <template v-else-if="stale && !busy">
+      <p role="alert">购物车已变更，请重新核对商品和金额。</p>
+      <button :disabled="disabled" @click="execute">重新核对购物车</button>
+    </template>
     <template v-else>
       <template v-if="order">
         <strong>核对本次结算 · 仅包含可购买商品</strong>

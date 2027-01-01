@@ -1,4 +1,4 @@
-import { request } from '../utils/request'
+import { customerRequest } from './customerRequest'
 
 export interface CartItem {
   skuId: string
@@ -18,7 +18,7 @@ export interface Cart {
 }
 
 export function readCart() {
-  return request<Cart>('/user/cart', { cache: 'no-store' })
+  return customerRequest<Cart>('/user/cart', { cache: 'no-store', signal: AbortSignal.timeout(10000) })
 }
 
 export function editCart(skuId: string, method: 'POST' | 'PATCH' | 'DELETE', expectedUnitFen?: number, expectedContentVersion?: number) {
@@ -26,7 +26,7 @@ export function editCart(skuId: string, method: 'POST' | 'PATCH' | 'DELETE', exp
   if (expectedUnitFen !== undefined) params.set('expectedUnitFen', String(expectedUnitFen))
   if (expectedContentVersion !== undefined) params.set('expectedContentVersion', String(expectedContentVersion))
   const quote = params.size ? '?' + params : ''
-  return request<Cart>('/user/cart/' + encodeURIComponent(skuId) + quote, {
-    method, headers: { 'Content-Type': 'application/json' }, body: '{}',
+  return customerRequest<Cart>('/user/cart/' + encodeURIComponent(skuId) + quote, {
+    method, signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json' }, body: '{}',
   })
 }

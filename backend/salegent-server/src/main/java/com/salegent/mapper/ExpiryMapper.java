@@ -24,10 +24,27 @@ public interface ExpiryMapper {
     int claim(@Param("id") String id, @Param("token") String token);
 
     @Update("""
-        UPDATE expiry_outbox SET published_at=UNIX_TIMESTAMP(),claim=NULL
+        UPDATE expiry_outbox SET published_at=UNIX_TIMESTAMP(),claim=NULL,
+            next_attempt=GREATEST(#{deadline},UNIX_TIMESTAMP())+5
         WHERE order_id=#{id} AND claim=#{token}
         """)
-    int confirmed(@Param("id") String id, @Param("token") String token);
+    int confirmed(@Param("id") String id, @Param("token") String token, @Param("deadline") long deadline);
+
+    // 发布后的 next_attempt 是最早核对时间。旧版本未记录此时间，因此还要核对真实截止时间。
+    @Select("""
+        SELECT e.order_id FROM expiry_outbox e JOIN sale_order o USING(order_id)
+        WHERE e.handled_at IS NULL AND e.next_attempt<=UNIX_TIMESTAMP()
+          AND e.published_at IS NOT NULL AND o.deadline<=UNIX_TIMESTAMP()-5
+        ORDER BY e.next_attempt,e.order_id LIMIT 32
+        """)
+    List<String> overdueReceipts();
+
+    @Update("""
+        UPDATE expiry_outbox SET next_attempt=UNIX_TIMESTAMP()+30
+        WHERE order_id=#{id} AND published_at IS NOT NULL AND handled_at IS NULL
+          AND next_attempt<=UNIX_TIMESTAMP()
+        """)
+    int claimRecovery(String id);
 
     @Select("""
         SELECT p.customer_id,o.deadline,o.order_id FROM expiry_outbox e

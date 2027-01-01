@@ -167,7 +167,7 @@ function open(page?: Reference) {
   else if (!resumed && continuation && !pending.value) void restoreHistory()
   nextTick(() => { input.value?.focus(); if (history.value) history.value.scrollTop = history.value.scrollHeight })
 }
-defineExpose({open})
+defineExpose({open,visible})
 function backToChat() {
   historyOpen.value = false
   nextTick(()=>input.value?.focus())
@@ -175,7 +175,7 @@ function backToChat() {
 function close() {
   historyOpen.value = false
   visible.value = false
-  opener?.focus()
+  nextTick(() => opener?.focus())
 }
 async function selectChat(key:string, version:number) {
   if (pending.value || recording.value || checkingOut.value || cart.busy) return
@@ -540,7 +540,6 @@ async function send(value = question.value, transition?:Transition, resumeId?:st
 </script>
 
 <template>
-  <button v-if="!visible" class="launcher" aria-label="打开 AI 购物助手" @click="open()"><Icon name="spark"/>AI 购物助手</button>
   <aside v-if="visible" class="shopping-panel" aria-label="AI 购物助手" @keydown.esc="historyOpen ? backToChat() : close()">
     <ChatHistory v-if="historyOpen && account.customer" :current="continuation" @select="selectChat"
       @back="backToChat" @close="close" @removed="key=>{ if (key===continuation) reset() }"/>
@@ -668,10 +667,8 @@ form .stop{display:grid;place-items:center}
 .recovery div button{color:var(--blue);font-size:14px;padding:5px 0}
 
 .constraints{margin:10px 0;font-size:13px;color:#42546c;white-space:normal}.constraints summary{cursor:pointer;color:var(--blue)}
-.launcher,aside{position:fixed;z-index:40;right:24px;bottom:24px}
-.launcher,.mark,form button{background:var(--blue);color:white}
-.launcher{padding:14px 21px;font-weight:650;border-radius:30px;box-shadow:0 6px 24px #1948d345}
-.launcher:hover{background:#143dc1}
+aside{position:fixed;z-index:40;right:24px;bottom:24px}
+.mark,form button{background:var(--blue);color:white}
 aside{display:flex;flex-direction:column;width:min(410px,95vw);top:16px;bottom:16px;right:16px;background:#f6f8fc;border:1px solid #dce3f2;border-radius:22px;box-shadow:0 16px 56px #17275a33;overflow:hidden}
 .heading,form,.reference{display:flex;align-items:center;gap:10px}
 .heading{background:white;padding:17px 18px;border-bottom:1px solid var(--line)}
@@ -709,5 +706,5 @@ form button:disabled{opacity:.45}
 input{outline:none;min-width:0;flex:1}
 small{display:block;font-size:12px;margin:6px 0 0}
 .reference{color:var(--blue);margin-bottom:6px;overflow-wrap:anywhere}
-@media(max-width:760px){aside{inset:0;width:100%;height:100dvh;border:0;border-radius:0}.launcher{right:14px;bottom:16px;padding:11px 15px;font-size:14px}.heading{padding:14px 10px}input{font-size:16px}}
+@media(max-width:760px){aside{inset:0;width:100%;height:100dvh;border:0;border-radius:0}.heading{padding:14px 10px}input{font-size:16px}}
 </style>
