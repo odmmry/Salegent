@@ -18,7 +18,7 @@ from evaluation.efficiency.cost import api, b, query, MODEL, batch, usage
 from evaluation.autonomy.market import Market
 from app.runtime.orchestration import run_agent_turn
 from app.session.context import ChatContext
-from app.shopping import group_choice
+from app.shopping import group_choice, confirmation
 from evaluation.autonomy import pilot
 from evaluation.autonomy.market import HELD
 from app.tools.catalog import Shopping
@@ -61,21 +61,24 @@ def first_call(message):
     return call["name"], args if isinstance(args, dict) else {}
 
 
-async def one(job, saved, session):
-    market = Market(job["seed"], job["held"], job.get("products"))
+async def one(job, saved, session, *, next_user=None, plans=False, categories=None, reuse=None):
+    market = Market(job["seed"], job["held"], job.get("products"), categories=categories)
     signature = api.digest([job, market.items, market.meta, MODEL])
-    if saved and (saved["protocol"] != signature or len(saved["turns"]) != 5):
+    if saved and (saved["protocol"] != signature or len(saved["turns"]) != len(job["script"])):
         raise ValueError("场景已变化 " + job["id"])
     ctx = ChatContext()
     turns = []
     transport = httpx.MockTransport(market.serve)
     async with httpx.AsyncClient(base_url="https://synthetic.invalid", transport=transport) as http:
         for index, current in enumerate(job["script"]):
+            if next_user is not None:
+                current = next_user(turns)
             market.start(index, current["changes"])
             old = saved["turns"][index] if saved else None
             steps = []
             shop = Shopping(http, False, None, list(ctx.recent))
             shop.group_decisions = job["arm"] != "base"
+            shop.shopping_plans = plans  # 五轮历史实验默认保留原工具集。
 
             async def complete(messages, tools):
                 options = api.tool_options(MODEL, tools)
@@ -101,7 +104,15 @@ async def one(job, saved, session):
                     if any(rec[k] != v for k, v in head.items()):
                         raise ValueError(f"模型请求变化 {job['id']} #{index + 1}.{len(steps) + 1}")
                 else:
-                    rec = dict(**head, **await query(session, body))
+                    # 修复后逐条比对实际请求。相同的历史请求沿用原响应；仅对新请求采集。
+                    prior = reuse["turns"][index]["steps"] if reuse else []
+                    hit = prior[len(steps)] if len(steps) < len(prior) else None
+                    if hit and all(hit[k] == v for k, v in head.items()):
+                        rec = hit
+                    else:
+                        if session is None:
+                            raise ValueError(f"缺少响应 {job['id']} #{index + 1}.{len(steps) + 1}")
+                        rec = dict(**head, **await query(session, body))
                 steps.append(rec)
                 return ChatCompletionMessage.model_validate(rec["message"])
 
@@ -128,6 +139,8 @@ async def one(job, saved, session):
                 refs=result.get("fact_refs", []),
                 needs=shop.needs(),
             )
+            if next_user is not None:
+                row["user"] = current
             # 防止随后轮次对上下文的修改污染归档。
             row = json.loads(b.dump(row))
             if old and old != row:
@@ -147,22 +160,28 @@ async def run(split, path, arms=ARMS, live=False):
         if split in ("dev", "holdout", "contrast") and "agent" in arms:
             stack.enter_context(patch.object(group_choice, "install", pilot.install))
             stack.enter_context(patch.object(group_choice, "remember", return_value=None))
-        for context in (
-            patch.dict(
-                os.environ,
-                SALEGENT_BOUNDED_CATALOG="true",
-                SALEGENT_CATALOG_RANKING="false",
-                SALEGENT_SKILL_MODE="static",
-                SALEGENT_COMPACT_DISPLAY="true",
-            ),
-            patch.object(api.knowledge, "support", return_value=[]),
-            patch.object(
-                api.knowledge, "search", side_effect=api.knowledge.KnowledgeUnavailable("offline")
-            ),
-            patch.object(api.Research, "lookup", return_value=dict(evidence=[], limits=["无相关实测"])),
-        ):
-            stack.enter_context(context)
+        offline_store(stack)
         return await batch(jobs, path, one, live, parallelism=7)
+
+
+def offline_store(stack, *, original=True):
+    if original:
+        # 这些记录在预览否决与原始 JSON 回显检查调整前采集。
+        for check in ("preview_only", "copied_context"):
+            stack.enter_context(patch.object(confirmation, check, return_value=False))
+    for context in (
+        patch.dict(
+            os.environ,
+            SALEGENT_BOUNDED_CATALOG="true",
+            SALEGENT_CATALOG_RANKING="false",
+            SALEGENT_SKILL_MODE="static",
+            SALEGENT_COMPACT_DISPLAY="true",
+        ),
+        patch.object(api.knowledge, "support", return_value=[]),
+        patch.object(api.knowledge, "search", side_effect=api.knowledge.KnowledgeUnavailable("offline")),
+        patch.object(api.Research, "lookup", return_value=dict(evidence=[], limits=["无相关实测"])),
+    ):
+        stack.enter_context(context)
 
 
 if __name__ == "__main__":

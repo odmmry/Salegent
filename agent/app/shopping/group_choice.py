@@ -26,7 +26,7 @@ class Requirement(Cutoff):
     field: str = Field(pattern=r"^[a-z][a-z0-9_]{0,47}$")
 
 
-class Decision(Arguments):
+class Rules(Arguments):
     budget_yuan: int | None = Field(None, ge=0, description="含等号的总价上限，沿用未改预算。无预算时省略")
     limits: list[Requirement] = Field(
         default_factory=list, max_length=5, description="其他硬门槛，严格小于用 lt"
@@ -34,6 +34,9 @@ class Decision(Arguments):
     priorities: list[Preference] = Field(
         min_length=1, max_length=4, description="按先后排序的数值偏好。价格用 price"
     )
+
+
+class Decision(Rules):
     eligible_skus: list[str] = Field(max_length=12, description="有货且符合全部门槛的候选 SKU，逐一核对")
     sku: str | None = Field(None, description="你选择的唯一 SKU。无合格款时省略")
 
@@ -122,6 +125,11 @@ def decision_view(shop, spec):
     return spec
 
 
+def supports_plan(shop):
+    # 已有总价上限时，重选可能需要用户主动改预算。保留能区分预算变化与原范围复核的完整流程。
+    return shop.shopping_plans and shop.context.budget is None
+
+
 def install(shop, tools):
     if not shop.group_decisions:
         return ""
@@ -152,6 +160,10 @@ def install(shop, tools):
         repair_args=True,
         schema_view=lambda spec: decision_view(shop, spec),
     )
+    if supports_plan(shop):
+        from app.shopping.plans import install_actions
+
+        return install_actions(shop, tools)
     return (
         HINT
         + " 单一指标的全店排名可交给 catalog。多个指标只选一款，尤其平局还要换指标时，优先 review_options。库存自动核验。"
@@ -214,12 +226,8 @@ def conflict(msg):
     return Feedback("clarify", "invalid_selection", dict(guidance=msg))
 
 
-async def decide(shop, args):
-    if not ready(shop):
-        return conflict("原商品未全部核实，不能从其中推荐。")
-    rules = args.model_dump(exclude={"eligible_skus", "sku", "stages"})
-    if shop.choice_lock is not None and shop.choice_lock != rules:
-        return conflict("不能通过更改条件来修正结果。")
+async def evaluate_rules(shop, args: Rules):
+    """两种决策方式共用同一套条件校验，计算每个合格 SKU 的排序键。"""
     fields = shop.attributes.fields(shop.context.cards[0]["category"])
     order = [p.field for p in args.priorities]
     keys = list(dict.fromkeys(["price", *order, *(r.field for r in args.limits)]))
@@ -261,6 +269,19 @@ async def decide(shop, args):
             eligible[sku] = tuple(
                 values[p.field] * (1 if p.direction == "min" else -1) for p in args.priorities
             )
+    return keys, conditions, eligible
+
+
+async def decide(shop, args):
+    if not ready(shop):
+        return conflict("原商品未全部核实，不能从其中推荐。")
+    rules = args.model_dump(exclude={"eligible_skus", "sku", "stages"})
+    if shop.choice_lock is not None and shop.choice_lock != rules:
+        return conflict("不能通过更改条件来修正结果。")
+    result = await evaluate_rules(shop, args)
+    if isinstance(result, Feedback):
+        return result
+    keys, conditions, eligible = result
     shop.choice_lock = rules
     if sorted(args.eligible_skus) != sorted(eligible):
         return conflict("逐项核对现价、库存及上限的等号，重算合格集合，再提交决定。")
@@ -284,12 +305,19 @@ async def decide(shop, args):
                 return conflict(f"第{i + 1}项偏好的最优值或同分清单不一致，请在上步留下的商品中重算。")
     if args.sku not in eligible or any(score < eligible[args.sku] for score in eligible.values()):
         return conflict("所选商品不符合门槛或偏好顺序，请按已提交的规则重算。")
+    if sum(score == eligible[args.sku] for score in eligible.values()) > 1:
+        return Stop("clarify", "按已有偏好仍有多款并列。你希望再比较哪个指标？")
+    return await present(shop, args, args.sku, keys, conditions)
+
+
+async def present(shop, args, sku, keys, conditions):
     from app.tools.display import select
 
-    result = await select(shop, Selection(skus=[args.sku], focus=keys))
+    result = await select(shop, Selection(skus=[sku], focus=keys))
     if not isinstance(result, Stop) or result.reason != "answered":
         return result
     remember(shop, args, conditions)
+    fields = shop.attributes.fields(shop.context.cards[0]["category"])
     labels = ["价格" if p.field == "price" else fields[p.field]["label"] for p in args.priorities]
     prefix = "从本品类候选中按" if shop.review_scope == "category" else "从原清单中按"
     return Stop("answered", prefix + "、".join(labels) + "的偏好，建议选这款。\n" + result.answer)

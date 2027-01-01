@@ -12,7 +12,7 @@ from app.response.cards import product_facts
 from app.response.validator import risky, unverified_compatibility
 from app.runtime.loop import Arguments, Feedback, Stop, Tool
 from app.session.context import ChatContext
-from app.shopping import group_choice, candidates, criteria, store_ranking
+from app.shopping import group_choice, candidates, criteria, store_ranking, confirmation
 from app.shopping.attributes import ProductAttributes, SchemaRequest
 from app.shopping.filters import options, priority_order
 from app.shopping.display_protocol import guidance
@@ -40,6 +40,7 @@ class Shopping:
         self.recent = recent
         self.question = ""
         self.group_decisions = True
+        self.shopping_plans = True
         self.choice_lock = None
         self.review_scope = None
         self.pair_order = None
@@ -93,6 +94,8 @@ class Shopping:
 
     def checking_only(self):
         """核价和询库存不代表购买意愿。只约束这一轮能否展示确认卡，不替模型选择商品。"""
+        if confirmation.preview_only(self.question):
+            return False
         # 只看最后一次明确撤销之后的指令。“之前想买，现在不买了”不能被前半句重新授权。
         veto = list(re.finditer(
             r"(?:别|先不|不要|不用|暂时不|暂不|不想|还不|不)(?:再|帮我|给我|急着|打算)?"
@@ -129,6 +132,8 @@ class Shopping:
 
     def check_text(self, text, feedback):
         """只审查模型直接发给顾客的文字。事实行、已审核引文和确认卡不走自由文本。"""
+        if confirmation.copied_context(text):
+            return "不得复制内部展示顺序或历史 JSON。选购时请按顾客限定的范围重查，用工具展示商品。"
         if "{{" in text or "}}" in text:
             return (
                 "只有 show_products 的 explanation 能引用当前商品。需要商品事实时先查目录，否则直接自然回答。"

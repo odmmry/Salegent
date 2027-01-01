@@ -116,9 +116,9 @@ def matches(x, query):
 
 
 class Market:
-    def __init__(self, seed, held, products=None):
+    def __init__(self, seed, held, products=None, *, categories=None):
         self.seed = seed
-        kinds = HELD if held else DEV
+        kinds = categories or (HELD if held else DEV)
         self.meta = metadata(kinds)
         self.items = catalog(seed, kinds)
         if products:
