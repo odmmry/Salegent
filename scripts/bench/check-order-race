@@ -72,7 +72,7 @@ export SALEGENT_GATEWAY_WORKER=false SALEGENT_ORDER_SWEEPSTARTMS=2592000000 SALE
 export SALEGENT_REDIS_ENABLED=false SALEGENT_RABBIT_ENABLED=false
 export AGENT_URL=http://127.0.0.1:1 SALEGENT_TRACKING_URL=http://127.0.0.1:1 SALEGENT_GATEWAY_URL=http://127.0.0.1:1
 export SALEGENT_STORE_URL="http://127.0.0.1:$api"
-export SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT=4000
+export SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT=4000
 if [[ ${1:-} = --integration ]]; then
   scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am \
     -Dtest=OrderIT,CartIT,PaymentIT -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1

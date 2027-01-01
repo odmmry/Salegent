@@ -1,0 +1,98 @@
+#!/bin/bash
+# 只允许本机临时实例。标准输出仅包含聚合结果。
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+umask 077
+tmp=$(mktemp -d /tmp/salegent-soak.XXXXXXXX)
+dbpid= loader=
+cleanup() {
+  local pid
+  for pid in "$loader" "$dbpid"; do
+    if [[ -n "$pid" ]]; then
+      kill "$pid" 2>/dev/null || true
+      wait "$pid" 2>/dev/null || true
+    fi
+  done
+  rm -rf -- "$tmp"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+trap 'echo "Temporary benchmark failed" >&2; grep -Eh "ERROR|Caused by:" "$tmp"/*.log 2>/dev/null | head -n 12 >&2 || true' ERR
+mysql_home="${MYSQL_HOME:-$(brew --prefix mysql@8.4)}"
+java="${JAVA_HOME:-$PWD/.tools/amazon-corretto-21.jdk/Contents/Home}/bin/java"
+[[ -x "$java" ]] || java=java
+case "$#:${1:-}" in
+  1:baseline|1:steady|1:default-pool|1:control|1:fault|1:keyed-fault|1:keyed-long|1:smoke|1:keyed-smoke) ;;
+  *) echo "usage: $0 baseline|steady|default-pool|control|fault|keyed-fault|keyed-long|smoke|keyed-smoke" >&2
+     exit 2 ;;
+esac
+rsync -aq --exclude target backend/ "$tmp/backend/"
+export SERVER_TOMCAT_THREADS_MAX=16
+if [[ $1 = default-pool ]]; then
+  export SERVER_TOMCAT_THREADS_MAX=200
+  set -- steady
+fi
+if [[ $1 = baseline ]]; then
+  mapper=backend/salegent-server/src/main/resources/mapper/CartMapper.xml
+  git show "61495dce1bc84022dd02b6b3b6081b154acee277:$mapper" > "$tmp/old.xml"
+  # 只替换 list，其他语句包括回执清理仍使用当前实现。
+  python3 - "$tmp/$mapper" "$tmp/old.xml" <<'PY'
+from pathlib import Path
+import re, sys
+target, previous = map(Path, sys.argv[1:])
+query = re.compile(r'<select id="list".*?</select>', re.S)
+old, = query.findall(previous.read_text())
+changed, count = query.subn(lambda _: old, target.read_text())
+assert count == 1
+target.write_text(changed)
+PY
+  set -- steady
+fi
+read -r db api second third < <(python3 - <<'PY'
+import socket
+sockets = [socket.socket() for _ in range(4)]
+for sock in sockets:
+    sock.bind(("127.0.0.1", 0))
+print(*(s.getsockname()[1] for s in sockets))
+PY
+)
+mysqld=("$mysql_home/bin/mysqld" --no-defaults "--basedir=$mysql_home" "--datadir=$tmp/data" "--log-error=$tmp/mysql.log")
+"${mysqld[@]}" --initialize-insecure
+secret=$(openssl rand -hex 24)
+printf "[client]\npassword=%s\n" "$secret" > "$tmp/client.cnf"
+printf "ALTER USER 'root'@'localhost' IDENTIFIED BY '%s';\n" "$secret" > "$tmp/init"
+"${mysqld[@]}" --bind-address=127.0.0.1 --port="$db" --skip-name-resolve --socket="$tmp/db.sock" \
+  --init-file="$tmp/init" --pid-file="$tmp/mysql.pid" --mysqlx=OFF --skip-log-bin --secure-file-priv=NULL &
+dbpid=$!
+sql=("$mysql_home/bin/mysql" "--defaults-file=$tmp/client.cnf" --protocol=socket "--socket=$tmp/db.sock" -uroot -Ns --default-character-set=utf8mb4)
+for i in {1..100}; do
+  if "${sql[@]}" -e 'SELECT 1' >/dev/null 2>&1; then break; fi
+  kill -0 "$dbpid"
+  sleep .1
+done
+export SALEGENT_DB_PASSWORD=$(openssl rand -hex 24)
+"${sql[@]}" <<SQL
+CREATE DATABASE order_soak CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+CREATE USER 'racer'@'127.0.0.1' IDENTIFIED BY '$SALEGENT_DB_PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE ON order_soak.* TO 'racer'@'127.0.0.1';
+SQL
+for path in "$tmp"/backend/sql/[0-9]*.sql; do
+  "${sql[@]}" order_soak < "$path"
+  if [[ "$path" = "$tmp"/backend/sql/001_* ]]; then
+    python3 scripts/data/seed_catalog.py | "${sql[@]}" order_soak
+  fi
+done
+export SPRING_PROFILES_ACTIVE=mysql SPRING_DATASOURCE_USERNAME=racer
+export SPRING_DATASOURCE_URL="jdbc:mysql://127.0.0.1:$db/order_soak?sslMode=REQUIRED&characterEncoding=UTF-8"
+export SALEGENT_JWT_KEY=$(openssl rand -base64 32) SALEGENT_COOKIE_SECURE=false
+export SALEGENT_GATEWAY_KEY=$(openssl rand -hex 32) SALEGENT_TRACKING_KEY=$(openssl rand -hex 32)
+export SALEGENT_GATEWAY_WORKER=false SALEGENT_ORDER_SWEEPSTARTMS=2592000000 SALEGENT_TRACKING_INTERVAL_MS=2592000000
+export SALEGENT_REDIS_ENABLED=false SALEGENT_RABBIT_ENABLED=false
+export AGENT_URL=http://127.0.0.1:1 SALEGENT_TRACKING_URL=http://127.0.0.1:1 SALEGENT_GATEWAY_URL=http://127.0.0.1:1
+export SALEGENT_STORE_URL="http://127.0.0.1:$api"
+export SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT=4000
+scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am -Dmaven.test.skip=true package >"$tmp/build.log" 2>&1
+node scripts/bench/order_soak.cjs "$1" "$tmp" "$mysql_home/bin/mysql" "$java" "$api" "$second" "$third" &
+loader=$!
+wait "$loader"
+loader=

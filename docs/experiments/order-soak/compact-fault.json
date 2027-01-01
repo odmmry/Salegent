@@ -1,0 +1,501 @@
+{
+  "mode": "keyed-fault",
+  "width": 512,
+  "seconds": 60,
+  "mysql": "8.4.13",
+  "client": "v25.9.0",
+  "jvms": 3,
+  "hikariPerJvm": 4,
+  "compactHikariEnv": true,
+  "tomcatMaxThreadsPerJvm": 16,
+  "cartMapperSha256": "ea88b5d8ac2a59a18ea55d8d811e77d557cb6f79c43a9cbc2a3f9bb8c3fc30a9",
+  "sourceSha256": "77056186a6c91252464037e696a310db68425992af37339a87a697f180ae8f9a",
+  "recovery": {
+    "unknownAdd": 75,
+    "unknownConfirm": 77,
+    "sameKeyRetried": 75,
+    "previewRegenerated": 29,
+    "sameProposalRetried": 77
+  },
+  "failures": {},
+  "timeline": [
+    {
+      "ms": 15012.54,
+      "action": "kill",
+      "node": 3
+    },
+    {
+      "ms": 15161.68,
+      "action": "quarantine",
+      "node": 3
+    },
+    {
+      "ms": 24353.1,
+      "action": "start_restart",
+      "node": 3
+    },
+    {
+      "ms": 53436.16,
+      "action": "ready",
+      "node": 3
+    },
+    {
+      "ms": 53436.46,
+      "action": "readmitted",
+      "node": 3
+    }
+  ],
+  "replayProbe": {
+    "concurrentRetries": 12,
+    "nodes": 3,
+    "quantity": 1,
+    "afterCheckout": 0
+  },
+  "innodb": {
+    "lock_deadlocks": 0,
+    "lock_timeouts": 0,
+    "lock_row_lock_time": 7742,
+    "lock_row_lock_waits": 737
+  },
+  "poolTimeoutLogLines": [
+    0,
+    0,
+    0
+  ],
+  "concurrency": {
+    "peak": 512,
+    "mean": 511.95,
+    "peakConfirm": 432,
+    "meanConfirm": 170.64
+  },
+  "started": 16548,
+  "proposalsAttempted": 16548,
+  "elapsedIncludingDrainMs": 62217.4,
+  "windows": [
+    {
+      "from": 0,
+      "to": 10,
+      "requests": 6092,
+      "byNode": [
+        2042,
+        2024,
+        2026
+      ],
+      "errors": {},
+      "orders": 1926,
+      "ordersPerSecond": 192.6,
+      "confirmationMs": {
+        "n": 1926,
+        "p50": 786.9,
+        "p95": 1420.76,
+        "p99": 1497.92,
+        "max": 1699.24
+      },
+      "purchaseMs": {
+        "n": 1926,
+        "p50": 2471.19,
+        "p95": 3190.68,
+        "p99": 3470.13,
+        "max": 3635.91
+      }
+    },
+    {
+      "from": 10,
+      "to": 20,
+      "requests": 9085,
+      "byNode": [
+        3753,
+        3688,
+        1644
+      ],
+      "errors": {
+        "add/ECONNRESET": 75,
+        "confirm/ECONNRESET": 77,
+        "preview/ECONNRESET": 29
+      },
+      "orders": 2900,
+      "ordersPerSecond": 290,
+      "confirmationMs": {
+        "n": 2823,
+        "p50": 545.75,
+        "p95": 911.8,
+        "p99": 1140.82,
+        "max": 1376.97
+      },
+      "purchaseMs": {
+        "n": 2900,
+        "p50": 1690.96,
+        "p95": 2744.43,
+        "p99": 3266.67,
+        "max": 3802.34
+      }
+    },
+    {
+      "from": 20,
+      "to": 30,
+      "requests": 7910,
+      "byNode": [
+        3970,
+        3940,
+        0
+      ],
+      "errors": {},
+      "orders": 2610,
+      "ordersPerSecond": 261,
+      "confirmationMs": {
+        "n": 2610,
+        "p50": 602.96,
+        "p95": 1190.94,
+        "p99": 1330.39,
+        "max": 1445.28
+      },
+      "purchaseMs": {
+        "n": 2610,
+        "p50": 1818.17,
+        "p95": 2653.49,
+        "p99": 2939.46,
+        "max": 3125.47
+      }
+    },
+    {
+      "from": 30,
+      "to": 40,
+      "requests": 8298,
+      "byNode": [
+        4176,
+        4122,
+        0
+      ],
+      "errors": {},
+      "orders": 2775,
+      "ordersPerSecond": 277.5,
+      "confirmationMs": {
+        "n": 2775,
+        "p50": 607.39,
+        "p95": 1037.27,
+        "p99": 1208.83,
+        "max": 1344.96
+      },
+      "purchaseMs": {
+        "n": 2775,
+        "p50": 1872.43,
+        "p95": 2713.18,
+        "p99": 2927.08,
+        "max": 3198.43
+      }
+    },
+    {
+      "from": 40,
+      "to": 50,
+      "requests": 8989,
+      "byNode": [
+        4524,
+        4465,
+        0
+      ],
+      "errors": {},
+      "orders": 2992,
+      "ordersPerSecond": 299.2,
+      "confirmationMs": {
+        "n": 2992,
+        "p50": 567.46,
+        "p95": 1127.96,
+        "p99": 1247.67,
+        "max": 1315.38
+      },
+      "purchaseMs": {
+        "n": 2992,
+        "p50": 1699.52,
+        "p95": 2415.53,
+        "p99": 2719.14,
+        "max": 2910.52
+      }
+    },
+    {
+      "from": 50,
+      "to": 60,
+      "requests": 8485,
+      "byNode": [
+        3566,
+        3789,
+        1130
+      ],
+      "errors": {},
+      "orders": 2833,
+      "ordersPerSecond": 283.3,
+      "confirmationMs": {
+        "n": 2833,
+        "p50": 421.47,
+        "p95": 1644.21,
+        "p99": 1977.67,
+        "max": 2188.63
+      },
+      "purchaseMs": {
+        "n": 2833,
+        "p50": 1655.31,
+        "p95": 2987.58,
+        "p99": 3474.88,
+        "max": 4305.22
+      }
+    }
+  ],
+  "measured": {
+    "requests": 48859,
+    "byNode": [
+      22031,
+      22028,
+      4800
+    ],
+    "errors": {
+      "add/ECONNRESET": 75,
+      "confirm/ECONNRESET": 77,
+      "preview/ECONNRESET": 29
+    },
+    "orders": 16036,
+    "ordersPerSecond": 267.27,
+    "confirmationMs": {
+      "n": 15959,
+      "p50": 584.25,
+      "p95": 1238.43,
+      "p99": 1620.26,
+      "max": 2188.63
+    },
+    "purchaseMs": {
+      "n": 16036,
+      "p50": 1794.61,
+      "p95": 2850.53,
+      "p99": 3240.34,
+      "max": 4305.22
+    }
+  },
+  "withDrain": {
+    "requests": 49902,
+    "byNode": [
+      22214,
+      22214,
+      5474
+    ],
+    "errors": {
+      "add/ECONNRESET": 75,
+      "confirm/ECONNRESET": 77,
+      "preview/ECONNRESET": 29
+    },
+    "orders": 16548,
+    "ordersPerSecond": 265.97,
+    "confirmationMs": {
+      "n": 16471,
+      "p50": 584.12,
+      "p95": 1281.5,
+      "p99": 1900.07,
+      "max": 2370.21
+    },
+    "purchaseMs": {
+      "n": 16548,
+      "p50": 1811.23,
+      "p95": 2908.57,
+      "p99": 3587.8,
+      "max": 5239.75
+    }
+  },
+  "stages": {
+    "add": {
+      "n": 16548,
+      "p50": 588.72,
+      "p95": 1237.49,
+      "p99": 1983.65,
+      "max": 2370.03
+    },
+    "preview": {
+      "n": 16548,
+      "p50": 585.95,
+      "p95": 1228.41,
+      "p99": 1917.66,
+      "max": 2327.61
+    },
+    "confirm": {
+      "n": 16548,
+      "p50": 584.53,
+      "p95": 1279.85,
+      "p99": 1892.71,
+      "max": 2370.21
+    },
+    "retryAdd": {
+      "n": 75,
+      "p50": 661.02,
+      "p95": 959.23,
+      "p99": 1006.41,
+      "max": 1006.41
+    },
+    "lookup": {
+      "n": 77,
+      "p50": 809.71,
+      "p95": 939.95,
+      "p99": 994.66,
+      "max": 994.66
+    },
+    "newPreview": {
+      "n": 29,
+      "p50": 501.95,
+      "p95": 940.8,
+      "p99": 940.95,
+      "max": 940.95
+    },
+    "resubmit": {
+      "n": 77,
+      "p50": 479.7,
+      "p95": 647.74,
+      "p99": 679.35,
+      "max": 679.35
+    }
+  },
+  "database": {
+    "count": 16548,
+    "uniqueProposals": 16548,
+    "missing": 0,
+    "unexpectedOrMismatched": 0,
+    "cartRows": 0,
+    "unusedProposals": 0,
+    "stock": [
+      {
+        "sku": "SP-AIR13-1",
+        "onHand": 1000000,
+        "reserved": 787,
+        "expected": 787
+      },
+      {
+        "sku": "SP-AIR13-2",
+        "onHand": 1000000,
+        "reserved": 770,
+        "expected": 770
+      },
+      {
+        "sku": "SP-AIR13-3",
+        "onHand": 1000000,
+        "reserved": 768,
+        "expected": 768
+      },
+      {
+        "sku": "SP-AIR15-1",
+        "onHand": 1000000,
+        "reserved": 767,
+        "expected": 767
+      },
+      {
+        "sku": "SP-AIR15-2",
+        "onHand": 1000000,
+        "reserved": 792,
+        "expected": 792
+      },
+      {
+        "sku": "SP-AIR15-3",
+        "onHand": 1000000,
+        "reserved": 769,
+        "expected": 769
+      },
+      {
+        "sku": "SP-F16-1",
+        "onHand": 1000000,
+        "reserved": 742,
+        "expected": 742
+      },
+      {
+        "sku": "SP-F16-2",
+        "onHand": 1000000,
+        "reserved": 741,
+        "expected": 741
+      },
+      {
+        "sku": "SP-F16-3",
+        "onHand": 1000000,
+        "reserved": 751,
+        "expected": 751
+      },
+      {
+        "sku": "SP-F16-4",
+        "onHand": 1000000,
+        "reserved": 735,
+        "expected": 735
+      },
+      {
+        "sku": "SP-G14-1",
+        "onHand": 1000000,
+        "reserved": 757,
+        "expected": 757
+      },
+      {
+        "sku": "SP-G14-2",
+        "onHand": 1000000,
+        "reserved": 744,
+        "expected": 744
+      },
+      {
+        "sku": "SP-G14-3",
+        "onHand": 1000000,
+        "reserved": 736,
+        "expected": 736
+      },
+      {
+        "sku": "SP-HP1-1",
+        "onHand": 1000000,
+        "reserved": 739,
+        "expected": 739
+      },
+      {
+        "sku": "SP-HP2-1",
+        "onHand": 1000000,
+        "reserved": 735,
+        "expected": 735
+      },
+      {
+        "sku": "SP-MINI-1",
+        "onHand": 1000000,
+        "reserved": 750,
+        "expected": 750
+      },
+      {
+        "sku": "SP-MINI-2",
+        "onHand": 1000000,
+        "reserved": 736,
+        "expected": 736
+      },
+      {
+        "sku": "SP-MINI-3",
+        "onHand": 1000000,
+        "reserved": 745,
+        "expected": 745
+      },
+      {
+        "sku": "SP-MINI-4",
+        "onHand": 1000000,
+        "reserved": 756,
+        "expected": 756
+      },
+      {
+        "sku": "SP-PRO14-1",
+        "onHand": 1000000,
+        "reserved": 736,
+        "expected": 736
+      },
+      {
+        "sku": "SP-PRO14-2",
+        "onHand": 1000000,
+        "reserved": 744,
+        "expected": 744
+      },
+      {
+        "sku": "SP-PRO14-3",
+        "onHand": 1000000,
+        "reserved": 748,
+        "expected": 748
+      }
+    ],
+    "receipts": {
+      "count": 16548,
+      "replayed": 0,
+      "mismatched": 0,
+      "match": true
+    },
+    "match": true
+  },
+  "clean": true
+}

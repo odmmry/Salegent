@@ -1,0 +1,1077 @@
+{
+  "mode": "keyed-long",
+  "width": 512,
+  "seconds": 300,
+  "mysql": "8.4.13",
+  "client": "v25.9.0",
+  "jvms": 3,
+  "hikariPerJvm": 4,
+  "compactHikariEnv": true,
+  "tomcatMaxThreadsPerJvm": 16,
+  "cartMapperSha256": "ea88b5d8ac2a59a18ea55d8d811e77d557cb6f79c43a9cbc2a3f9bb8c3fc30a9",
+  "sourceSha256": "77056186a6c91252464037e696a310db68425992af37339a87a697f180ae8f9a",
+  "recovery": {},
+  "failures": {},
+  "timeline": [],
+  "replayProbe": {
+    "concurrentRetries": 12,
+    "nodes": 3,
+    "quantity": 1,
+    "afterCheckout": 0
+  },
+  "innodb": {
+    "lock_deadlocks": 0,
+    "lock_timeouts": 0,
+    "lock_row_lock_time": 51442,
+    "lock_row_lock_waits": 7330
+  },
+  "poolTimeoutLogLines": [
+    0,
+    0,
+    0
+  ],
+  "concurrency": {
+    "peak": 512,
+    "mean": 511.95,
+    "peakConfirm": 467,
+    "meanConfirm": 169.57
+  },
+  "started": 133563,
+  "proposalsAttempted": 133563,
+  "elapsedIncludingDrainMs": 300536.15,
+  "windows": [
+    {
+      "from": 0,
+      "to": 10,
+      "requests": 8262,
+      "byNode": [
+        2759,
+        2737,
+        2766
+      ],
+      "errors": {},
+      "orders": 2561,
+      "ordersPerSecond": 256.1,
+      "confirmationMs": {
+        "n": 2561,
+        "p50": 494.44,
+        "p95": 1023.76,
+        "p99": 1098.99,
+        "max": 1217.64
+      },
+      "purchaseMs": {
+        "n": 2561,
+        "p50": 1516.54,
+        "p95": 3136.7,
+        "p99": 3254.83,
+        "max": 3477.65
+      }
+    },
+    {
+      "from": 10,
+      "to": 20,
+      "requests": 10718,
+      "byNode": [
+        3575,
+        3525,
+        3618
+      ],
+      "errors": {},
+      "orders": 3594,
+      "ordersPerSecond": 359.4,
+      "confirmationMs": {
+        "n": 3594,
+        "p50": 449.62,
+        "p95": 713.41,
+        "p99": 810.54,
+        "max": 1003.1
+      },
+      "purchaseMs": {
+        "n": 3594,
+        "p50": 1428.59,
+        "p95": 2023.13,
+        "p99": 2151.71,
+        "max": 2335.82
+      }
+    },
+    {
+      "from": 20,
+      "to": 30,
+      "requests": 9779,
+      "byNode": [
+        3340,
+        3255,
+        3184
+      ],
+      "errors": {},
+      "orders": 3252,
+      "ordersPerSecond": 325.2,
+      "confirmationMs": {
+        "n": 3252,
+        "p50": 483.17,
+        "p95": 905.22,
+        "p99": 1172.36,
+        "max": 1401.38
+      },
+      "purchaseMs": {
+        "n": 3252,
+        "p50": 1482.84,
+        "p95": 2173.25,
+        "p99": 2445.79,
+        "max": 2747.06
+      }
+    },
+    {
+      "from": 30,
+      "to": 40,
+      "requests": 10760,
+      "byNode": [
+        3559,
+        3636,
+        3565
+      ],
+      "errors": {},
+      "orders": 3600,
+      "ordersPerSecond": 360,
+      "confirmationMs": {
+        "n": 3600,
+        "p50": 481.69,
+        "p95": 861.14,
+        "p99": 965.12,
+        "max": 1023.03
+      },
+      "purchaseMs": {
+        "n": 3600,
+        "p50": 1475.42,
+        "p95": 2115.95,
+        "p99": 2265.66,
+        "max": 2677.78
+      }
+    },
+    {
+      "from": 40,
+      "to": 50,
+      "requests": 11705,
+      "byNode": [
+        3944,
+        3856,
+        3905
+      ],
+      "errors": {},
+      "orders": 3888,
+      "ordersPerSecond": 388.8,
+      "confirmationMs": {
+        "n": 3888,
+        "p50": 455.1,
+        "p95": 765.65,
+        "p99": 905.87,
+        "max": 991.82
+      },
+      "purchaseMs": {
+        "n": 3888,
+        "p50": 1304.63,
+        "p95": 1931.67,
+        "p99": 2068.56,
+        "max": 2193.71
+      }
+    },
+    {
+      "from": 50,
+      "to": 60,
+      "requests": 7583,
+      "byNode": [
+        2562,
+        2548,
+        2473
+      ],
+      "errors": {},
+      "orders": 2538,
+      "ordersPerSecond": 253.8,
+      "confirmationMs": {
+        "n": 2538,
+        "p50": 540.01,
+        "p95": 1074.81,
+        "p99": 1633.87,
+        "max": 2984.79
+      },
+      "purchaseMs": {
+        "n": 2538,
+        "p50": 1492.2,
+        "p95": 2415.19,
+        "p99": 3129.91,
+        "max": 4066.27
+      }
+    },
+    {
+      "from": 60,
+      "to": 70,
+      "requests": 7708,
+      "byNode": [
+        2574,
+        2577,
+        2557
+      ],
+      "errors": {},
+      "orders": 2572,
+      "ordersPerSecond": 257.2,
+      "confirmationMs": {
+        "n": 2572,
+        "p50": 486.24,
+        "p95": 5118.22,
+        "p99": 6035.78,
+        "max": 6532.23
+      },
+      "purchaseMs": {
+        "n": 2572,
+        "p50": 1377.34,
+        "p95": 7675,
+        "p99": 8271.86,
+        "max": 8511.96
+      }
+    },
+    {
+      "from": 70,
+      "to": 80,
+      "requests": 11554,
+      "byNode": [
+        3799,
+        3840,
+        3915
+      ],
+      "errors": {},
+      "orders": 3843,
+      "ordersPerSecond": 384.3,
+      "confirmationMs": {
+        "n": 3843,
+        "p50": 449.62,
+        "p95": 944.71,
+        "p99": 1080.77,
+        "max": 1224.05
+      },
+      "purchaseMs": {
+        "n": 3843,
+        "p50": 1346.47,
+        "p95": 2159.59,
+        "p99": 2415.74,
+        "max": 2682.3
+      }
+    },
+    {
+      "from": 80,
+      "to": 90,
+      "requests": 11539,
+      "byNode": [
+        3833,
+        3832,
+        3874
+      ],
+      "errors": {},
+      "orders": 3860,
+      "ordersPerSecond": 386,
+      "confirmationMs": {
+        "n": 3860,
+        "p50": 403.18,
+        "p95": 911.91,
+        "p99": 1114.11,
+        "max": 1283.85
+      },
+      "purchaseMs": {
+        "n": 3860,
+        "p50": 1235.42,
+        "p95": 2011.4,
+        "p99": 2180.18,
+        "max": 2449.41
+      }
+    },
+    {
+      "from": 90,
+      "to": 100,
+      "requests": 13766,
+      "byNode": [
+        4625,
+        4623,
+        4518
+      ],
+      "errors": {},
+      "orders": 4581,
+      "ordersPerSecond": 458.1,
+      "confirmationMs": {
+        "n": 4581,
+        "p50": 380.32,
+        "p95": 633.89,
+        "p99": 697.44,
+        "max": 883.88
+      },
+      "purchaseMs": {
+        "n": 4581,
+        "p50": 1117.75,
+        "p95": 1600.4,
+        "p99": 1779.85,
+        "max": 2051.32
+      }
+    },
+    {
+      "from": 100,
+      "to": 110,
+      "requests": 12385,
+      "byNode": [
+        4035,
+        4157,
+        4193
+      ],
+      "errors": {},
+      "orders": 4131,
+      "ordersPerSecond": 413.1,
+      "confirmationMs": {
+        "n": 4131,
+        "p50": 393.53,
+        "p95": 747.33,
+        "p99": 984.82,
+        "max": 1074.65
+      },
+      "purchaseMs": {
+        "n": 4131,
+        "p50": 1229.54,
+        "p95": 1787.43,
+        "p99": 1917.78,
+        "max": 2044.16
+      }
+    },
+    {
+      "from": 110,
+      "to": 120,
+      "requests": 12560,
+      "byNode": [
+        4167,
+        4197,
+        4196
+      ],
+      "errors": {},
+      "orders": 4181,
+      "ordersPerSecond": 418.1,
+      "confirmationMs": {
+        "n": 4181,
+        "p50": 372.33,
+        "p95": 712.65,
+        "p99": 830.98,
+        "max": 1054.92
+      },
+      "purchaseMs": {
+        "n": 4181,
+        "p50": 1130.65,
+        "p95": 1814.83,
+        "p99": 1997.89,
+        "max": 2128.14
+      }
+    },
+    {
+      "from": 120,
+      "to": 130,
+      "requests": 12928,
+      "byNode": [
+        4328,
+        4315,
+        4285
+      ],
+      "errors": {},
+      "orders": 4309,
+      "ordersPerSecond": 430.9,
+      "confirmationMs": {
+        "n": 4309,
+        "p50": 358.23,
+        "p95": 771.87,
+        "p99": 1159.26,
+        "max": 1547.27
+      },
+      "purchaseMs": {
+        "n": 4309,
+        "p50": 1127.73,
+        "p95": 2000.44,
+        "p99": 2263.37,
+        "max": 2719.31
+      }
+    },
+    {
+      "from": 130,
+      "to": 140,
+      "requests": 15371,
+      "byNode": [
+        5123,
+        5133,
+        5115
+      ],
+      "errors": {},
+      "orders": 5124,
+      "ordersPerSecond": 512.4,
+      "confirmationMs": {
+        "n": 5124,
+        "p50": 320.19,
+        "p95": 528.2,
+        "p99": 630.3,
+        "max": 812.36
+      },
+      "purchaseMs": {
+        "n": 5124,
+        "p50": 983.58,
+        "p95": 1403.96,
+        "p99": 1577.07,
+        "max": 1761.8
+      }
+    },
+    {
+      "from": 140,
+      "to": 150,
+      "requests": 14425,
+      "byNode": [
+        4838,
+        4756,
+        4831
+      ],
+      "errors": {},
+      "orders": 4816,
+      "ordersPerSecond": 481.6,
+      "confirmationMs": {
+        "n": 4816,
+        "p50": 316.6,
+        "p95": 710.86,
+        "p99": 932.91,
+        "max": 1058.55
+      },
+      "purchaseMs": {
+        "n": 4816,
+        "p50": 960.38,
+        "p95": 1825.61,
+        "p99": 2165.14,
+        "max": 2374.65
+      }
+    },
+    {
+      "from": 150,
+      "to": 160,
+      "requests": 15041,
+      "byNode": [
+        5026,
+        5012,
+        5003
+      ],
+      "errors": {},
+      "orders": 5008,
+      "ordersPerSecond": 500.8,
+      "confirmationMs": {
+        "n": 5008,
+        "p50": 334.45,
+        "p95": 585.06,
+        "p99": 660.69,
+        "max": 795.33
+      },
+      "purchaseMs": {
+        "n": 5008,
+        "p50": 994.49,
+        "p95": 1467.6,
+        "p99": 1560.66,
+        "max": 1683.66
+      }
+    },
+    {
+      "from": 160,
+      "to": 170,
+      "requests": 16681,
+      "byNode": [
+        5575,
+        5609,
+        5497
+      ],
+      "errors": {},
+      "orders": 5557,
+      "ordersPerSecond": 555.7,
+      "confirmationMs": {
+        "n": 5557,
+        "p50": 290.14,
+        "p95": 604.99,
+        "p99": 740.54,
+        "max": 899.06
+      },
+      "purchaseMs": {
+        "n": 5557,
+        "p50": 887.64,
+        "p95": 1453.44,
+        "p99": 1694.55,
+        "max": 2103.86
+      }
+    },
+    {
+      "from": 170,
+      "to": 180,
+      "requests": 15207,
+      "byNode": [
+        5048,
+        5076,
+        5083
+      ],
+      "errors": {},
+      "orders": 5071,
+      "ordersPerSecond": 507.1,
+      "confirmationMs": {
+        "n": 5071,
+        "p50": 288.01,
+        "p95": 751.53,
+        "p99": 1022.57,
+        "max": 1264.73
+      },
+      "purchaseMs": {
+        "n": 5071,
+        "p50": 936.26,
+        "p95": 1693.61,
+        "p99": 1932.09,
+        "max": 2251.89
+      }
+    },
+    {
+      "from": 180,
+      "to": 190,
+      "requests": 17984,
+      "byNode": [
+        5989,
+        6047,
+        5948
+      ],
+      "errors": {},
+      "orders": 5992,
+      "ordersPerSecond": 599.2,
+      "confirmationMs": {
+        "n": 5992,
+        "p50": 229.31,
+        "p95": 634.78,
+        "p99": 826.49,
+        "max": 966.86
+      },
+      "purchaseMs": {
+        "n": 5992,
+        "p50": 819.59,
+        "p95": 1452.1,
+        "p99": 1681.38,
+        "max": 2036.61
+      }
+    },
+    {
+      "from": 190,
+      "to": 200,
+      "requests": 17359,
+      "byNode": [
+        5803,
+        5811,
+        5745
+      ],
+      "errors": {},
+      "orders": 5798,
+      "ordersPerSecond": 579.8,
+      "confirmationMs": {
+        "n": 5798,
+        "p50": 219.06,
+        "p95": 686.96,
+        "p99": 881.39,
+        "max": 1073.6
+      },
+      "purchaseMs": {
+        "n": 5798,
+        "p50": 791.35,
+        "p95": 1486.54,
+        "p99": 1831.59,
+        "max": 2145.9
+      }
+    },
+    {
+      "from": 200,
+      "to": 210,
+      "requests": 18151,
+      "byNode": [
+        6076,
+        5986,
+        6089
+      ],
+      "errors": {},
+      "orders": 6036,
+      "ordersPerSecond": 603.6,
+      "confirmationMs": {
+        "n": 6036,
+        "p50": 211.78,
+        "p95": 662.12,
+        "p99": 752.61,
+        "max": 895.73
+      },
+      "purchaseMs": {
+        "n": 6036,
+        "p50": 834.66,
+        "p95": 1506.03,
+        "p99": 1784.27,
+        "max": 2214.33
+      }
+    },
+    {
+      "from": 210,
+      "to": 220,
+      "requests": 12585,
+      "byNode": [
+        4206,
+        4192,
+        4187
+      ],
+      "errors": {},
+      "orders": 4194,
+      "ordersPerSecond": 419.4,
+      "confirmationMs": {
+        "n": 4194,
+        "p50": 341.53,
+        "p95": 879.06,
+        "p99": 1105.54,
+        "max": 1316.44
+      },
+      "purchaseMs": {
+        "n": 4194,
+        "p50": 1132.25,
+        "p95": 1974.95,
+        "p99": 2304.36,
+        "max": 2938.49
+      }
+    },
+    {
+      "from": 220,
+      "to": 230,
+      "requests": 17162,
+      "byNode": [
+        5715,
+        5748,
+        5699
+      ],
+      "errors": {},
+      "orders": 5724,
+      "ordersPerSecond": 572.4,
+      "confirmationMs": {
+        "n": 5724,
+        "p50": 225.83,
+        "p95": 699.65,
+        "p99": 908.94,
+        "max": 999.47
+      },
+      "purchaseMs": {
+        "n": 5724,
+        "p50": 868.84,
+        "p95": 1592.08,
+        "p99": 1822.15,
+        "max": 2214.17
+      }
+    },
+    {
+      "from": 230,
+      "to": 240,
+      "requests": 15610,
+      "byNode": [
+        5175,
+        5243,
+        5192
+      ],
+      "errors": {},
+      "orders": 5197,
+      "ordersPerSecond": 519.7,
+      "confirmationMs": {
+        "n": 5197,
+        "p50": 188.85,
+        "p95": 888.51,
+        "p99": 1121.14,
+        "max": 1332.78
+      },
+      "purchaseMs": {
+        "n": 5197,
+        "p50": 920.07,
+        "p95": 1916.89,
+        "p99": 2314.97,
+        "max": 2610.56
+      }
+    },
+    {
+      "from": 240,
+      "to": 250,
+      "requests": 14523,
+      "byNode": [
+        4897,
+        4803,
+        4823
+      ],
+      "errors": {},
+      "orders": 4851,
+      "ordersPerSecond": 485.1,
+      "confirmationMs": {
+        "n": 4851,
+        "p50": 201.91,
+        "p95": 985.01,
+        "p99": 1262.34,
+        "max": 1432.14
+      },
+      "purchaseMs": {
+        "n": 4851,
+        "p50": 966.63,
+        "p95": 2022.54,
+        "p99": 2423.07,
+        "max": 2957.75
+      }
+    },
+    {
+      "from": 250,
+      "to": 260,
+      "requests": 13020,
+      "byNode": [
+        4330,
+        4343,
+        4347
+      ],
+      "errors": {},
+      "orders": 4351,
+      "ordersPerSecond": 435.1,
+      "confirmationMs": {
+        "n": 4351,
+        "p50": 196.66,
+        "p95": 1388.53,
+        "p99": 2021.31,
+        "max": 2267.58
+      },
+      "purchaseMs": {
+        "n": 4351,
+        "p50": 955.98,
+        "p95": 2882.14,
+        "p99": 3858.19,
+        "max": 4632.71
+      }
+    },
+    {
+      "from": 260,
+      "to": 270,
+      "requests": 17904,
+      "byNode": [
+        5892,
+        5927,
+        6085
+      ],
+      "errors": {},
+      "orders": 5951,
+      "ordersPerSecond": 595.1,
+      "confirmationMs": {
+        "n": 5951,
+        "p50": 226.85,
+        "p95": 625.96,
+        "p99": 799.2,
+        "max": 965.98
+      },
+      "purchaseMs": {
+        "n": 5951,
+        "p50": 862.64,
+        "p95": 1486.4,
+        "p99": 1752.61,
+        "max": 2091.76
+      }
+    },
+    {
+      "from": 270,
+      "to": 280,
+      "requests": 15341,
+      "byNode": [
+        5212,
+        5081,
+        5048
+      ],
+      "errors": {},
+      "orders": 5125,
+      "ordersPerSecond": 512.5,
+      "confirmationMs": {
+        "n": 5125,
+        "p50": 294.25,
+        "p95": 752.04,
+        "p99": 947.43,
+        "max": 1269.39
+      },
+      "purchaseMs": {
+        "n": 5125,
+        "p50": 913.31,
+        "p95": 1740.09,
+        "p99": 1981.28,
+        "max": 2217.05
+      }
+    },
+    {
+      "from": 280,
+      "to": 290,
+      "requests": 14943,
+      "byNode": [
+        4885,
+        5093,
+        4965
+      ],
+      "errors": {},
+      "orders": 4976,
+      "ordersPerSecond": 497.6,
+      "confirmationMs": {
+        "n": 4976,
+        "p50": 269.57,
+        "p95": 695.31,
+        "p99": 1320.4,
+        "max": 1499.95
+      },
+      "purchaseMs": {
+        "n": 4976,
+        "p50": 944.86,
+        "p95": 1771.02,
+        "p99": 2103.82,
+        "max": 2488.43
+      }
+    },
+    {
+      "from": 290,
+      "to": 300,
+      "requests": 7133,
+      "byNode": [
+        2366,
+        2377,
+        2390
+      ],
+      "errors": {},
+      "orders": 2370,
+      "ordersPerSecond": 237,
+      "confirmationMs": {
+        "n": 2370,
+        "p50": 356.56,
+        "p95": 5340.17,
+        "p99": 6119.77,
+        "max": 6234.51
+      },
+      "purchaseMs": {
+        "n": 2370,
+        "p50": 1119.83,
+        "p95": 6996.19,
+        "p99": 7236.12,
+        "max": 7546.47
+      }
+    }
+  ],
+  "measured": {
+    "requests": 399687,
+    "byNode": [
+      133256,
+      133335,
+      133096
+    ],
+    "errors": {},
+    "orders": 133051,
+    "ordersPerSecond": 443.5,
+    "confirmationMs": {
+      "n": 133051,
+      "p50": 336.53,
+      "p95": 793.79,
+      "p99": 1113.12,
+      "max": 6532.23
+    },
+    "purchaseMs": {
+      "n": 133051,
+      "p50": 1050.78,
+      "p95": 1944.74,
+      "p99": 3150.87,
+      "max": 8511.96
+    }
+  },
+  "withDrain": {
+    "requests": 400689,
+    "byNode": [
+      133563,
+      133563,
+      133563
+    ],
+    "errors": {},
+    "orders": 133563,
+    "ordersPerSecond": 444.42,
+    "confirmationMs": {
+      "n": 133563,
+      "p50": 335.98,
+      "p95": 793,
+      "p99": 1111.61,
+      "max": 6532.23
+    },
+    "purchaseMs": {
+      "n": 133563,
+      "p50": 1049.28,
+      "p95": 1943.54,
+      "p99": 3142.85,
+      "max": 8511.96
+    }
+  },
+  "stages": {
+    "add": {
+      "n": 133563,
+      "p50": 334.57,
+      "p95": 797.91,
+      "p99": 1121.79,
+      "max": 6337.01
+    },
+    "preview": {
+      "n": 133563,
+      "p50": 338.21,
+      "p95": 800.49,
+      "p99": 1223.92,
+      "max": 6401.14
+    },
+    "confirm": {
+      "n": 133563,
+      "p50": 335.98,
+      "p95": 793,
+      "p99": 1111.61,
+      "max": 6532.23
+    }
+  },
+  "database": {
+    "count": 133563,
+    "uniqueProposals": 133563,
+    "missing": 0,
+    "unexpectedOrMismatched": 0,
+    "cartRows": 0,
+    "unusedProposals": 0,
+    "stock": [
+      {
+        "sku": "SP-AIR13-1",
+        "onHand": 1000000,
+        "reserved": 6269,
+        "expected": 6269
+      },
+      {
+        "sku": "SP-AIR13-2",
+        "onHand": 1000000,
+        "reserved": 6233,
+        "expected": 6233
+      },
+      {
+        "sku": "SP-AIR13-3",
+        "onHand": 1000000,
+        "reserved": 6228,
+        "expected": 6228
+      },
+      {
+        "sku": "SP-AIR15-1",
+        "onHand": 1000000,
+        "reserved": 6284,
+        "expected": 6284
+      },
+      {
+        "sku": "SP-AIR15-2",
+        "onHand": 1000000,
+        "reserved": 6253,
+        "expected": 6253
+      },
+      {
+        "sku": "SP-AIR15-3",
+        "onHand": 1000000,
+        "reserved": 6273,
+        "expected": 6273
+      },
+      {
+        "sku": "SP-F16-1",
+        "onHand": 1000000,
+        "reserved": 5990,
+        "expected": 5990
+      },
+      {
+        "sku": "SP-F16-2",
+        "onHand": 1000000,
+        "reserved": 6006,
+        "expected": 6006
+      },
+      {
+        "sku": "SP-F16-3",
+        "onHand": 1000000,
+        "reserved": 5990,
+        "expected": 5990
+      },
+      {
+        "sku": "SP-F16-4",
+        "onHand": 1000000,
+        "reserved": 5991,
+        "expected": 5991
+      },
+      {
+        "sku": "SP-G14-1",
+        "onHand": 1000000,
+        "reserved": 5996,
+        "expected": 5996
+      },
+      {
+        "sku": "SP-G14-2",
+        "onHand": 1000000,
+        "reserved": 5980,
+        "expected": 5980
+      },
+      {
+        "sku": "SP-G14-3",
+        "onHand": 1000000,
+        "reserved": 5994,
+        "expected": 5994
+      },
+      {
+        "sku": "SP-HP1-1",
+        "onHand": 1000000,
+        "reserved": 6022,
+        "expected": 6022
+      },
+      {
+        "sku": "SP-HP2-1",
+        "onHand": 1000000,
+        "reserved": 6023,
+        "expected": 6023
+      },
+      {
+        "sku": "SP-MINI-1",
+        "onHand": 1000000,
+        "reserved": 5999,
+        "expected": 5999
+      },
+      {
+        "sku": "SP-MINI-2",
+        "onHand": 1000000,
+        "reserved": 6001,
+        "expected": 6001
+      },
+      {
+        "sku": "SP-MINI-3",
+        "onHand": 1000000,
+        "reserved": 6003,
+        "expected": 6003
+      },
+      {
+        "sku": "SP-MINI-4",
+        "onHand": 1000000,
+        "reserved": 6029,
+        "expected": 6029
+      },
+      {
+        "sku": "SP-PRO14-1",
+        "onHand": 1000000,
+        "reserved": 6003,
+        "expected": 6003
+      },
+      {
+        "sku": "SP-PRO14-2",
+        "onHand": 1000000,
+        "reserved": 6021,
+        "expected": 6021
+      },
+      {
+        "sku": "SP-PRO14-3",
+        "onHand": 1000000,
+        "reserved": 5975,
+        "expected": 5975
+      }
+    ],
+    "receipts": {
+      "count": 133563,
+      "replayed": 0,
+      "mismatched": 0,
+      "match": true
+    },
+    "match": true
+  },
+  "clean": true
+}

@@ -16,6 +16,7 @@ stack_compose up -d --wait mysql
 stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/017_product_attributes.sql
 stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/018_capacity_attribute.sql
 stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/019_expiry_receipts.sql
+stack_compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql --default-character-set=utf8mb4 -uroot salegent' <backend/sql/020_cart_add_receipt.sql
 stack_compose up -d
 for i in {1..90}; do
   if curl -fsS "http://127.0.0.1:${SALEGENT_WEB_PORT:-15173}/api/user/product/storefront" >/dev/null 2>&1; then

@@ -7,6 +7,7 @@ public interface CartService {
     CartVO add(long customerId, String skuId);
     CartVO add(long customerId, String skuId, Long expectedUnitFen);
     CartVO add(long customerId, String skuId, Long expectedUnitFen, Integer expectedContentVersion);
+    CartVO add(long customerId, String skuId, Long expectedUnitFen, Integer expectedContentVersion, String key);
     CartVO subtract(long customerId, String skuId);
     CartVO remove(long customerId, String skuId);
 }

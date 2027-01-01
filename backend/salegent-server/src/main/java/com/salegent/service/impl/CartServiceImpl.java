@@ -58,10 +58,30 @@ public class CartServiceImpl implements CartService {
         return add(customerId, skuId, expectedUnitFen, null);
     }
 
-    /** 共享锁保持到写入完成，阻止检查与加购之间发生改版或改价。仍从数据库读取实际金额。 */
     @Override
     @Transactional
     public CartVO add(long customerId, String skuId, Long expectedUnitFen, Integer expectedContentVersion) {
+        return add(customerId, skuId, expectedUnitFen, expectedContentVersion, null);
+    }
+
+    /** 成功回执和加购同事务提交。重放只读取当前购物车，不因商品已移除或订单已生成而重新添加。 */
+    @Override
+    @Transactional
+    public CartVO add(long customerId, String skuId, Long expectedUnitFen, Integer expectedContentVersion, String key) {
+        if (key != null) {
+            try {
+                if (!UUID.fromString(key).toString().equalsIgnoreCase(key)) throw new IllegalArgumentException();
+            } catch (IllegalArgumentException ex) {
+                throw new ResponseStatusException(BAD_REQUEST, "Idempotency-Key 须为完整 UUID");
+            }
+            if (skuId.length() > 64) throw new ResponseStatusException(BAD_REQUEST, "商品配置编号过长");
+            var intent = new CartMapper.AddIntent(customerId, key, skuId, expectedUnitFen, expectedContentVersion);
+            mapper.claimAdd(intent);
+            Boolean replay = mapper.replayedAdd(intent);
+            if (replay == null) throw new ResponseStatusException(CONFLICT, "同一加购请求的商品、报价或版本不一致");
+            if (replay) return list(customerId);
+        }
+        // 共享锁保持到写入完成，阻止检查与加购之间发生改版或改价。
         if (expectedContentVersion != null) {
             var current = mapper.lockContentVersion(skuId);
             if (current == null) throw new ResponseStatusException(NOT_FOUND, "商品配置不存在");

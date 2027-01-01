@@ -69,7 +69,7 @@ Redis 连接失败时降级到原来的本地锁和 SQLite 版本检查，允许
 
 [事务写入](../../backend/salegent-server/src/main/java/com/salegent/service/impl/OrderServiceImpl.java) · [事件领取](../../backend/salegent-server/src/main/java/com/salegent/mapper/ExpiryMapper.java) · [投递、确认与消费](../../backend/salegent-server/src/main/java/com/salegent/messaging/ExpiryBroker.java) · [消费事务](../../backend/salegent-server/src/main/java/com/salegent/messaging/ExpiryProcessor.java)
 
-当前只把订单到期接入 RabbitMQ。支付与退款保留原有恢复任务。单节点 RabbitMQ、异常队列人工检查、事件表未归档和每条消息单独等待发布确认，是当前的运维和吞吐限制。消息可能重复，数据库保障库存只释放一次。混合不同到期时间的消息可能受队头等待影响。
+当前只把订单到期接入 RabbitMQ。支付与退款保留原有恢复任务。本轮单节点实验之后补充了[三节点仲裁与批量确认](39-集群切换与消息仲裁.md)。默认本地配置仍为单节点，异常队列需人工检查，事件表未归档。消息可能重复，数据库保障库存只释放一次。混合不同到期时间的消息可能受队头等待影响。
 
 ## 如何复测
 

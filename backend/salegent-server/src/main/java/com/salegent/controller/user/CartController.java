@@ -24,8 +24,9 @@ public class CartController {
     @PostMapping(value = "/{skuId}", consumes = "application/json")
     public Result<CartVO> add(@ModelAttribute(value = "owner", binding = false) CustomerVO owner, @PathVariable String skuId,
                               @RequestParam(required = false) Long expectedUnitFen,
-                              @RequestParam(required = false) Integer expectedContentVersion) {
-        return Result.success(cart.add(owner.id(), skuId, expectedUnitFen, expectedContentVersion));
+                              @RequestParam(required = false) Integer expectedContentVersion,
+                              @RequestHeader(value = "Idempotency-Key", required = false) String key) {
+        return Result.success(cart.add(owner.id(), skuId, expectedUnitFen, expectedContentVersion, key));
     }
 
     @PatchMapping(value = "/{skuId}", consumes = "application/json")

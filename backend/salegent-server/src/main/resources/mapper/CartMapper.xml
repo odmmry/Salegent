@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.salegent.mapper.CartMapper">
+    <!-- 先写唯一键。同键并发会等待持锁事务提交或回滚，不依赖 JDBC 对受影响行数的设置。 -->
+    <insert id="claimAdd">
+        INSERT INTO cart_add_receipt(customer_id,request_id,sku_id,expected_unit_fen,expected_content_version,created_at)
+        VALUES (#{customerId},UUID_TO_BIN(#{requestId}),#{skuId},#{expectedUnitFen},#{expectedContentVersion},UNIX_TIMESTAMP())
+        ON DUPLICATE KEY UPDATE replayed=TRUE
+    </insert>
+    <!-- 同键异参查不到行。NULL 表示未提供，按 NULL 安全等值逐字段比较。 -->
+    <select id="replayedAdd" resultType="java.lang.Boolean" useCache="false">
+        SELECT replayed FROM cart_add_receipt
+        WHERE customer_id=#{customerId} AND request_id=UUID_TO_BIN(#{requestId})
+          AND sku_id=#{skuId} AND expected_unit_fen &lt;=> #{expectedUnitFen}
+          AND expected_content_version &lt;=> #{expectedContentVersion}
+        FOR UPDATE
+    </select>
+    <delete id="purgeAddReceipts">
+        DELETE FROM cart_add_receipt WHERE created_at &lt; UNIX_TIMESTAMP()-86400
+        ORDER BY created_at,customer_id,request_id LIMIT 1000
+    </delete>
     <!-- 同一用户多次添加同一配置时由数据库累加。并发请求按该行的写锁顺序执行。 -->
     <select id="lockContentVersion" resultType="int" useCache="false">
         SELECT p.content_version FROM product_sku s JOIN product p ON p.spu_id=s.spu_id
@@ -28,7 +46,16 @@
         FROM cart_item i JOIN product_sku s ON i.sku_id = s.sku_id
         JOIN product p ON s.spu_id = p.spu_id
         JOIN category c ON c.category_id = p.category_id
-        JOIN product_type_fields t ON t.template_id = c.template_id
+        <!-- 购物车只展示当前模板的字段。沿用目录的排序和完整窗口，不计算其他品类或筛选选项。 -->
+        JOIN LATERAL (
+            SELECT JSON_ARRAYAGG(JSON_OBJECT(
+                'key', d.code, 'label', d.label, 'unit', d.unit, 'dataType', d.data_type
+            )) OVER (ORDER BY a.sort_order, d.code
+                ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS fields
+            FROM product_type_attribute a JOIN attribute_definition d ON d.code = a.attribute_code
+            WHERE a.type_id = c.template_id
+            LIMIT 1
+        ) t ON TRUE
         JOIN sku_price q ON q.sku_id = i.sku_id
         JOIN inventory v ON v.sku_id = i.sku_id
         WHERE i.customer_id = #{customerId} ORDER BY i.added_at DESC, i.sku_id

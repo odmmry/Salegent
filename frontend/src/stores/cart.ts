@@ -41,8 +41,18 @@ export const useCart = defineStore('cart', () => {
     busy.value = true
     error.value = ''
     quoteConflict.value = false
+    const started = Date.now()
+    const operation = method === 'POST' ? crypto.randomUUID?.() : undefined
+    const submit = () => method ? editCart(sku, method, expectedUnitFen, expectedContentVersion, operation) : readCart()
     try {
-      const cart = method ? await editCart(sku, method, expectedUnitFen, expectedContentVersion) : await readCart()
+      const cart = await submit().catch(async cause => {
+        // 只对同一次加购补发一次。业务拒绝、换号、其他标签已修改或页面长时间挂起均停止。
+        if (!operation || (cause instanceof RequestError && ![502,503,504].includes(cause.status))) throw cause
+        const wait = cause instanceof RequestError && cause.status === 503 ? 2000 : 350
+        await new Promise(resolve => setTimeout(resolve, wait))
+        if (revision !== current || reread || Date.now() - started > 30000) throw cause
+        return submit()
+      })
       if (revision !== current) return false
       if (method) {
         version.value++

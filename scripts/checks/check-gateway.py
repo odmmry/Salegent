@@ -553,7 +553,7 @@ def exercise(folder, log):
         proc = subprocess.Popen(cmd, env={**os.environ, **env}, stdout=log, stderr=log)
         processes.append(proc)
         wait_for(lambda: urllib.request.urlopen(url, timeout=1).status == 200,
-                 seconds=75 if os.getenv("SALEGENT_CACHE_BENCH") == "1" else 25)
+                 seconds=75 if os.getenv("SALEGENT_CACHE_BENCH") == "1" or os.getenv("SALEGENT_QUORUM_TEST") == "1" else 25)
         return proc
 
     def tracking():
@@ -588,6 +588,9 @@ def exercise(folder, log):
         if os.getenv("SALEGENT_CACHE_BENCH") == "1":
             from bench_cache import run
             return run(database, sql, store, port)
+        if os.getenv("SALEGENT_QUORUM_TEST") == "1":
+            from check_quorum import exercise as quorum
+            return quorum(store, stop, bank, database, sql, call, pay, status)
         carrier = tracking()
         if os.getenv("SALEGENT_MIDDLEWARE_TEST") == "1":
             if os.getenv("SALEGENT_TAKEOVER_TEST") == "1":
@@ -687,6 +690,8 @@ if __name__ == "__main__":
         for name in ("admin", "warehouse"):
             sql(f"USE {database}; " + seed(name, password))
         logfile = ".tools/cache-lab/java.log" if os.getenv("SALEGENT_CACHE_BENCH") == "1" else ".tools/gateway-test.log"
+        if os.getenv("SALEGENT_QUORUM_TEST") == "1":
+            logfile = ".tools/quorum-test.log"
         with tempfile.TemporaryDirectory() as folder, open(logfile, "w") as log:
             exercise(Path(folder), log)
     finally:

@@ -32,6 +32,29 @@ module.exports = async function checkTabs(browser, baseURL) {
       await shows(p,1)
       await p.waitForFunction(() => !document.querySelector('.checkout').disabled)
     }
+    // 服务端已提交但响应丢失，页面只能用相同操作键再试一次。新点击需要新键。
+    const keys = []
+    await b.route(url => url.pathname === '/api/user/cart/SP-AIR13-1', async route => {
+      if (route.request().method() !== 'POST') return route.continue()
+      keys.push(route.request().headers()['idempotency-key'])
+      if (keys.length === 1) {
+        assert.equal((await route.fetch()).status(),200)
+        return route.abort('connectionreset')
+      }
+      return route.continue()
+    })
+    await btn(b,'增加一件').click()
+    await shows(b,2)
+    await shows(a,2)
+    assert.equal(keys.length,2)
+    assert.match(keys[0],/^[0-9a-f-]{36}$/)
+    assert.equal(keys[0], keys[1])
+    assert.equal((await (await api.get('/api/user/cart')).json()).data.count,2)
+    await btn(b,'减少一件').click()
+    await shows(b,1)
+    await shows(a,1)
+    console.log('PASS 加购提交后断网，同键补发仅增加一件。')
+    changes.length = 0
     // 暂扣 A 的旧快照，B 连续编辑两次，A 只应补读一次。
     let release, ready
     const gate = new Promise(resolve => { release = resolve })
@@ -57,6 +80,7 @@ module.exports = async function checkTabs(browser, baseURL) {
     await a.getByText('正在核对购物车…').waitFor()
     await btn(b,'增加一件').click()
     await shows(b,3)
+    assert.equal(new Set(keys).size,3)
     await a.waitForFunction(() => window.testSignals === 2)
     await a.evaluate(() => window.probe.close())
     assert.ok(await btn(a,'去结算').isDisabled())

@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Map;
+import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -25,28 +25,30 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ExpiryBroker {
     private final ExpiryMapper events;
     private final ExpiryProcessor processor;
+    private final ExpiryTopology topology;
     private final String delay, ready, parking;
     private final ConnectionFactory factory = new ConnectionFactory();
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor(
             r -> new Thread(r, "salegent-expiry-outbox"));
     private Connection connection;
     private Channel publisher, consumer;
-    private final AtomicBoolean returned = new AtomicBoolean();
+    private AtomicBoolean returned;
 
     public ExpiryBroker(ExpiryMapper events, ExpiryProcessor processor,
                         @Value("${salegent.rabbit.password}") String password,
                         @Value("${salegent.rabbit.port:15672}") int port,
+                        @Value("${salegent.rabbit.host:127.0.0.1}") String host,
+                        @Value("${salegent.rabbit.addresses:}") String addresses,
+                        @Value("${salegent.rabbit.quorum:false}") boolean quorum,
                         @Value("${salegent.rabbit.namespace:salegent}") String prefix) {
         this.events = events;
         this.processor = processor;
-        if (password.isBlank() || !prefix.matches("[a-zA-Z0-9_-]{1,64}")) {
-            throw new IllegalStateException("请检查 RabbitMQ 本地配置");
-        }
-        delay = prefix + ".expiry.delay";
-        ready = prefix + ".expiry.ready";
-        parking = prefix + ".expiry.failed";
-        factory.setHost(System.getenv().getOrDefault("SALEGENT_RABBIT_HOST", "127.0.0.1"));
-        factory.setPort(port);
+        if (password.isBlank()) throw new IllegalStateException("请检查 RabbitMQ 本地配置");
+        topology = ExpiryTopology.from(host, port, addresses, prefix, quorum);
+        delay = topology.name() + "delay";
+        ready = topology.name() + "ready";
+        parking = topology.name() + "failed";
+        factory.setChannelRpcTimeout(5000);
         factory.setUsername("salegent");
         factory.setPassword(password);
         factory.setConnectionTimeout(1500);
@@ -63,13 +65,15 @@ public class ExpiryBroker {
     private void connect() throws Exception {
         if (publisher != null && publisher.isOpen() && consumer != null && consumer.isOpen()) return;
         disconnect();
-        connection = factory.newConnection("salegent-order-expiry");
+        connection = factory.newConnection(topology.addresses(), "salegent-order-expiry");
         publisher = connection.createChannel();
-        publisher.queueDeclare(parking, true, false, false, Map.of());
-        publisher.queueDeclare(ready, true, false, false, deadLetter(parking));
-        publisher.queueDeclare(delay, true, false, false, deadLetter(ready));
+        publisher.queueDeclare(parking, true, false, false, topology.arguments(null));
+        publisher.queueDeclare(ready, true, false, false, topology.arguments(parking));
+        publisher.queueDeclare(delay, true, false, false, topology.arguments(ready));
         publisher.confirmSelect();
-        publisher.addReturnListener(msg -> returned.set(true));
+        var channelReturned = new AtomicBoolean();
+        publisher.addReturnListener(msg -> channelReturned.set(true));
+        returned = channelReturned;
         Channel channel = connection.createChannel();
         channel.basicQos(8);
         channel.basicConsume(ready, false, (tag, msg) -> consume(channel, msg),
@@ -78,25 +82,36 @@ public class ExpiryBroker {
         log.info("expiry_queue connected");
     }
 
-    private Map<String,Object> deadLetter(String queue) {
-        return Map.of("x-dead-letter-exchange", "", "x-dead-letter-routing-key", queue);
+    private record Claim(String id, String token, long deadline) {}
+
+    // 每轮至多 4 批，每批上限由 pending 的 LIMIT 32 决定。网络等待期间没有数据库事务。
+    static boolean publishBatch(ExpiryMapper events, Channel publisher, AtomicBoolean returned,
+                                String delay, String ready) throws Exception {
+        var claims = new ArrayList<Claim>();
+        returned.set(false);
+        for (var row : events.pending()) {
+            String id = row.getOrderId();
+            String token = UUID.randomUUID().toString();
+            if (events.claim(id, token) == 0) continue;
+            long wait = row.getDeadline()*1000 - System.currentTimeMillis();
+            var props = new AMQP.BasicProperties.Builder().deliveryMode(2).messageId(id)
+                    .expiration(wait > 0 ? Long.toString(wait) : null).build();
+            publisher.basicPublish("", wait > 0 ? delay : ready, true, props, id.getBytes(StandardCharsets.UTF_8));
+            claims.add(new Claim(id, token, row.getDeadline()));
+        }
+        if (claims.isEmpty()) return false;
+        // 一个退回或否认使整批保留重投资格。消费端仍按订单号排重。
+        publisher.waitForConfirmsOrDie(3000);
+        if (returned.get()) throw new IOException("到期队列不存在");
+        for (var row : claims) events.confirmed(row.id(), row.token(), row.deadline());
+        return claims.size() == 32;
     }
 
     private void publish() {
         try {
             connect();
-            for (var row : events.pending()) {
-                String id = row.getOrderId();
-                String token = UUID.randomUUID().toString();
-                if (events.claim(id, token) == 0) continue;
-                long wait = row.getDeadline()*1000 - System.currentTimeMillis();
-                var props = new AMQP.BasicProperties.Builder().deliveryMode(2).messageId(id)
-                        .expiration(wait > 0 ? Long.toString(wait) : null).build();
-                returned.set(false);
-                publisher.basicPublish("", wait > 0 ? delay : ready, true, props, id.getBytes(StandardCharsets.UTF_8));
-                publisher.waitForConfirmsOrDie(3000);
-                if (returned.get()) throw new IOException("到期队列不存在");
-                events.confirmed(id, token, row.getDeadline());
+            for (int batch = 0; batch < 4; batch++) {
+                if (!publishBatch(events, publisher, returned, delay, ready)) break;
             }
         } catch (Exception e) {
             // 未确认或确认后未记账的消息允许重投，旧发布者不能覆盖已接手的领取标记。

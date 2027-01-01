@@ -48,6 +48,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(Result.error(ex.getMessage()));
     }
 
+    // 连接池耗尽可发生在事务开始或身份读取阶段。不要将内部 JDBC 异常直接返回给顾客。
+    @ExceptionHandler({org.springframework.jdbc.CannotGetJdbcConnectionException.class,
+            org.springframework.transaction.CannotCreateTransactionException.class})
+    public ResponseEntity<Result<Void>> databaseUnavailable() {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).header("Retry-After", "2")
+                .body(Result.error("商城暂时繁忙。如已提交，请先核对操作结果。"));
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handleUnreadableBody() {
