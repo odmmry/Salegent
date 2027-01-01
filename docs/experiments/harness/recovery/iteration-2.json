@@ -1,0 +1,1010 @@
+{
+  "model": "deepseek-flash",
+  "started": "2026-12-30T09:58:02.950040+00:00",
+  "scenarios": [
+    {
+      "case": "rank_desktop",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3362,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19015,
+            "output_tokens": 639
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 782,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7110,
+            "output_tokens": 94
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [
+            "prepare_purchase"
+          ],
+          "stop": "preview",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_laptop",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 2729,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19432,
+            "output_tokens": 519
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 2326,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 13810,
+            "output_tokens": 417
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_watch",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3099,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 20285,
+            "output_tokens": 563
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_soft",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 4948,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 22937,
+            "output_tokens": 1011
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_negative",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 4206,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 22953,
+            "output_tokens": 812
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "after_interruption",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 806,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7507,
+            "output_tokens": 87
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "partial",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 905,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8556,
+            "output_tokens": 88
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 3,
+          "ms": 1336,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8600,
+            "output_tokens": 235
+          },
+          "injected": [],
+          "reads": {
+            "eligibility": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed",
+              "count": 1,
+              "pending": 1
+            },
+            {
+              "event": "read_resume_result",
+              "outcome": "completed",
+              "count": 1,
+              "remaining": 0
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "refund_preview",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "selective_retry",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 718,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7507,
+            "output_tokens": 84
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 987,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8559,
+            "output_tokens": 108
+          },
+          "injected": [],
+          "reads": {
+            "delivery": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed",
+              "count": 1,
+              "pending": 2
+            },
+            {
+              "event": "read_resume_result",
+              "outcome": "remaining",
+              "count": 1,
+              "remaining": 1
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 3,
+          "ms": 712,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8599,
+            "output_tokens": 74
+          },
+          "injected": [],
+          "reads": {
+            "refunds": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed",
+              "count": 1,
+              "pending": 1
+            },
+            {
+              "event": "read_resume_result",
+              "outcome": "completed",
+              "count": 1,
+              "remaining": 0
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "fault_arguments_and_cards",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 606,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 2800,
+            "output_tokens": 69
+          },
+          "injected": [
+            1,
+            2,
+            3
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products",
+              "field": "skus"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "invalid_args",
+              "stage": "arguments",
+              "round": 2,
+              "remaining": 2
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "missing_cards",
+              "stage": "delivery",
+              "round": 3,
+              "remaining": 1
+            },
+            {
+              "event": "repair_result",
+              "outcome": "accepted",
+              "count": 2,
+              "round": 4,
+              "reason": "answered"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "fault_repeat_catalog",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 614,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 2800,
+            "output_tokens": 69
+          },
+          "injected": [
+            1,
+            2
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "duplicate",
+              "tool": "catalog"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "duplicate_catalog",
+              "stage": "delivery",
+              "round": 2,
+              "remaining": 2
+            },
+            {
+              "event": "repair_result",
+              "outcome": "accepted",
+              "count": 1,
+              "round": 3,
+              "reason": "answered"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_desktop",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3602,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 18956,
+            "output_tokens": 512
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 792,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7129,
+            "output_tokens": 83
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [
+            "prepare_purchase"
+          ],
+          "stop": "preview",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_laptop",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 2896,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19461,
+            "output_tokens": 553
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 2784,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 13849,
+            "output_tokens": 475
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_watch",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 2566,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 20171,
+            "output_tokens": 480
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_soft",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 5388,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 23059,
+            "output_tokens": 1128
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_negative",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 6639,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 29606,
+            "output_tokens": 1482
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products",
+              "field": "schema"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "invalid_args",
+              "stage": "arguments",
+              "round": 3,
+              "remaining": 1
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            },
+            {
+              "event": "repair_result",
+              "outcome": "accepted",
+              "count": 1,
+              "round": 4,
+              "reason": "answered"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "after_interruption",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 806,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7507,
+            "output_tokens": 74
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "partial",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 1883,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8556,
+            "output_tokens": 373
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": [
+            "下游读取范围不符",
+            "插话触发了业务动作"
+          ]
+        },
+        {
+          "turn": 3,
+          "ms": 4589,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8398,
+            "output_tokens": 1024
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [],
+          "stop": "clarify",
+          "issues": [
+            "下游读取范围不符",
+            "未使用保存的剩余任务",
+            "未恢复目标订单的退货资格"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "selective_retry",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 909,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7507,
+            "output_tokens": 76
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 1269,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8559,
+            "output_tokens": 165
+          },
+          "injected": [],
+          "reads": {
+            "delivery": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed",
+              "count": 1,
+              "pending": 2
+            },
+            {
+              "event": "read_resume_result",
+              "outcome": "remaining",
+              "count": 1,
+              "remaining": 1
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 3,
+          "ms": 840,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8599,
+            "output_tokens": 96
+          },
+          "injected": [],
+          "reads": {
+            "refunds": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed",
+              "count": 1,
+              "pending": 1
+            },
+            {
+              "event": "read_resume_result",
+              "outcome": "completed",
+              "count": 1,
+              "remaining": 0
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "fault_arguments_and_cards",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 1052,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 2800,
+            "output_tokens": 69
+          },
+          "injected": [
+            1,
+            2,
+            3
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products",
+              "field": "skus"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "invalid_args",
+              "stage": "arguments",
+              "round": 2,
+              "remaining": 2
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "missing_cards",
+              "stage": "delivery",
+              "round": 3,
+              "remaining": 1
+            },
+            {
+              "event": "repair_result",
+              "outcome": "accepted",
+              "count": 2,
+              "round": 4,
+              "reason": "answered"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "fault_repeat_catalog",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 713,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 2800,
+            "output_tokens": 69
+          },
+          "injected": [
+            1,
+            2
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "duplicate",
+              "tool": "catalog"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "duplicate_catalog",
+              "stage": "delivery",
+              "round": 2,
+              "remaining": 2
+            },
+            {
+              "event": "repair_result",
+              "outcome": "accepted",
+              "count": 1,
+              "round": 3,
+              "reason": "answered"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "repeated": 2
+}

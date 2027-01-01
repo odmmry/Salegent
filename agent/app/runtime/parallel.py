@@ -1,4 +1,4 @@
-"""单轮独立查询。只有经过校验的固定读操作可以入组，子任务不改会话或创建交易。"""
+"""并行只读查询和跨轮补查。只有通过校验的读操作可以入组，子任务不改会话或创建交易。"""
 import asyncio
 import json
 from dataclasses import dataclass
@@ -8,10 +8,10 @@ from typing import Literal
 from uuid import UUID
 
 import httpx
-from pydantic import BaseModel, Field, ValidationError, model_validator
+from pydantic import BaseModel, Field, ValidationError, ValidationInfo, field_validator, model_validator
 
 from app.infrastructure import observability as obs
-from app.runtime.loop import Arguments, Stop
+from app.runtime.loop import Arguments, Feedback, Stop
 
 Part = Literal["delivery", "eligibility", "refunds", "cart"]
 LABELS = {"delivery": "物流", "eligibility": "退货资格", "refunds": "退款进度", "cart": "购物车"}
@@ -36,6 +36,23 @@ class LookupDay(Lookup):
     day: date
 
 
+class NewLookup(Lookup):
+    """已有待查项时，扩大到新订单必须有本轮来源。引用不能代替身份和订单归属校验。"""
+    request_quote: str = Field(min_length=1, max_length=500,
+        description="从本轮用户原话逐字摘录要求重新找订单的片段，不得引用历史。补查已有订单用 retry_order_checks。")
+
+    @field_validator("request_quote")
+    @classmethod
+    def current_request(cls, value, info: ValidationInfo):
+        if not value.strip() or value not in (info.context or {}).get("user_message", ""):
+            raise ValueError("缺少本轮查单请求的依据")
+        return value
+
+
+class NewLookupDay(NewLookup):
+    day: date
+
+
 class ReadSet(Lookup):
     order_id: UUID
     parts: list[Part] = Field(min_length=1, max_length=4)
@@ -45,9 +62,19 @@ class InspectOrder(ReadSet):
     parts: list[Part] = Field(min_length=2, max_length=4, description="只选本次要查的两到四项")
 
 
+class Retry(Arguments):
+    parts: list[Part] | None = Field(None, min_length=1, max_length=4,
+        description="仅限本次要求补查的待查项。只有一项待查时可以省略。")
+
+
+class SelectRetry(Retry):
+    parts: list[Part] = Field(min_length=1, max_length=4, description="明确列出要补查的待查项，未选择的项目保留到下次。")
+
+
 class PendingReads(ReadSet):
     """只记失败项和作用域。不会持久化回包或重放上一轮的确认操作。"""
     expires: int
+    coherent: bool = False  # 快照冲突不能拆成多次成功，再拼成一致的状态。
 
     def valid_for(self, target):
         return str(self.order_id) == target and self.expires > time()
@@ -59,7 +86,7 @@ class PendingReads(ReadSet):
                 plan = cls.model_validate_json(json.dumps(raw))
                 if plan.valid_for(target):
                     return plan
-            except ValidationError:
+            except (ValidationError, TypeError, ValueError):
                 pass
         return None
 
@@ -170,15 +197,48 @@ async def execute(plan: ReadSet, orders, shopping, *, parallel=True, timeout=5.0
     return rows
 
 
-def checkpoint(plan, failed):
+def checkpoint(plan, failed, *, coherent=False):
     # 同一次未完成的任务不能靠连续重试无限延长有效期。
     expires = plan.expires if isinstance(plan, PendingReads) else int(time())+600
-    return PendingReads(order_id=plan.order_id, parts=failed, expires=expires,
+    return PendingReads(order_id=plan.order_id, parts=failed, expires=expires, coherent=coherent,
                         extra_yuan=plan.extra_yuan if "eligibility" in failed else None).model_dump(mode="json")
+
+
+def resume_result(outcome, count, remaining):
+    obs.resumptions.labels(outcome).inc()
+    obs.event("read_resume_result", outcome=outcome, count=count, remaining=remaining)
+
+
+async def resume(pending, args, inspect, context):
+    """只执行用户选中的待查分支。未选的分支和再次失败的分支共享原始截止时间。"""
+    requested = args.parts or pending.parts
+    chosen = [p for p in pending.parts if p in requested]
+    if len(chosen) != len(requested) or (pending.coherent and chosen != pending.parts):
+        resume_result("blocked", 0, len(pending.parts))
+        return Feedback("clarify", "invalid_retry_scope", dict(
+            available=pending.parts, all_required=pending.coherent,
+            guidance="只能补查尚未核实的项目，不得添加其他项目。发生冲突须用户同意一起核对，否则说明原因。"))
+    skipped = [p for p in pending.parts if p not in chosen]
+    obs.event("read_resumed", count=len(chosen), pending=len(pending.parts))
+    plan = pending.model_copy(update={"parts":chosen, "extra_yuan":pending.extra_yuan if "eligibility" in chosen else None})
+    result = await inspect(plan)
+    if context.order_id != str(pending.order_id):
+        resume_result("blocked", len(chosen), 0)
+        return result
+    updated = context.pending_reads
+    remaining = [p for p in pending.parts if p in skipped or p in updated.get("parts", ())]
+    if skipped:
+        context.pending_reads = checkpoint(pending, remaining, coherent=updated.get("coherent", False))
+        note = "仍待核实：" + "、".join(LABELS[p] for p in skipped) + "。"
+        result = Stop(result.reason, (result.answer or "") + "\n" + note)
+    outcome = "conflict" if updated.get("coherent") else ("remaining" if remaining else "completed")
+    resume_result(outcome, len(chosen), len(remaining))
+    return result
 
 
 def merge(plan, rows, context, shipping_text, eligibility, service_text):
     """按用户请求顺序合并。登录失效或目标错配时不展示任何并发结果。"""
+    context.pending_reads = {}
     errors = {r.error for r in rows}
     if "login_required" in errors:
         return Stop("login_required")
@@ -193,10 +253,14 @@ def merge(plan, rows, context, shipping_text, eligibility, service_text):
     conflicting_return = options and active and (
         options.mode == "WHOLE" or (options.mode == "RETURN" and (
             None in active or any(i.returnable and i.skuId in active for i in options.items))))
-    if options and (conflicting_return or ("delivery" in data and data["delivery"]["status"] != options.status)):
+    incomplete_recheck = isinstance(plan, PendingReads) and plan.coherent and failed
+    if incomplete_recheck or (options and (conflicting_return or (
+            "delivery" in data and data["delivery"]["status"] != options.status))):
         # 两个 HTTP 请求没有共同的数据库快照，不能拿不同状态下的资格发放确认卡。
-        context.pending_reads = checkpoint(plan, plan.parts)
+        context.pending_reads = checkpoint(plan, plan.parts, coherent=True)
         obs.event("read_conflict", count=len(rows))
+        if incomplete_recheck:
+            return Stop("clarify", "这次未能完整核对冲突的各项状态，暂不展示申请入口。可以稍后重新核对。")
         return Stop("clarify", "查询期间各项返回的订单或售后状态不一致，暂不展示申请入口。可以说“重新核对”。")
     lines = []
     reason = "answered"

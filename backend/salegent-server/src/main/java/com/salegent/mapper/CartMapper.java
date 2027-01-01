@@ -8,6 +8,7 @@ import java.util.List;
 @Mapper
 public interface CartMapper {
     List<CartRow> list(@Param("customerId") long customerId);
+    Integer lockContentVersion(@Param("skuId") String skuId);
     int add(@Param("customerId") long customerId, @Param("skuId") String skuId);
     int subtract(@Param("customerId") long customerId, @Param("skuId") String skuId);
     int remove(@Param("customerId") long customerId, @Param("skuId") String skuId);

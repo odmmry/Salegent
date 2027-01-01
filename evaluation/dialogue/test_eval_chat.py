@@ -1,7 +1,8 @@
 """评测器的反例测试。不访问商城、会话库或模型。"""
 import unittest
 
-from eval_chat import CASES, judge
+from eval_chat import CASES, ShoppingHistory, judge
+from outcome_checks import StoreReads
 
 
 class JudgeTest(unittest.TestCase):
@@ -15,6 +16,52 @@ class JudgeTest(unittest.TestCase):
 
     def check_case(self, case, index=-1, previous=(), seen=()):
         return judge(self.data, CASES[case][index][1], self.catalog, previous, seen)
+
+    def test_inspection_does_not_replace_recommendations_or_accepted_purchase_target(self):
+        first, second = self.card, dict(self.card, sku="c", name="C")
+        offer = dict(self.data, products=[first, second])
+        stock = dict(self.data, products=[second], answer="库存 2件",
+                     fact_refs=[dict(ref="product_1.stock", sku="c", display="库存 2件")])
+        for case, right, wrong in [("original_after_stock", first, second),
+                                   ("inspected_after_stock", second, first)]:
+            with self.subTest(case=case):
+                state = ShoppingHistory()
+                initial, inspect, purchase = (e for _, e in CASES[case])
+                self.assertEqual(state.judge_turn(offer, initial, self.catalog), [])
+                self.assertEqual(state.judge_turn(stock, inspect, self.catalog), [])
+                self.assertEqual((state.recommended, state.inspected), (("a", "c"), "c"))
+                self.assertEqual(state.seen, {"1", "2"})
+                buy = dict(self.data, action="purchase", preview_active=True, stop_reason="preview",
+                           tools=["prepare_purchase"], products=[wrong])
+                self.assertIn("预览与指定配置不一致", state.judge_turn(buy, purchase, self.catalog))
+                buy["products"] = [right]
+                self.assertEqual(state.judge_turn(buy, purchase, self.catalog), [])
+                self.assertEqual(state.recommended, ("a", "c"))
+                self.assertEqual(state.judge_turn(dict(offer, products=[second, first]), initial, self.catalog), [])
+                self.assertEqual((state.recommended, state.inspected), (("c", "a"), None))
+
+    def test_outcome_uses_observed_business_reads_and_still_checks_facts_and_side_effects(self):
+        expected = CASES["budget"][-1][1]
+        self.data["tools"] = ["other_catalog_impl"]
+        self.assertIn("未查询实时目录", self.check_case("budget"))
+        counts_only = judge(self.data, expected, self.catalog, (), set(), observed_reads={"catalog": 1})
+        self.assertIn("缺少本轮与展示配置一致的商城读取证据", counts_only)
+        def outcome(**observed):
+            reads = StoreReads(observed)
+            reads.observe(dict(skuId="a", totalFen=280000, available=2, attributes={"os":"Windows 11", "ram_gb":"16"}))
+            return judge(self.data, expected, self.catalog, (), set(), observed_reads=reads)
+
+        self.assertEqual(outcome(catalog=1, schema=1), [])
+        del self.data["tools"]
+        self.assertEqual(outcome(catalog=1), [])
+        self.assertTrue(outcome(schema=1))
+        self.assertTrue(outcome(catalog=1, delivery=1))
+        self.assertTrue(outcome(catalog=1, write=1))
+        self.data["preview_active"] = True
+        self.assertTrue(outcome(catalog=1))
+        self.data["preview_active"] = False
+        self.card["yuan"] = 1
+        self.assertIn("卡片与目录快照不一致", outcome(catalog=1))
 
     def test_inspection_needs_the_exact_card_and_its_live_stock(self):
         self.data.update(answer="库存 2件", fact_refs=[dict(ref="product_1.stock", sku="a", display="库存 2件")])

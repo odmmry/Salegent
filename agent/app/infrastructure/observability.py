@@ -20,6 +20,8 @@ def duration(name, *labels):
                      registry=registry, buckets=buckets)
 
 
+stream_latency = duration("stream_latency", "stage")
+model_ttft = duration("model_ttft")
 requests = duration("request", "endpoint", "outcome")
 models = duration("llm", "stage", "outcome")
 reads = duration("account_read", "part", "outcome")
@@ -34,6 +36,8 @@ waits = duration("lock_wait", "outcome")
 turns = Counter("salegent_turns", "Completed agent decisions by stop reason", ["reason"], registry=registry)
 tokens = Counter("salegent_tokens", "Reported model token usage", ["direction"], registry=registry)
 replays = Counter("salegent_receipt_hits", "Responses served from SQLite receipts", registry=registry)
+repairs = Counter("salegent_repair_turns", "Turns with runtime corrections by final output check", ["outcome"], registry=registry)
+resumptions = Counter("salegent_read_resumptions", "Read-only task resumptions by outcome", ["outcome"], registry=registry)
 compactions = Counter("salegent_compactions", "History compactions", ["outcome"], registry=registry)
 conflicts = Counter("salegent_revision_conflicts", "Rejected writes with mismatching revision", registry=registry)
 last_conflict = Gauge("salegent_last_revision_conflict_timestamp_seconds",
@@ -88,6 +92,7 @@ def install(app, refresh=None):
             return await call_next(request)
         token = trace.set(uuid4().hex)
         start = perf_counter()
+        request.state.started = start
         code = 500
         if request.url.path == "/api/user/agent/chat":
             event("chat_started")
@@ -100,5 +105,9 @@ def install(app, refresh=None):
             return response
         finally:
             endpoint = getattr(request.scope.get("route"), "name", "unknown")
-            observe(requests, start, outcome, endpoint=endpoint, details={"status": code})
+            # 流式响应发出响应头尚未结束。耗时由后台任务记录，断线重连单独统计。
+            if getattr(request.state, "stream_replay", False):
+                endpoint = "run_events"
+            if not getattr(request.state, "stream_owner", False):
+                observe(requests, start, outcome, endpoint=endpoint, details={"status": code})
             trace.reset(token)

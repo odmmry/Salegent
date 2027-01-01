@@ -1,7 +1,7 @@
 """按候选范围检查模型选品、分组和展示字段，记录实际展示顺序。"""
 
 from app.infrastructure import observability as obs
-from app.response.cards import product_facts
+from app.response.cards import render_products
 from app.response.product_facts import FIELDS
 from app.runtime.loop import Feedback, Stop
 from app.shopping.attributes import SchemaRequest
@@ -9,7 +9,7 @@ from app.shopping.schemas import Selection
 from app.shopping.shortlist import group_key
 
 
-def remember_cards(shop, gaps):
+def remember_cards(shop, gaps, recommended=None):
     """保留推荐槽位和最近核价两个独立顺序。价格只用于展示差额，未核实项按 SKU 继承。"""
     ctx = shop.context
     ctx.previews.clear()
@@ -20,6 +20,8 @@ def remember_cards(shop, gaps):
         shown.append(
             dict(
                 sku=item["sku"],
+                **({"recommended_at_display": True} if item["sku"] == recommended else {}),
+                **({"content_version": item["content_version"]} if item.get("content_version") else {}),
                 name=item["name"],
                 brand=item.get("brand"),
                 category=item["category"],
@@ -35,7 +37,7 @@ def remember_cards(shop, gaps):
         for card in ctx.cards:
             updated = next((s for s in shown if s["sku"] == card["sku"]), None)
             if updated:
-                card.update(updated)
+                card.update({k: v for k, v in updated.items() if k != "recommended_at_display"})
     else:
         ctx.inspected.clear()
         ctx.cards = shown
@@ -72,6 +74,11 @@ def selection_issue(shop, cause, **facts):
 async def select(shop, args: Selection):
     if not shop.candidates or any(s not in shop.candidates for s in args.skus):
         return selection_issue(shop, "sku", available=list(shop.candidates))
+    if shop.ranking and args.skus != list(shop.candidates):
+        return selection_issue(
+            shop, "ranking", ranked_skus=list(shop.candidates),
+            guidance="请原序提交全部 ranked_skus，不能打乱用户指定的排序或自行补位。",
+        )
     # 保留完整检索结果供模型比较。只将实际展示的配置写入后续指代和换款历史。
     limit = shop.search.limit
     proposed = list(dict.fromkeys(args.skus))
@@ -112,10 +119,19 @@ async def select(shop, args: Selection):
             focus_options=allowed,
             guidance="沿用已选 SKU，focus 仅用 focus_options 内的字段或省略。不可猜测缺失参数。",
         )
+    if args.comparison:
+        choice = args.comparison
+        if len(selected) != 2 or choice.sku not in {card["sku"] for card in selected} or choice.field not in allowed:
+            return selection_issue(
+                shop, "comparison", focus_options=allowed,
+                guidance="只能比较两款已展示的 SKU，依据限已知数值字段。缺资料请移除 comparison 并标明 unknown。",
+            )
     shop.cards = selected
-    if shop.cards and not shop.search.inspect_only and shop.context.requirements.get("filters"):
-        keys = [f["field"] for f in shop.context.requirements["filters"]]
-        args = args.model_copy(update={"focus": list(dict.fromkeys(["price", *keys, *args.focus]))[:5]})
+    if shop.cards and not shop.search.inspect_only and (shop.ranking or shop.context.requirements.get("filters")):
+        rank = [f["field"] for f in shop.ranking["by"]] if shop.ranking else []
+        keys = [f["field"] for f in shop.context.requirements.get("filters", [])]
+        focus = list(dict.fromkeys([*rank, "price", *keys, *args.focus]))
+        args = args.model_copy(update={"focus": focus[:max(5, len(rank))]})
     obs.event(
         "display_selected",
         proposed=len(args.skus),
@@ -136,27 +152,31 @@ async def select(shop, args: Selection):
     baseline = shop.unavailable_item or (
         ctx.cards[0] if shop.search.alternatives and len(ctx.cards) == 1 else None
     )
-    remember_cards(shop, gaps)
-    if not shop.search.inspect_only and len(categories) == 1:
-        ctx.category = next(iter(categories))
     if shop.app_gap:
         args = args.model_copy(
             update={"unknown": [u for u in args.unknown if u not in ("软件兼容性", "其他要求")]}
         )
-    text = product_facts(
+    text, recommended = render_products(
         shop.cards,
         args,
         shop.context,
         shop.search.inspect_only,
         bindings=shop.bindings,
         metadata=shop.attributes.schemas,
+        app_gap=shop.app_gap,
     )
+    remember_cards(shop, gaps, recommended)
+    if not shop.search.inspect_only and len(categories) == 1:
+        ctx.category = next(iter(categories))
     if shop.app_gap:
         text += f"\n仍需核实{shop.app_gap}。"
     if baseline and baseline.get("shown_fen") and not shop.search.inspect_only:
-        delta = round(shop.cards[0]["yuan"] * 100) - baseline["shown_fen"]
+        # 没有通过校验的推荐时只报展示位置，不擅自把第一款称作首选。
+        index = next((i for i, c in enumerate(shop.cards) if c["sku"] == recommended), 0)
+        label = "当前" + ("这款" if len(shop.cards) == 1 else f"第{'一二三'[index]}款")
+        delta = round(shop.cards[index]["yuan"] * 100) - baseline["shown_fen"]
         difference = "相同" if delta == 0 else ("高" if delta > 0 else "低") + f" ¥{abs(delta) / 100:,.2f}"
-        text += f"\n当前首选价格与上次展示的 {baseline['name']} 相比{difference}。"
+        text += f"\n{label}价格与上次展示的 {baseline['name']} 相比{difference}。"
         if shop.unavailable_item:
             text += "原配置已不可购买，未自动替换或加购。"
     return Stop("answered", text)

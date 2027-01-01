@@ -10,21 +10,24 @@ export const useCart = defineStore('cart', () => {
   const data = ref<Cart>()
   const busy = ref(false)
   const error = ref('')
+  const quoteConflict = ref(false)
   let revision = 0
 
-  async function run(method?: 'POST' | 'PATCH' | 'DELETE', sku = '', expectedUnitFen?: number) {
+  async function run(method?: 'POST' | 'PATCH' | 'DELETE', sku = '', expectedUnitFen?: number, expectedContentVersion?: number) {
     if (!account.customer || busy.value) return false
     const current = ++revision
     busy.value = true
     error.value = ''
+    quoteConflict.value = false
     try {
-      const cart = method ? await editCart(sku, method, expectedUnitFen) : await readCart()
+      const cart = method ? await editCart(sku, method, expectedUnitFen, expectedContentVersion) : await readCart()
       if (revision !== current) return false
       data.value = cart
       return true
     } catch (e) {
       if (revision !== current) return false
       error.value = e instanceof RequestError ? e.message : '请求未完成，请刷新购物车核对数量。'
+      quoteConflict.value = method === 'POST' && e instanceof RequestError && e.status === 409
       if (e instanceof RequestError && e.status === 401) await account.restore()
       else if (method && e instanceof RequestError && [404, 409].includes(e.status)) {
         const fresh = await readCart().catch(() => undefined)
@@ -40,8 +43,9 @@ export const useCart = defineStore('cart', () => {
     revision++
     data.value = undefined
     error.value = ''
+    quoteConflict.value = false
     busy.value = false
     if (id) run()
   }, { immediate: true })
-  return { data, busy, error, run }
+  return { data, busy, error, quoteConflict, run }
 })

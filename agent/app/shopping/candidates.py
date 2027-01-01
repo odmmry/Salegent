@@ -107,6 +107,7 @@ def _eligible_page(shop, data, args, needs, near):
                     continue
             models[v["skuId"]] = model_id
             products[v["skuId"]] = dict(
+                **({"content_version": model["contentVersion"]} if model.get("contentVersion") else {}),
                 sku=v["skuId"],
                 name=model["name"],
                 brand=model.get("brand"),

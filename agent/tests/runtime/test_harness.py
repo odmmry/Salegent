@@ -142,7 +142,7 @@ async def test_checkpoint_survives_restart_and_cannot_cross_owner(tmp_path):
     assert orders.get_fulfillment.await_count==1 and orders.refund_options.await_count==2
 
 
-@pytest.mark.parametrize("switch",["expired","new_order","interrupted","replayed"])
+@pytest.mark.parametrize("switch",["expired","new_order","guest","replayed"])
 async def test_checkpoint_rejected_outside_scope(switch):
     ctx,shop,orders=setup()
     ctx.pending_reads=dict(order_id=OID,parts=["eligibility"],expires=int(time())+60)
@@ -150,8 +150,8 @@ async def test_checkpoint_rejected_outside_scope(switch):
         ctx.pending_reads["expires"]=1
     elif switch=="new_order":
         ctx.order_id=str(uuid4())
-    elif switch=="interrupted":
-        await run(ctx,shop,orders,say("你好"),"你好")
+    elif switch=="guest":
+        await run(ctx,Shopping(None,False,None,[]),orders,say("你好"),"你好")
     else:
         await run(ctx,shop,orders,call("retry_order_checks"))
         orders.reset_mock()

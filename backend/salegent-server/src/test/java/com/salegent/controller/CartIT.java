@@ -67,6 +67,23 @@ class CartIT {
     }
 
     @Test
+    void changedSpecsAtTheSamePriceRequireAnotherConfirmation() throws Exception {
+        Cookie buyer = register("cart_test_revision");
+        int before = jdbc.queryForObject("SELECT content_version FROM product WHERE spu_id='AIR13'", Integer.class);
+        long price = jdbc.queryForObject("SELECT price_fen+shipping_fen FROM sku_price WHERE sku_id='SP-AIR13-1'", Long.class);
+        jdbc.update("UPDATE product SET content_version=content_version+1 WHERE spu_id='AIR13'");
+        jdbc.update("UPDATE product_sku SET attributes=JSON_SET(attributes, '$.ram_gb', 8) WHERE sku_id='SP-AIR13-1'");
+        mvc.perform(post(ITEM).cookie(buyer).param("expectedUnitFen", Long.toString(price))
+                .param("expectedContentVersion", Integer.toString(before))
+                .contentType("application/json").content("{}")).andExpect(status().isConflict());
+        mvc.perform(get(CART).cookie(buyer)).andExpect(jsonPath("$.data.count").value(0));
+        mvc.perform(post(ITEM).cookie(buyer).param("expectedUnitFen", Long.toString(price))
+                .param("expectedContentVersion", Integer.toString(before+1))
+                .contentType("application/json").content("{}")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.count").value(1));
+    }
+
+    @Test
     void rejectsSoldOut() throws Exception {
         mvc.perform(post(CART + "/SP-AIR15-3").cookie(register("cart_test_c"))
                 .contentType("application/json").content("{}")).andExpect(status().isConflict());

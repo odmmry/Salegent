@@ -52,10 +52,23 @@ public class CartServiceImpl implements CartService {
         return add(customerId, skuId, null);
     }
 
-    /** 对话卡片可能停留很久。只用确认价检查是否变价，实际金额始终从数据库读取。 */
     @Override
     @Transactional
     public CartVO add(long customerId, String skuId, Long expectedUnitFen) {
+        return add(customerId, skuId, expectedUnitFen, null);
+    }
+
+    /** 共享锁保持到写入完成，阻止检查与加购之间发生改版或改价。仍从数据库读取实际金额。 */
+    @Override
+    @Transactional
+    public CartVO add(long customerId, String skuId, Long expectedUnitFen, Integer expectedContentVersion) {
+        if (expectedContentVersion != null) {
+            var current = mapper.lockContentVersion(skuId);
+            if (current == null) throw new ResponseStatusException(NOT_FOUND, "商品配置不存在");
+            if (!current.equals(expectedContentVersion)) {
+                throw new ResponseStatusException(CONFLICT, "商品资料已更新，请重新核对配置后再加购");
+            }
+        }
         if (mapper.add(customerId, skuId) == 0) throw new ResponseStatusException(NOT_FOUND, "商品配置不存在");
         CartVO cart = list(customerId);
         CartVO.Item added = cart.items().stream().filter(i -> i.skuId().equals(skuId)).findFirst()

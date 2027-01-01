@@ -1,0 +1,489 @@
+{
+  "dataset": "salegent_bench_100k",
+  "pairs": 24,
+  "store_faster": 24,
+  "median_ms": {
+    "pages": 814.1949999999999,
+    "store": 284.155
+  },
+  "decrease_percent": 65.1,
+  "batches": [
+    {
+      "warmups_per_route": 2,
+      "matched": 12009,
+      "top3": [
+        "LAB-16627-4",
+        "LAB-03262-4",
+        "LAB-12860-4"
+      ],
+      "median_ms": {
+        "pages": 786.815,
+        "store": 291.86
+      },
+      "samples": [
+        {
+          "pair": 1,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 937.11
+        },
+        {
+          "pair": 1,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 297.74
+        },
+        {
+          "pair": 2,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 534.25
+        },
+        {
+          "pair": 2,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 787.99
+        },
+        {
+          "pair": 3,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 751.61
+        },
+        {
+          "pair": 3,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 301.97
+        },
+        {
+          "pair": 4,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 278.35
+        },
+        {
+          "pair": 4,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 850.07
+        },
+        {
+          "pair": 5,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 1213.26
+        },
+        {
+          "pair": 5,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 343.77
+        },
+        {
+          "pair": 6,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 285.98
+        },
+        {
+          "pair": 6,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 686.59
+        },
+        {
+          "pair": 7,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 594.99
+        },
+        {
+          "pair": 7,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 244.03
+        },
+        {
+          "pair": 8,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 247.33
+        },
+        {
+          "pair": 8,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 785.64
+        }
+      ]
+    },
+    {
+      "warmups_per_route": 2,
+      "matched": 12009,
+      "top3": [
+        "LAB-16627-4",
+        "LAB-03262-4",
+        "LAB-12860-4"
+      ],
+      "median_ms": {
+        "pages": 827.6,
+        "store": 280.655
+      },
+      "samples": [
+        {
+          "pair": 1,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 919.67
+        },
+        {
+          "pair": 1,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 268.97
+        },
+        {
+          "pair": 2,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 247.89
+        },
+        {
+          "pair": 2,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 807.03
+        },
+        {
+          "pair": 3,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 1352.17
+        },
+        {
+          "pair": 3,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 359.45
+        },
+        {
+          "pair": 4,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 284.52
+        },
+        {
+          "pair": 4,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 672.46
+        },
+        {
+          "pair": 5,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 821.36
+        },
+        {
+          "pair": 5,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 315.44
+        },
+        {
+          "pair": 6,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 287.26
+        },
+        {
+          "pair": 6,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 833.84
+        },
+        {
+          "pair": 7,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 1051.32
+        },
+        {
+          "pair": 7,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 276.79
+        },
+        {
+          "pair": 8,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 257.43
+        },
+        {
+          "pair": 8,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 621.37
+        }
+      ]
+    },
+    {
+      "warmups_per_route": 2,
+      "matched": 12009,
+      "top3": [
+        "LAB-16627-4",
+        "LAB-03262-4",
+        "LAB-12860-4"
+      ],
+      "median_ms": {
+        "pages": 798.205,
+        "store": 278.78
+      },
+      "samples": [
+        {
+          "pair": 1,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 935.09
+        },
+        {
+          "pair": 1,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 273.77
+        },
+        {
+          "pair": 2,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 263.46
+        },
+        {
+          "pair": 2,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 721.07
+        },
+        {
+          "pair": 3,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 642.7
+        },
+        {
+          "pair": 3,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 256.29
+        },
+        {
+          "pair": 4,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 310.71
+        },
+        {
+          "pair": 4,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 875.34
+        },
+        {
+          "pair": 5,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 1172.12
+        },
+        {
+          "pair": 5,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 302.48
+        },
+        {
+          "pair": 6,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 283.79
+        },
+        {
+          "pair": 6,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 638.66
+        },
+        {
+          "pair": 7,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 666.7
+        },
+        {
+          "pair": 7,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 263.53
+        },
+        {
+          "pair": 8,
+          "route": "store",
+          "catalog_calls": 1,
+          "schema_calls": 1,
+          "catalog_body_bytes": 1363,
+          "schema_body_bytes": 3942,
+          "ms": 337.32
+        },
+        {
+          "pair": 8,
+          "route": "pages",
+          "catalog_calls": 94,
+          "schema_calls": 1,
+          "catalog_body_bytes": 3434973,
+          "schema_body_bytes": 3942,
+          "ms": 916.15
+        }
+      ]
+    }
+  ]
+}

@@ -187,3 +187,20 @@ async def test_support_evidence_serialization_and_role(lib):
     packet = await tool.invoke(Ask(query="退货物流"))
     assert packet.data["passage_count"] == len(packet.data["passages"]) > 0
     assert tool.followup["cite_guide"].stage_prompt.startswith(AUDIT_ROLE)
+
+
+def test_product_faq_preserves_source_and_normalizes_model_for_search(lib, monkeypatch):
+    doc = draft(title="ThinkPad X13 Gen 4 与 FA607PI", topic="product")
+    assert index_text(doc, doc.title, doc.body) == "thinkpad x13 gen 4 与 fa607pi"
+    publish(lib, doc)
+    from app.knowledge import service_docs
+    original = service_docs.retrieval.rank_candidates
+    queries = []
+
+    def observe(query, *args):
+        queries.append(query)
+        return original(query, *args)
+
+    monkeypatch.setattr(service_docs.retrieval, "rank_candidates", observe)
+    assert find("FA607PI", public=True)[0]["title"] == doc.title
+    assert queries == ["fa607pi"]

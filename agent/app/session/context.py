@@ -32,6 +32,7 @@ class ChatContext(OrderContext):
     seen: list[str] = field(default_factory=list)
     preview_name: str = ""
     previews: list[str] = field(default_factory=list)
+    preview_snapshot: dict = field(default_factory=dict)
     budget: int | None = None
     category: str | None = None
 
@@ -40,6 +41,7 @@ class ChatContext(OrderContext):
         self.seen, self.excluded_skus = [], []
         self.cards, self.inspected, self.recent, self.previews = [], [], [], []
         self.preview_name = ""
+        self.preview_snapshot = {}
         self.guide, self.last_event, self.offer, self.adjustments = {}, {}, {}, {}
 
     def __post_init__(self):
@@ -54,6 +56,10 @@ class ChatContext(OrderContext):
             if result.get("action") == "purchase":
                 text = "展示了加购预览，未执行交易。"
             else:
+                # 比较结论和差价也属于本轮报价，不能在下一轮当成当前关系。
+                text = "\n".join(line for line in text.splitlines() if "价格与上次展示的 " not in line and not line.startswith(
+                    ("第一款贵 ", "第二款贵 ", "两款价格相同。", "如果优先考虑省钱，", "如果优先考虑较高的价格，")
+                ))
                 for fact in result.get("fact_refs", ()):
                     if fact["field"] in {"price", "stock"}:
                         text = text.replace("，" + fact["display"], "")
@@ -61,7 +67,7 @@ class ChatContext(OrderContext):
         if result.get("adjustments"):
             text += "\n上次建议（未采纳，需重新查价）：" + " / ".join(a["label"] for a in result["adjustments"])
         if result["tools"] and result["tools"][-1] in ("inspect_order", "retry_order_checks", "get_fulfillment", "review_cancel", "find_purchases", "list_my_orders", "service", "check_refund", "list_payment_records", "query_payment_status"):
-            text = f"此前处理了 {result['tools'][-1]}，结果类型 {result['stop_reason']}。状态需重新查询。"
+            text = f"此前处理了 {result['tools'][-1]}，结果类型 {result['stop_reason']}。该轮已结束，历史结果不代表现状。"
         if result["products"]:
             cards = [{k: card[k] for k in ("name", "category")} for card in result["products"]]
             label = "待用户确认的加购预览" if result["action"] == "purchase" else "展示顺序"

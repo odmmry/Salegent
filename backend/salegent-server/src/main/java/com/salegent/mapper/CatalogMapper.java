@@ -3,6 +3,8 @@ package com.salegent.mapper;
 import com.salegent.entity.Category;
 import com.salegent.dto.AttributePredicate;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.cursor.Cursor;
 
 import java.util.List;
 import java.util.Map;
@@ -21,6 +23,11 @@ public interface CatalogMapper {
             @org.apache.ibatis.annotations.Param("ids") List<String> ids,
             @org.apache.ibatis.annotations.Param("filters") List<AttributePredicate> filters,
             @org.apache.ibatis.annotations.Param("brand") String brand);
+
+    Cursor<Map<String, Object>> rankingRows(
+            @Param("category") String category, @Param("budget") Long budget,
+            @Param("filters") List<AttributePredicate> filters, @Param("brand") String brand,
+            @Param("paths") List<String> paths);
 
     List<Map<String, String>> listListedBrands();
 

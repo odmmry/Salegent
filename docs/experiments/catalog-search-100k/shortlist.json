@@ -1,0 +1,44 @@
+[
+  {
+    "ram_gb": 32,
+    "brand": null,
+    "matched": 12009,
+    "pages": 94,
+    "returned": 24,
+    "models": 24,
+    "first_sku": "LAB-03262-4",
+    "min_weight_g": 1050,
+    "first_sku_page": 16,
+    "first_page_min_g": 1097,
+    "page_bytes": 3434973,
+    "tool_ms": 1175.54
+  },
+  {
+    "ram_gb": 64,
+    "brand": null,
+    "matched": 4691,
+    "pages": 37,
+    "returned": 24,
+    "models": 24,
+    "first_sku": "LAB-12608-5",
+    "min_weight_g": 1050,
+    "first_sku_page": 24,
+    "first_page_min_g": 1052,
+    "page_bytes": 1603673,
+    "tool_ms": 427.9
+  },
+  {
+    "ram_gb": 32,
+    "brand": "云杉",
+    "matched": 977,
+    "pages": 8,
+    "returned": 24,
+    "models": 24,
+    "first_sku": "LAB-09610-4",
+    "min_weight_g": 1053,
+    "first_sku_page": 4,
+    "first_page_min_g": 1055,
+    "page_bytes": 280870,
+    "tool_ms": 219.54
+  }
+]

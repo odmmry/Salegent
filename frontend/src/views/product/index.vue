@@ -184,7 +184,7 @@ function browse(saved = false) {
       <section class="grid">
         <article v-for="{ group, first, count } in shop.matches" :key="group.model.id">
           <button class="card" @click="openDetail(group, first)">
-            <img :src="group.model.images[0]" alt="" />
+            <img :src="group.model.images[0]" loading="lazy" decoding="async" alt="" />
             <span class="meta">{{ group.model.brand }} · {{ count }} 种配置</span>
             <strong>{{ group.model.name }}</strong>
             <span class="bottom"

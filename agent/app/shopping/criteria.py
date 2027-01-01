@@ -122,6 +122,7 @@ async def update_needs(shop, args: Needs):
         return Feedback("clarify", "needs_permission", dict(applied=shop.needs()))
     shop.candidates.clear()
     shop.models.clear()
+    shop.ranking = None
     shop.evidence = []
     shop.app_gap = None
     if switching:

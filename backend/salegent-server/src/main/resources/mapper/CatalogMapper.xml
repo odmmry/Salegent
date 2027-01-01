@@ -39,9 +39,27 @@
     </select>
     <!-- 多取一行判断是否还有下一页，不做全表计数。按唯一 SKU 游标翻页。 -->
     <select id="candidates" resultType="map">
-        SELECT STRAIGHT_JOIN s.sku_id, p.spu_id, p.category_id, p.name, p.brand, p.sort_order AS model_rank,
+        SELECT STRAIGHT_JOIN s.sku_id, p.spu_id, p.category_id, p.name, p.brand, p.content_version, p.sort_order AS model_rank,
                s.sort_order AS variant_rank, CAST(s.attributes AS CHAR) AS attributes,
                q.price_fen, q.shipping_fen, i.on_hand, i.reserved
+        <include refid="eligibleSkus"/>
+        ORDER BY s.sku_id LIMIT 129
+    </select>
+    <!-- MySQL Connector/J 的逐行读取模式。只投影排序用的字段，查询中不接收任何 SQL 片段。 -->
+    <select id="rankingRows" resultType="map" resultSetType="FORWARD_ONLY"
+            fetchSize="-2147483648" useCache="false" timeout="4">
+        <bind name="after" value="null"/>
+        <bind name="ids" value="null"/>
+        SELECT STRAIGHT_JOIN s.sku_id, p.spu_id, p.brand, q.price_fen + q.shipping_fen AS amount,
+               CAST(JSON_ARRAY(
+                 <foreach collection="paths" item="path" separator=",">
+                    JSON_UNQUOTE(JSON_EXTRACT(s.attributes,#{path}))
+                 </foreach>
+               ) AS CHAR) AS projected
+        <include refid="eligibleSkus"/>
+    </select>
+
+    <sql id="eligibleSkus">
         FROM product_sku s FORCE INDEX (PRIMARY)
         JOIN product p ON p.spu_id=s.spu_id
         JOIN sku_price q ON q.sku_id=s.sku_id
@@ -103,6 +121,5 @@
                 </otherwise>
             </choose>
         </foreach>
-        ORDER BY s.sku_id LIMIT 129
-    </select>
+    </sql>
 </mapper>

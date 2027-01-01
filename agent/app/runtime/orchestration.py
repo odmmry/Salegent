@@ -302,9 +302,11 @@ async def run_agent_turn(
     def combine_calls(calls, available):
         return read_batch.combine(calls, available, target())
 
+    merged_reads = False
+
     async def inspect(plan):
-        nonlocal current, previous, review
-        current = previous = review = context.order_id = None
+        nonlocal current, previous, review, merged_reads
+        current = review = context.order_id = None
         shopping.refund_target = str(plan.order_id)
         context.offer = {}
         rows = await read_batch.execute(plan, orders, shopping)
@@ -312,7 +314,11 @@ async def run_agent_turn(
         def service_text(part, data):
             return shopping.service_result(Service(topic=part), data).answer
 
-        return read_batch.merge(plan, rows, context, describe, eligibility, service_text)
+        # 只有整批结果归并后才切换检查点。外层截止时间早于分支超时时，原补查任务仍有效。
+        result = read_batch.merge(plan, rows, context, describe, eligibility, service_text)
+        merged_reads = True
+        previous = None
+        return result
 
     async def billing(args: ById, verify: bool):
         nonlocal current, previous, review
@@ -479,6 +485,8 @@ async def run_agent_turn(
             result.update(answer=recovered.answer, stop_reason=recovered.reason)
             obs.event("rendered", reason="guide_interrupted", final_reason=recovered.reason, source="program")
         result.update(products=shopping.cards, action=shopping.action)
+        if shopping.ranking and shopping.cards and not shopping.action:
+            result["ranking"] = shopping.ranking
         if (
             result["tools"]
             and not consultation.searched
@@ -548,11 +556,11 @@ async def run_agent_turn(
             result["compacted_messages"] = previous_size - len(context.history)
         if result["stop_reason"] == "login_required":
             result.update(answer="请先登录，我才能查询你的个人信息。", action="login")
-        if not any(
-            name
-            in (
+            context.pending_reads = {}
+            previous = None
+        order_action = any(
+            name in (
                 "inspect_order",
-                "retry_order_checks",
                 "review_cancel",
                 "find_purchases",
                 "list_my_orders",
@@ -562,8 +570,12 @@ async def run_agent_turn(
                 "query_payment_status",
             )
             for name in result["tools"]
-        ):
-            context.order_id = previous
-            return result
+        )
+        # 闲聊与非订单工具不消耗待查项。新查单即替换旧任务，即使新查单没有找到结果。
+        if not merged_reads:
+            if not order_action:
+                context.order_id = previous
+                return result
+            context.pending_reads = {}
     context.pending = result["stop_reason"] in ("clarify", "empty")
     return result

@@ -1,5 +1,6 @@
 /** 使用 check-gateway 的临时商城、独立会话库和真实模型，验证跨登录方案与临时条件。 */
 const { chromium } = require(process.env.PW || 'playwright')
+const chatResponse = require('./chat-response.cjs')
 const assert = require('node:assert/strict')
 const api = process.env.REMOTE
 const agent = 'http://127.0.0.1:'+process.env.AGPORT
@@ -14,7 +15,7 @@ async function session(browser) {
   assert.equal(login.status(),200)
   await page.route(origin+'/api/**', async route=>{
     const path = new URL(route.request().url()).pathname
-    const response = await route.fetch({url:(path.startsWith('/api/user/agent/') ? agent : api)+path, timeout:45000})
+    const response = await chatResponse.fetch(route,{url:(path.startsWith('/api/user/agent/') ? agent : api)+path, timeout:45000})
     return route.fulfill({response})
   })
   const click = name => page.getByRole('button',{name,exact:true}).last().click()
@@ -23,7 +24,7 @@ async function session(browser) {
     await input.fill(text)
     const reply=page.waitForResponse(r=>r.url().endsWith('/agent/chat'),{timeout:45000})
     await input.press('Enter')
-    const res=await reply
+    const res=await chatResponse(await reply)
     assert.equal(res.status(),200)
     const row=await res.json()
     console.log(row.tools.join(' -> '),row.stop_reason,row.plan_memory?.operation || '-')

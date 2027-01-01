@@ -106,6 +106,10 @@ class Needs(Arguments):
 
 
 class Search(Needs):
+    rank_quote: str | None = Field(
+        None, min_length=2, max_length=160,
+        description="仅当顾客明确要求按数值排序、最值或前几名时，摘录本轮排序原话，同时按优先级传 preferences。普通推荐、偏好和核价时省略。",
+    )
     display_limit: int | None = Field(
         ge=1,
         le=3,
@@ -154,8 +158,16 @@ def requested_count(question):
     return counts.pop() if len(counts) == 1 else None
 
 
+class Comparison(Preference):
+    sku: str = Field(min_length=1, max_length=128, description="有证据支持、在两款展示商品中的首选 SKU")
+
+
 class Selection(Arguments):
-    skus: list[str] = Field(max_length=3, description="从最推荐到次选排列，第一项为首选")
+    comparison: Comparison | None = Field(
+        None,
+        description="比较两款时提交推荐 SKU、决定取舍的数值字段 field 及方向 direction（min 越小越好，max 越大越好）。只用可比较的 price 或品类属性。平局、依据不足或只展示时省略。",
+    )
+    skus: list[str] = Field(max_length=3, description="优先遵守指定展示次序或 ranked_skus；没有指定时按推荐顺序。两款比较时首选由 comparison.sku 单独指定，不要为推荐而交换卡片。")
     focus: list[Code] = Field(
         default_factory=list,
         max_length=5,
@@ -167,7 +179,7 @@ class Selection(Arguments):
     explanation: str | None = Field(
         None,
         max_length=500,
-        description="先给自然语言建议。用户在犹豫时，说明不同选择分别适合什么情况，缺信息只追问关键用途。正文不要写数值、价格或库存，也不要声称交易成功。需要引用时另起一行单独写 {{product_1.price}} 等，编号按展示顺序从1起，只引用 focus 字段",
+        description="两款比较用 comparison，不写自由比较理由。其他场景可给建议，勿写数值、库存或交易结果。需要引用时另起一行写 {{product_1.price}} 等，按展示顺序从1起，只引用 focus 字段",
     )
 
 

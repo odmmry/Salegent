@@ -1,5 +1,6 @@
 /** 由 check-gateway.py 创建临时服务。只允许把 API 路由到本机临时库。 */
 const { chromium } = require(process.env.PW || 'playwright')
+const chatResponse = require('./chat-response.cjs')
 const assert = require('node:assert/strict')
 const api = process.env.REMOTE
 const agent = 'http://127.0.0.1:'+process.env.AGPORT
@@ -45,7 +46,7 @@ async function journey(browser) {
       }
     }
     if(path.endsWith('/agent/chat')) {
-      const row = await response.json()
+      const row = await (await chatResponse(response)).json()
       turns.push(row)
       console.log('chat',response.status(),row.tools,row.stop_reason,row.answer?.slice(0,85))
     }

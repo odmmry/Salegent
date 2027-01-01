@@ -11,7 +11,7 @@ from app.response.cards import product_facts
 from app.response.validator import risky, unverified_compatibility
 from app.runtime.loop import Arguments, Feedback, Stop, Tool
 from app.session.context import ChatContext
-from app.shopping import candidates, criteria
+from app.shopping import candidates, criteria, store_ranking
 from app.shopping.attributes import ProductAttributes, SchemaRequest
 from app.shopping.filters import options, priority_order
 from app.shopping.schemas import (
@@ -25,7 +25,7 @@ from app.shopping.schemas import (
     requested_count,
 )
 from app.shopping.shortlist import LIMIT as SHORTLIST_LIMIT
-from app.shopping.shortlist import CandidatePool, brand_key
+from app.shopping.shortlist import CandidatePool, RankedPool, brand_key
 from app.shopping.software import Inquiry, is_interface, lookup, normalize
 from app.tools import customer, display, purchase
 from app.tools.registry import shopping_tools
@@ -44,6 +44,7 @@ class Shopping:
             str(page.order_id) if page and page.order_id and page.kind in ("order", "refund") else None
         )
         self.candidates = {}
+        self.ranking = None
         self.cards = []
         self.bindings = []
         self.action = None
@@ -199,6 +200,7 @@ class Shopping:
             return [
                 dict(
                     position=i,
+                    **({"recommended_at_display": True} if c.get("recommended_at_display") else {}),
                     name=c["name"],
                     brand=c.get("brand"),
                     configuration=c.get("configuration", {}),
@@ -263,6 +265,14 @@ class Shopping:
             args = self.adjusted_search
         self.candidates.clear()
         self.models.clear()
+        self.ranking = None
+        if args.rank_quote is not None:
+            quote = args.rank_quote.strip()
+            if len(quote) < 2 or quote not in self.question or not args.preferences or args.inspect_only:
+                return Feedback(
+                    "clarify", "invalid_filters",
+                    dict(guidance="明确排序须摘录本轮排序原话并提供数值 preferences。普通推荐或复核卡片请省略 rank_quote。"),
+                )
         if self.confirmed_search and args.inspect_only:
             return Feedback(
                 "clarify", "needs_permission", dict(guidance="用户已确认重选，请用 catalog 搜索新候选。")
@@ -290,7 +300,15 @@ class Shopping:
             if isinstance(update, Feedback):
                 return update
         self.confirmed_searched = self.confirmed_search
-        data = await self.catalog_page(args.inspect_only)
+        self.search = args.model_copy()
+        count = requested_count(self.question)
+        if count and not args.inspect_only:
+            self.search.display_limit = count
+        ranked = await store_ranking.fetch(self, self.search)
+        if isinstance(ranked, Feedback):
+            self.partial_catalog = True
+            return ranked
+        data = ranked.model_dump() if ranked is not None else await self.catalog_page(args.inspect_only)
         if isinstance(data, Feedback):
             return data
         if isinstance(data, Stop):
@@ -314,10 +332,6 @@ class Shopping:
                 obs.event("category_check", outcome="normalized")
                 self.context.category = category
         self.empty_snapshot = None
-        self.search = args.model_copy()
-        count = requested_count(self.question)
-        if count and not args.inspect_only:
-            self.search.display_limit = count
         self.adjustments = []
         needs = self.needs()
         near = {}
@@ -330,9 +344,14 @@ class Shopping:
             data.get("next") or sum(len(g["variants"]) for g in data["groups"]) > SHORTLIST_LIMIT
         ):
             await self.attributes.describe(SchemaRequest())
-        pool = CandidatePool(
-            self.question, self.recent, self.attributes.schemas, preferences, diversity=self.search.policy
-        )
+        if args.rank_quote:
+            pool = RankedPool(
+                self.attributes.fields(category), preferences, limit=self.search.limit, diversity=self.search.policy
+            )
+        else:
+            pool = CandidatePool(
+                self.question, self.recent, self.attributes.schemas, preferences, diversity=self.search.policy
+            )
         try:
             async with asyncio.timeout(5):
                 counts = await candidates.collect(self, data, args, pool, needs, near)
@@ -349,7 +368,16 @@ class Shopping:
                 ),
             )
         before_software, excluded, pages = counts
-        self.candidates, self.models = pool.finish()
+        selected, models = pool.finish()
+        if ranked is not None:
+            # 重新核对入选项的价格、资格、组和顺序，拒绝拼错的卡片或不完整的排名。
+            if list(selected) != ranked.rankedSkus:
+                self.partial_catalog = True
+                return store_ranking.unavailable("order_mismatch")
+            pool.matched, pool.comparable = ranked.matched, ranked.comparable
+            before_software = ranked.matched
+            obs.event("store_ranking", outcome="verified", matched=ranked.matched, retained=len(selected))
+        self.candidates, self.models = selected, models
         matched = pool.matched
         obs.event(
             "catalog_filtered",
@@ -363,7 +391,9 @@ class Shopping:
             software_check=bool(spec and not args.inspect_only),
         )
         result = {
-            "products": list(self.candidates.values()),
+            # 展示版本只用于预览和写入校验，不占模型上下文。
+            "products": [{k: v for k, v in item.items() if k != "content_version"}
+                         for item in self.candidates.values()],
             "applied": {} if args.inspect_only else self.needs(),
         }
         if preferences or matched > len(self.candidates) or pages > 1 or self.search.limit > 1:
@@ -376,8 +406,17 @@ class Shopping:
                 models=len(set(self.models.values())),
                 diversity=self.search.policy,
                 brands=len({brand_key(p.get("brand")) for p in self.candidates.values()} - {""}),
+                **({"comparable": pool.comparable} if isinstance(pool, RankedPool) else {}),
             )
-        if len(self.candidates) < matched:
+        if isinstance(pool, RankedPool) and matched:
+            result["scope"] = pool.receipt(pages)
+            if ranked is not None:
+                result["scope"]["strategy"] = "store"
+            if not self.candidates:
+                result["guidance"] = "有匹配配置，但缺少可比较的参数或分组信息。说明无法排名，询问是否换个排序依据，不能断言无货。"
+                return Feedback("clarify", "no_selection", result)
+            self.ranking = result["scope"]
+        elif len(self.candidates) < matched:
             result["scope"] = dict(
                 matched=matched,
                 returned=len(self.candidates),
@@ -402,7 +441,7 @@ class Shopping:
                 if (
                     self.attributes.enabled
                     and not before_software
-                    and (budget is not None or any(f["operator"] in ("gte", "lte") for f in needs["filters"]))
+                    and (budget is not None or any(f["operator"] in ("gte", "lte") for f in needs.get("filters", [])))
                 ):
                     try:
                         async with asyncio.timeout(5):
@@ -448,6 +487,8 @@ class Shopping:
             )
             return Feedback("empty", "no_alternatives" if args.alternatives else "no_matches", result)
         result["display"] = dict(limit=self.search.limit, diversity=self.search.policy)
+        if self.ranking:
+            result["display"]["ranked_skus"] = list(self.candidates)
         if self.search.policy != "none":
             groups = self.display_groups()
             result["display"]["groups"] = len(groups)
@@ -497,6 +538,8 @@ class Shopping:
     def pending_display(self):
         """明确请求推荐卡片时，文字答复不会建立可供后续选购的 SKU 顺序。"""
         if self.candidates:
+            if self.ranking:
+                return "调用 show_products，仅传 skus 字符串数组，逐项复制 display.ranked_skus。无需填写其他字段。顺序和数量均不得改变。"
             if self.search.inspect_only and self.has_purchase_target():
                 return (
                     "若用户已选定要买的商品，调用 prepare_purchase，序号沿用原卡片顺序。"

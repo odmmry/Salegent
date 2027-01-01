@@ -429,3 +429,66 @@ async def test_guide_version_supplied_in_own_turn_then_follow_up(chat):
         key = result["continuation"]
         if expected:
             assert [x["id"] for x in result.get("evidence", [])] == [expected]
+
+
+async def test_refresh_preview_binds_session_revision_and_sku_without_model(chat, monkeypatch):
+    client, model = chat
+    group = dict(model=dict(id="m", name="A", category="laptop", contentVersion=1),
+                 variants=[dict(skuId="a", totalFen=420000, available=1, attributes={"ram_gb":"32"})])
+    read = AsyncMock(return_value={"groups":[group]})
+    monkeypatch.setattr(Shopping, "read", read)
+    model.side_effect = [call("catalog", display_limit=1), call("show_products", skus=["a"]),
+                         call("prepare_purchase", position=1)]
+    first = (await client.post(URL, json=dict(question="挑一款笔记本"))).json()
+    preview = (await client.post(URL, json=dict(question="买第一款", continuation=first["continuation"]))).json()
+    assert preview["action"] == "purchase"
+    body = dict(question="重新核对", continuation=preview["continuation"],
+                expected_revision=preview["revision"], refresh_preview="a")
+    before = read.await_count
+    for change, code in [({"expected_revision":None}, 422), ({"expected_revision":1}, 409),
+                         ({"refresh_preview":"b"}, 412), ({"page":dict(kind="product",sku="b")}, 422),
+                         ({"event":dict(sku="a",status="added")}, 422)]:
+        res = await client.post(URL, json={**body, **change})
+        assert res.status_code == code, res.text
+    assert read.await_count == before
+    group["model"]["contentVersion"] = 2
+    group["variants"][0]["attributes"]["ram_gb"] = "16"
+    body["client_request_id"] = "preview-refresh-1"
+    updated = (await client.post(URL, json=body)).json()
+    assert "32" in updated["warning"] and "16" in updated["warning"]
+    assert updated["model_calls"] == 0 and updated["products"][0]["content_version"] == 2
+    assert updated["products"][0]["sku"] == "a" and updated["preview_active"]
+    before = read.await_count
+    assert (await client.post(URL, json=body)).json() == updated
+    assert read.await_count == before
+    # 再次核对以最新预览为基准，不能重复提示上一次的变化。
+    group["model"]["contentVersion"] = 3
+    group["variants"][0]["attributes"]["ram_gb"] = "8"
+    body.update(client_request_id="preview-refresh-2", expected_revision=updated["revision"])
+    fresh = (await client.post(URL, json=body)).json()
+    assert "32" not in fresh["warning"] and "16" in fresh["warning"] and "8" in fresh["warning"]
+    assert model.await_count == 3
+
+
+@pytest.mark.parametrize("issue", ["below_requirement","out_of_stock","missing_version","delisted"])
+async def test_recheck_never_substitutes_another_sku_or_relaxes_needs(chat, monkeypatch, issue):
+    client, model = chat
+    variant = dict(skuId="chosen", totalFen=420000, available=1, attributes={"ram_gb":"32"})
+    group = dict(model=dict(name="A", category="laptop", contentVersion=1),
+                 variants=[variant, dict(variant,skuId="other")])
+    monkeypatch.setattr(Shopping, "read", AsyncMock(return_value={"groups":[group]}))
+    model.side_effect = [
+        call("catalog", category="laptop", display_limit=1, filters=[dict(field="ram_gb",operator="gte",value=32)]),
+        call("show_products", skus=["chosen"]), call("prepare_purchase", position=1)]
+    first = (await client.post(URL, json=dict(question="内存至少 32 GB 的笔记本，推荐一款"))).json()
+    preview = (await client.post(URL, json=dict(question="买第一款", continuation=first["continuation"]))).json()
+    assert preview["action"] == "purchase" and preview["preview_fields"] == ["ram_gb"]
+    group["model"]["contentVersion"] = 2
+    if issue == "below_requirement": variant["attributes"] = {"ram_gb":"16"}
+    if issue == "out_of_stock": variant["available"] = 0
+    if issue == "missing_version": group["model"].pop("contentVersion")
+    if issue == "delisted": group["variants"].remove(variant)
+    res = await client.post(URL, json=dict(question="核对", continuation=preview["continuation"],
+                            expected_revision=preview["revision"], refresh_preview="chosen"))
+    assert res.status_code == 412 and "products" not in res.json(), res.text
+    assert model.await_count == 3

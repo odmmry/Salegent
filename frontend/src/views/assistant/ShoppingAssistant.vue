@@ -3,6 +3,7 @@ import { defineAsyncComponent, computed, ref, nextTick, watch, onUnmounted } fro
 import { useAccount } from '../../stores/account'
 import { useCart } from '../../stores/cart'
 import { useCatalog } from '../../stores/product'
+import RankingEvidence, { type Ranking } from './RankingEvidence.vue'
 import SelectionOptions, { type SelectionOption } from './SelectionOptions.vue'
 import Icon from '../../components/Icon.vue'
 import CancelOrderCard from './CancelOrderCard.vue'
@@ -18,13 +19,16 @@ import RefundApplication from '../customer/RefundApplication.vue'
 import type { RefundOptions, Refund } from '../../api/refunds'
 import { labels as refundLabels } from '../../api/refunds'
 import { money, formatSpec } from '../../utils/product'
+import { streamChat, runUrl } from './chatStream'
 import type { Reference } from './assistant'
 
 const ReplyTrace = import.meta.env.DEV && ['127.0.0.1', 'localhost'].includes(location.hostname)
   ? defineAsyncComponent(() => import('./ReplyTrace.vue')) : null
 
-type Card = { name: string; brand?:string; sku: string; stock: number; yuan: number; specs: Record<string,string> }
-type Message = { text: string; mine?: boolean; products?: Card[]; action?: string
+type Card = { name: string; brand?:string; sku: string; content_version?: number; stock: number; yuan: number; specs: Record<string,string> }
+type Message = { text: string; mine?: boolean; products?: Card[]; ranking?: Ranking; action?: string
+  previewFields?: string[]
+  recheck?: boolean
   status?: 'sending' | 'added' | 'cancelled' | 'check'
   evidence?: {url?:string; text:string; reviewed?:string; title?:string; page?:number}[]
   traceId?: string
@@ -65,6 +69,31 @@ const suggestions = computed(() => {
 })
 let cartEvent: {sku:string; status:'added'|'cancelled'|'check'} | undefined
 const sessionKey = 'salegent.currentChat'
+const runKey = 'salegent.pendingRun'
+const activeRun = ref('')
+const progress = ref('')
+const preview = ref('')
+const stopping = ref(false)
+function clearRun() {
+  sessionStorage.removeItem(runKey)
+  activeRun.value = preview.value = progress.value = ''
+  stopping.value = false
+}
+async function stop() {
+  const id = activeRun.value
+  if (!id || stopping.value) return
+  stopping.value = true
+  try {
+    const res = await fetch(runUrl(id)+'/cancel', {method:'POST', signal:AbortSignal.timeout(5000)})
+    if (!res.ok) throw new Error()
+    // 取消与最终提交可能同时到达，由流中的终态决定 UI。
+  } catch {
+    if (activeRun.value === id) {
+      stopping.value = false
+      progress.value = '暂未确认停止，请重试'
+    }
+  }
+}
 let continuation = sessionStorage.getItem(sessionKey) || undefined
 let revision: number | undefined
 const historyOpen = ref(false)
@@ -82,7 +111,7 @@ function onPlanChange(deleted:boolean) {
   }
 }
 const savable = ref<{conditions:Record<string,unknown>; snapshot:string}>()
-type Transition = {adjustment_id?:string; reprice?:{nonce:string;extra:number}; plan_version?:string}
+type Transition = {refresh_preview?:string; adjustment_id?:string; reprice?:{nonce:string;extra:number}; plan_version?:string}
 function restorePlan(version:string) {
   reset()
   void send('沿用我保存的筛选条件，重新推荐合适的商品。',{plan_version:version})
@@ -124,7 +153,7 @@ onUnmounted(() => { request?.abort(); clearPause() })
 
 function open(page?: Reference) {
   opener = document.activeElement as HTMLElement
-  if (page) {
+  if (page && !pending.value) {
     clearPause()
     reference.value = page
     question.value = ''
@@ -133,7 +162,9 @@ function open(page?: Reference) {
     pending.value = false
   }
   visible.value = true
-  if (!resumed && continuation && !pending.value) void restoreHistory()
+  const saved = sessionStorage.getItem(runKey)
+  if (!pending.value && saved && !resumed) void send('', undefined, saved)
+  else if (!resumed && continuation && !pending.value) void restoreHistory()
   nextTick(() => { input.value?.focus(); if (history.value) history.value.scrollTop = history.value.scrollHeight })
 }
 defineExpose({open})
@@ -159,6 +190,7 @@ async function loadChat(key:string) {
   input.value?.focus()
 }
 function reset() {
+  clearRun()
   historyOpen.value = false
   historyFailed.value = false
   revision = undefined
@@ -180,7 +212,7 @@ function reset() {
 }
 watch(() => account.customer?.id, (id, old) => {
   historyOpen.value = false
-  if (!old && id && !messages.value.length && continuation) return
+  if (!old && id && !messages.value.length && (continuation || sessionStorage.getItem(runKey))) return
   // 游客在对话中登录后可继续确认原卡片，退出或更换账户则清空。
   if (id && !old && (loginPreview || retry)) {
     loginPreview = undefined
@@ -254,10 +286,22 @@ function append(message: Message) {
   messages.value.push(message)
   nextTick(() => { if (history.value) history.value.scrollTop = history.value.scrollHeight })
 }
-function specs(card: Card) {
+function specs(card: Card, ranking?: Ranking, priority?: string[]) {
   const group = shop.data.groups.find(g => g.variants.some(v=>v.skuId===card.sku))
   if (!group) return ''
   const fields = shop.template(group.model.category).fields.filter(f=>card.specs[f.key])
+  if (priority?.length) {
+    const relevant = fields.filter(f => priority.includes(f.key))
+    if (relevant.length) {
+      const extra = fields.filter(f => !priority.includes(f.key)).slice(0, Math.max(0, 3-relevant.length))
+      return [...relevant, ...extra].map(f => f.label + ' ' + formatSpec(card.specs[f.key], f)).join(' · ')
+    }
+  }
+  if (ranking) {
+    const ranked = ranking.by.map(key => fields.find(f => f.key === key.field))
+      .filter(f => f !== undefined)
+    if (ranked.length) return ranked.map(f => f.label + ' ' + formatSpec(card.specs[f.key], f)).join(' · ')
+  }
   return fields.slice(0,3).map(f=>
     (f.dataType==='BOOLEAN'?f.label+' ':'')+formatSpec(card.specs[f.key],f)).join(' · ')
 }
@@ -298,9 +342,11 @@ async function confirmAdd(message: Message) {
     return
   }
   message.status = 'sending'
-  const ok = await cart.run('POST', product.sku, Math.round(product.yuan * 100))
+  const ok = await cart.run('POST', product.sku, Math.round(product.yuan * 100), product.content_version)
   message.status = ok ? 'added' : 'check'
-  if (messages.value.includes(message)) void recordEvent({sku:product.sku, status:message.status})
+  // 409 表示商城已明确拒绝旧报价。保留预览用于只读复核，网络结果不明时仅查看购物车。
+  message.recheck = !ok && cart.quoteConflict && !!continuation && !!revision
+  if (!message.recheck && messages.value.includes(message)) void recordEvent({sku:product.sku, status:message.status})
   message.note = ok ? '已加入购物车 · 1 件' : cart.error || '请打开购物车核对数量。'
   await nextTick()
   if (history.value) history.value.scrollTop = history.value.scrollHeight
@@ -332,9 +378,9 @@ async function selectChatAfterConflict(key:string, text:string, wasAction:boolea
   append({text:'这段对话已在其他页面更新，请核对最新内容后再操作。'})
 }
 
-async function send(value = question.value, transition?:Transition) {
+async function send(value = question.value, transition?:Transition, resumeId?:string) {
   const text = value.trim()
-  if (historyOpen.value || historyFailed.value || retrySeconds.value || !text || pending.value || recording.value || cart.busy || checkingOut.value) return
+  if (pending.value || (!resumeId && (historyOpen.value || historyFailed.value || retrySeconds.value || !text || recording.value || cart.busy || checkingOut.value))) return
   // 原样重试保留服务端选项编号。顾客编辑了草稿时只按新问题发送。
   if (pausedDraft && !transition && text===pausedDraft.text) transition=pausedDraft.transition
   clearPause()
@@ -343,27 +389,80 @@ async function send(value = question.value, transition?:Transition) {
   request = controller
   pending.value = true
   question.value = ''
-  const page = transition?.adjustment_id ? undefined : reference.value
-  const event = transition?.adjustment_id ? undefined : cartEvent
+  const isolated = transition?.adjustment_id || transition?.refresh_preview
+  const page = isolated ? undefined : reference.value
+  const event = isolated ? undefined : cartEvent
   const body = {question:text, continuation, expected_revision:revision, event, ...transition,
     page:page && {kind:page.kind, sku:page.sku, order_id:page.order_id}}
   const payload = JSON.stringify(body)
-  if (attempt?.payload !== payload) {
+  if (!resumeId && attempt?.payload !== payload) {
     attempt = {payload, id:crypto.randomUUID()}
     append({mine:true, text:page ? page.label + '\n' + text : text})
   }
   else if (messages.value.at(-1)?.paused) messages.value.pop()
-  const client_request_id = attempt.id
+  const client_request_id = resumeId || attempt!.id
+  // 浏览器测的是界面更新，排除连接占位和重连提示，不上传问题和请求号。
+  const started = performance.now()
+  const measured = new Set<string>()
+  const measure = (stage:'feedback'|'text'|'complete') => {
+    if (resumeId || measured.has(stage)) return
+    measured.add(stage)
+    nextTick(()=>{
+      if (controller.signal.aborted) return
+      const name = 'salegent.chat.' + stage
+      performance.clearMeasures(name)
+      performance.measure(name,{start:started})
+    })
+  }
+  progress.value = resumeId ? '正在恢复上次回复…' : '正在连接购物助手…'
   let traceId: string | undefined
   try {
-    if (!continuation && !account.customer) {
+    if (!resumeId && !continuation && !account.customer) {
       const identity = await fetch('/api/user/agent/identity', {method:'POST', signal:controller.signal})
       if (!identity.ok) throw new Error()
     }
-    const res = await fetch('/api/user/agent/chat', {
-      method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
-      body: JSON.stringify({...body, client_request_id}),
-    })
+    const res = await streamChat(client_request_id, resumeId ? undefined : JSON.stringify({...body, client_request_id}),
+      controller.signal, () => {
+        if (controller.signal.aborted) return
+        activeRun.value = client_request_id
+        sessionStorage.setItem(runKey, client_request_id)
+        progress.value = '正在处理你的问题…'
+      }, event => {
+        if (controller.signal.aborted) return
+        if (event.type==='reconnecting') {
+          progress.value='连接中断，正在恢复…'
+          return
+        }
+        const box = history.value
+        const atEnd = box && box.scrollHeight - box.scrollTop - box.clientHeight < 48
+        if (event.type === 'progress') progress.value = event.label
+        else {
+          preview.value = event.type === 'preview' ? event.text : ''
+          progress.value = '正在生成回复…'
+        }
+        if (event.type!=='reset') measure('feedback')
+        if (event.type==='preview') measure('text')
+        if (atEnd) nextTick(()=>{ box.scrollTop = box.scrollHeight })
+      })
+    if (controller.signal.aborted) return
+    clearRun()
+    if (resumeId) {
+      // 刷新与重新打开历史遵循同一规则，不重新激活交易类按钮。
+      if (res.ok && res.status !== 204) {
+        const data = await res.json()
+        if (controller.signal.aborted) return
+        if (data.continuation) return await loadChat(data.continuation)
+      }
+      if (continuation) await loadChat(continuation)
+      if (request === controller || resumed) append({text:res.status===204?'已停止生成。':'未能恢复上次回复，请查看历史对话。'})
+      return
+    }
+    if (res.status === 204) {
+      attempt = undefined
+      append({text:'已停止生成。'})
+      question.value = text
+      return
+    }
     if (ReplyTrace) {
       const id = res.headers.get('X-Trace-Id')
       if (id && /^[a-f0-9]{32}$/.test(id)) traceId = id
@@ -374,6 +473,8 @@ async function send(value = question.value, transition?:Transition) {
       if (!account.customer) emit('login')
       return
     }
+    // 明确收到失败终态后，手动重试需要新编号。网络失败时原样复用旧编号。
+    if (attempt && res.headers.get('X-Salegent-Run')==='failed') attempt.id = crypto.randomUUID()
     if (res.status === 503 && res.headers.get('X-Salegent-Assistant')==='paused') {
       pauseAssistant(res,text,transition,traceId)
       return
@@ -414,12 +515,19 @@ async function send(value = question.value, transition?:Transition) {
       if (controller.signal.aborted) return
     }
     for (const msg of messages.value) {
+      if (msg.recheck) msg.recheck = false
       if ((msg.refund && !msg.note) || msg.paymentReview || msg.cancelTarget || msg.choices || msg.action==='checkout' || msg.status==='added') msg.expired = true
     }
-    append({text:data.answer, adjustments:data.adjustments, selectionDeadline:selectionDeadline(res), memory:data.plan_memory, cancelTarget:data.cancel_target, choices:data.order_choices, offer:data.budget_offer, constraints:data.constraints, paymentReview:data.payment_review, refund:data.refund_options, traceId, evidence:data.evidence, products:data.products, action:data.action, warning:data.warning})
+    append({text:data.answer, adjustments:data.adjustments, selectionDeadline:selectionDeadline(res), memory:data.plan_memory, cancelTarget:data.cancel_target, choices:data.order_choices, offer:data.budget_offer, constraints:data.constraints, paymentReview:data.payment_review, refund:data.refund_options, traceId, evidence:data.evidence, products:data.products, ranking:data.ranking, previewFields:data.preview_fields, action:data.action, warning:data.warning})
+    measure('feedback')
+    if (data.answer) measure('text')
+    measure('complete')
     if (data.action !== 'login') reference.value = undefined
   } catch {
     if (controller.signal.aborted) return
+    activeRun.value = preview.value = progress.value = ''
+    stopping.value = false
+    if (resumeId && continuation) await loadChat(continuation)
     append({text:'暂时无法连接购物助手，请稍后重试。', traceId})
     question.value = text
   } finally {
@@ -439,7 +547,7 @@ async function send(value = question.value, transition?:Transition) {
     <div class="heading" :inert="historyOpen">
       <span class="mark"><Icon name="spark"/></span><strong>Salegent 购物助手</strong>
       <button v-if="account.customer" :disabled="pending || checkingOut || recording || cart.busy" aria-label="历史对话" @click="historyOpen=true">历史</button>
-      <button :disabled="checkingOut || recording || cart.busy" @click="reset">新对话</button>
+      <button :disabled="pending || checkingOut || recording || cart.busy" @click="reset">新对话</button>
       <button aria-label="关闭购物助手" @click="close"><Icon name="close"/></button>
     </div>
     <div class="log" :inert="historyOpen" ref="history" role="log">
@@ -478,9 +586,10 @@ async function send(value = question.value, transition?:Transition) {
           <p v-for="row in msg.constraints" :key="row.requirement">{{row.requirement}} · {{row.verified_filter?'单项初筛 '+row.candidates+' 个配置':'未找到已验证的匹配配置'}}</p>
           <small>各项分别统计，最终按交集筛选。初筛不代表整机通过认证。</small>
         </details>
-        <button v-for="p in msg.products" :key="p.sku" class="product-link" @click="emit('product',p.sku)">
+        <RankingEvidence v-if="msg.ranking && msg.products?.length" :ranking="msg.ranking" :shown="msg.products.length"/>
+        <button v-for="(p, position) in msg.products" :key="p.sku" class="product-link" @click="emit('product',p.sku)">
           <img v-if="image(p.sku)" :src="image(p.sku)" alt="">
-          <span>{{ p.name }}<small>{{ p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.brand + ' · ' : '' }}{{ specs(p) }}</small>
+          <span><strong v-if="msg.ranking" class="rank">{{ position + 1 }}.</strong>{{ p.name }}<small>{{ p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.brand + ' · ' : '' }}{{ specs(p, msg.ranking, msg.previewFields) }}</small>
           <b>¥{{ p.yuan.toLocaleString() }} {{ p.stock > 0 ? ' · 可售 ' + p.stock + ' 件' : ' · 暂时缺货' }}</b></span>
           <Icon name="next"/>
         </button>
@@ -497,7 +606,9 @@ async function send(value = question.value, transition?:Transition) {
             {{ msg.status === 'cancelled' ? '已取消，未加入购物车' : msg.note }}
             <ChatCheckout v-if="msg.status==='added' && !msg.expired" :disabled="pending" @working="checkingOut=$event"
               @orders="navigate('orders')" @alternatives="send('按原需求帮我重新推荐一款有货的其他机型')"/>
-            <button v-if="msg.status !== 'cancelled'" class="link" @click="navigate('cart')">查看购物车 <Icon name="next"/></button>
+            <button v-if="msg.recheck && !msg.expired" class="link" :disabled="pending || cart.busy || recording || checkingOut"
+              @click="send('重新核对这款商品的配置和价格',{refresh_preview:msg.products[0].sku})">重新核对这款 <Icon name="next"/></button>
+            <button v-else-if="msg.status !== 'cancelled'" class="link" @click="navigate('cart')">查看购物车 <Icon name="next"/></button>
           </div>
         </template>
         <ChatCheckout v-else-if="msg.action==='checkout'" :disabled="pending" :expired="msg.expired" @working="checkingOut=$event"
@@ -527,14 +638,16 @@ async function send(value = question.value, transition?:Transition) {
         </template>
         <ReplyTrace v-if="ReplyTrace && msg.traceId" :key="msg.traceId" :id="msg.traceId"/>
       </div>
-      <p v-if="pending" role="status">正在查询…</p>
+      <div v-if="pending && preview" class="bubble draft">{{ preview }}</div>
+      <p v-if="pending" role="status" class="progress">{{ stopping ? '正在停止…' : progress || '正在读取对话…' }}</p>
     </div>
     <div class="composer" :inert="historyOpen">
       <button v-if="reference && messages.length && !pending" class="link" @click="send(suggestions[0])">{{ suggestions[0] }}</button>
       <button v-if="reference" class="reference" aria-label="移除当前引用" @click="reference=undefined">{{ reference.label }} <Icon name="close"/></button>
       <form @submit.prevent="send()">
         <input ref="input" v-model="question" maxlength="500" aria-label="向购物助手提问" placeholder="问商品、订单、物流或售后…" :disabled="pending || historyFailed">
-        <button aria-label="发送" :disabled="!!retrySeconds || pending || recording || cart.busy || !question.trim()"><Icon name="next"/></button>
+        <button v-if="activeRun" type="button" class="stop" aria-label="停止生成" title="停止生成" :disabled="stopping" @click="stop"><span/></button>
+        <button v-else aria-label="发送" :disabled="!!retrySeconds || pending || recording || cart.busy || !question.trim()"><Icon name="next"/></button>
       </form>
       <small>对话在最后一次消息后保留 7 天，相关历史和必要的业务信息会交给 AI 处理。请勿输入密码或验证码。</small>
     </div>
@@ -542,6 +655,12 @@ async function send(value = question.value, transition?:Transition) {
 </template>
 
 <style scoped>
+.progress{display:flex;align-items:center;gap:8px;margin:8px 0 14px;font-size:13px}
+.progress::before{content:'';background:var(--blue);width:7px;height:7px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.progress::before{animation:pulse 1s ease-in-out infinite alternate}}
+@keyframes pulse{to{opacity:.3}}
+form .stop{display:grid;place-items:center}
+.stop span{width:13px;height:13px;background:white;border-radius:3px}
 .recovery{margin-top:12px;white-space:normal}
 .recovery .buy{width:100%;padding:10px;border-radius:10px;font-weight:600;font-size:14px}
 .recovery .buy:disabled{background:#eef2fc;color:#465a84;cursor:default}
@@ -573,6 +692,7 @@ p,small{color:var(--muted);font-size:14px}
 .mine{background:var(--blue);color:white;margin-left:auto;max-width:88%;border-radius:16px 4px 16px 16px}
 .product-link img{width:56px;height:56px;object-fit:contain}
 .product-link span{flex:1}
+.rank{color:var(--blue);margin-right:5px}
 .confirm-row{display:flex;gap:10px;margin-top:12px}
 .confirm-row button{border-radius:12px;padding:11px;font-size:14px}
 .cancel-add{background:#f1f4fa;flex:1}

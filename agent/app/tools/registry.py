@@ -7,7 +7,6 @@ from uuid import UUID
 
 from pydantic import Field
 
-from app.infrastructure import observability as obs
 from app.rag.guide_groups import GroupedConsultation
 from app.runtime import parallel as read_batch
 from app.runtime.loop import Arguments, Stop, Tool
@@ -66,7 +65,7 @@ def shopping_tools(shop) -> dict[str, Tool]:
         ),
         "show_products": Tool(
             Selection,
-            "只选 catalog 返回的 SKU。用 focus 列事实字段，unknown 标明缺少的依据。顾客要建议时用 explanation 说明取舍，建议与数值引用分行。无匹配选空数组。",
+            "只选 catalog 返回的 SKU。用 focus 列事实字段，unknown 标明缺少的依据。比较两款时用 comparison，依据缺失时只填 unknown，不得从容量推断续航、从配置推断实测性能。无匹配选空数组。",
             shop.select,
             repair_args=True,
             available=lambda: bool(shop.candidates),
@@ -132,7 +131,8 @@ def build_tools(*, question, context, shopping, supplied_ids, refresh, actions: 
     }
     if shopping:
         pending = read_batch.PendingReads.restore(context.pending_reads, actions.target())
-        context.pending_reads = {}
+        if not pending or not shopping.signed_in:
+            context.pending_reads = {}
         if not shopping.signed_in:
             tools.clear()
         else:
@@ -146,21 +146,27 @@ def build_tools(*, question, context, shopping, supplied_ids, refresh, actions: 
             )
             if pending:
 
-                async def retry_checks(_):
+                async def retry_checks(args):
                     if not pending.valid_for(actions.target()):
+                        context.pending_reads = {}
+                        read_batch.resume_result("blocked", 0, 0)
                         return Stop("clarify", "上次查询已过期，请重新指定要查询的项目。")
-                    obs.event("read_resumed", count=len(pending.parts))
-                    return await actions.inspect(pending)
+                    return await read_batch.resume(pending, args, actions.inspect, context)
 
                 tools["retry_order_checks"] = Tool(
-                    Arguments,
-                    "用户明确要求重查失败项或重新核对刚才冲突时使用。仅重新查未完成的只读项。",
+                    read_batch.SelectRetry if len(pending.parts) > 1 else read_batch.Retry,
+                    "用户要求补查时使用。只查指定的待查项，没指定子集时列出全部待查项。",
                     retry_checks,
+                    repair_args=True,
                     available=lambda: not actions.has_current()
                     and actions.target() == str(pending.order_id)
                     and not actions.in_review(),
                 )
-                hint = "上轮未核实：" + "、".join(read_batch.LABELS[k] for k in pending.parts) + "。"
+                labels = "、".join(f"{read_batch.LABELS[k]}({k})" for k in pending.parts)
+                hint = (f"当前订单待核实：{labels}。仅用户要求继续核对时调用 retry_order_checks，"
+                        "无需重新查单。只补查指定项，未选项保留。闲聊不触发查询。")
+                if pending.coherent:
+                    hint += "状态冲突，仅在用户同意完整复核时一次提交全部待查项。"
 
             def payment_target():
                 return actions.has_order() and len(supplied_ids) <= 1
@@ -199,6 +205,10 @@ def build_tools(*, question, context, shopping, supplied_ids, refresh, actions: 
                 actions.allowed_order,
                 available=actions.has_order,
             )
+            if pending:
+                for name, schema in (("find_purchases", read_batch.NewLookup), ("list_my_orders", read_batch.NewLookupDay)):
+                    tools[name] = replace(tools[name], args=schema, repair_args=True,
+                                          validation_context={"user_message": question})
         tools.update(shopping.tools)
         consultation = GroupedConsultation(question, context.history, previous=context.guide)
         context.guide = consultation.scope

@@ -1,0 +1,158 @@
+{
+  "model": "deepseek-flash",
+  "started": "2026-12-30T10:02:26.436693+00:00",
+  "scenarios": [
+    {
+      "case": "probe_rank_1",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3940,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19416,
+            "output_tokens": 508
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "ranking": {
+            "by": [
+              [
+                "ram_gb",
+                "max"
+              ],
+              [
+                "price",
+                "min"
+              ]
+            ],
+            "diversity": "brand",
+            "count": 3
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "probe_rank_2",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 4483,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19062,
+            "output_tokens": 624
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "ranking": {
+            "by": [
+              [
+                "ram_gb",
+                "max"
+              ],
+              [
+                "price",
+                "min"
+              ]
+            ],
+            "diversity": "brand",
+            "count": 3
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "probe_rank_3",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3143,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19044,
+            "output_tokens": 527
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "ranking": {
+            "by": [
+              [
+                "ram_gb",
+                "max"
+              ],
+              [
+                "price",
+                "min"
+              ]
+            ],
+            "diversity": "brand",
+            "count": 3
+          },
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "repeated": 1
+}

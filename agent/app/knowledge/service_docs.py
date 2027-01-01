@@ -115,11 +115,16 @@ def service_blocks(draft):
     return blocks
 
 
+def normalize_model_text(text: str) -> str:
+    """BGE 可能将大写英文型号整词编码为 [UNK]。只归一化检索输入，保留原始展示文案。"""
+    return text.lower()
+
+
 def index_text(draft, heading, text):
     if isinstance(draft, Draft):
         return " ".join((draft.product,draft.release,heading,text))
     if draft.kind=="faq":
-        return draft.title
+        return normalize_model_text(draft.title) if draft.topic == "product" else draft.title
     return " ".join(dict.fromkeys([draft.title,heading,text]))
 
 
@@ -151,6 +156,8 @@ def find(query, *, public=False, kind=None, topic=None, limit=3):
         entries[key] = row,draft
     supplement = Supplement({}, {}, {}, counts,vectors,())
     keys = list(entries)
+    if any(d.topic == "product" and d.kind == "faq" for _, d in entries.values()):
+        query = normalize_model_text(query)
     ranking = retrieval.rank_candidates(query, keys, supplement)["hybrid"]
     hits, seen = [], set()
     for key in ranking:

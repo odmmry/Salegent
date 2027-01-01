@@ -1,0 +1,6 @@
+{"ram": 32, "group": "spu", "matched": 12009, "pages": 94, "top3": ["LAB-16627-4", "LAB-12608-4", "LAB-03262-4"]}
+{"ram": 32, "group": "brand", "matched": 12009, "pages": 94, "top3": ["LAB-16627-4", "LAB-03262-4", "LAB-12860-4"]}
+{"ram": 32, "group": "none", "matched": 12009, "pages": 94, "top3": ["LAB-16627-4", "LAB-12608-4", "LAB-03262-4"]}
+{"ram": 64, "group": "spu", "matched": 4691, "pages": 37, "top3": ["LAB-16627-5", "LAB-12608-5", "LAB-12860-5"]}
+{"ram": 64, "group": "brand", "matched": 4691, "pages": 37, "top3": ["LAB-16627-5", "LAB-12860-5", "LAB-03303-5"]}
+{"ram": 64, "group": "none", "matched": 4691, "pages": 37, "top3": ["LAB-16627-5", "LAB-12608-5", "LAB-12860-5"]}

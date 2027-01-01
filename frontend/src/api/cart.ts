@@ -21,8 +21,11 @@ export function readCart() {
   return request<Cart>('/user/cart', { cache: 'no-store' })
 }
 
-export function editCart(skuId: string, method: 'POST' | 'PATCH' | 'DELETE', expectedUnitFen?: number) {
-  const quote = expectedUnitFen === undefined ? '' : '?expectedUnitFen=' + expectedUnitFen
+export function editCart(skuId: string, method: 'POST' | 'PATCH' | 'DELETE', expectedUnitFen?: number, expectedContentVersion?: number) {
+  const params = new URLSearchParams()
+  if (expectedUnitFen !== undefined) params.set('expectedUnitFen', String(expectedUnitFen))
+  if (expectedContentVersion !== undefined) params.set('expectedContentVersion', String(expectedContentVersion))
+  const quote = params.size ? '?' + params : ''
   return request<Cart>('/user/cart/' + encodeURIComponent(skuId) + quote, {
     method, headers: { 'Content-Type': 'application/json' }, body: '{}',
   })

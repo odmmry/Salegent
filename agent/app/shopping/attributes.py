@@ -110,7 +110,20 @@ class ProductAttributes:
             if len(partial)==1:
                 return partial[0]
         choices = [{"id":r["id"], "label":r["label"]} for r in self.schemas.values()]
-        return {"categories":choices} if not args.category else Feedback("clarify","category_unknown",dict(available=choices))
+        if not args.category:
+            return {"categories":choices}
+        # 目录俗称未命中时保留歧义，让模型对照用户原话，不用模糊相似度强行选品类。
+        # 小目录可同时返回有界的可排序字段，免去再猜一个品类名的模型往返。
+        facts = dict(available=choices)
+        if len(choices) <= 8:
+            facts["sortable"] = {
+                r["id"]: [f["key"] for f in r["fields"] if f["dataType"] in NUMERIC][:12]
+                for r in self.schemas.values()
+            }
+            facts["guidance"] = ("对照用户原话，品类明确且只需预算和排序时直接调用 catalog，"
+                                 "用 available 中的 id 和 sortable 中的字段或 price。"
+                                 "其他规格查对应 id 的详细定义。品类不明确就询问。")
+        return Feedback("clarify","category_unknown", facts)
 
     async def validate(self, category, filters):
         """同时验证上下界、品类和类型。失败时调用方保留上轮完整条件。"""

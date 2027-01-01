@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict
 
 from app.shopping.software import check
-from app.api import chat, events, history, plans
+from app.api import chat, events, history, plans, streaming
 from app.api.chat import leases, balance
 from app.infrastructure.observability import install
 
@@ -15,6 +15,7 @@ async def lifespan(app):
     try:
         yield
     finally:
+        await streaming.shutdown()
         await leases.aclose()
 
 

@@ -2,6 +2,11 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.salegent.mapper.CartMapper">
     <!-- 同一用户多次添加同一配置时由数据库累加。并发请求按该行的写锁顺序执行。 -->
+    <select id="lockContentVersion" resultType="int" useCache="false">
+        SELECT p.content_version FROM product_sku s JOIN product p ON p.spu_id=s.spu_id
+        JOIN sku_price q ON q.sku_id=s.sku_id
+        WHERE s.sku_id=#{skuId} FOR SHARE OF p, q
+    </select>
     <insert id="add">
         INSERT INTO cart_item(customer_id, sku_id, quantity)
         SELECT #{customerId}, sku_id, 1 FROM product_sku WHERE sku_id = #{skuId}

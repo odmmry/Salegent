@@ -1,0 +1,144 @@
+{
+  "windows": 24,
+  "requests": 305147,
+  "errors": 0,
+  "mismatches": 0,
+  "groups": [
+    {
+      "kind": "all",
+      "clients": 10,
+      "requests": 48646,
+      "median": {
+        "qps": 1891.17,
+        "p50": 4.979,
+        "p95": 7.54,
+        "p99": 9.043
+      },
+      "qps_range": [
+        1852.492,
+        2334.096
+      ],
+      "rows_examined_per_request": 525.0,
+      "select_ms_per_request": 1.061
+    },
+    {
+      "kind": "all",
+      "clients": 50,
+      "requests": 48674,
+      "median": {
+        "qps": 1954.405,
+        "p50": 24.359,
+        "p95": 34.611,
+        "p99": 55.794
+      },
+      "qps_range": [
+        1821.081,
+        2291.232
+      ],
+      "rows_examined_per_request": 525.0,
+      "select_ms_per_request": 1.045
+    },
+    {
+      "kind": "all",
+      "clients": 100,
+      "requests": 47180,
+      "median": {
+        "qps": 1986.265,
+        "p50": 48.23,
+        "p95": 67.787,
+        "p99": 100.801
+      },
+      "qps_range": [
+        1638.82,
+        2236.471
+      ],
+      "rows_examined_per_request": 525.0,
+      "select_ms_per_request": 1.082
+    },
+    {
+      "kind": "all",
+      "clients": 200,
+      "requests": 47170,
+      "median": {
+        "qps": 2050.144,
+        "p50": 92.702,
+        "p95": 133.76,
+        "p99": 205.057
+      },
+      "qps_range": [
+        1594.749,
+        2178.947
+      ],
+      "rows_examined_per_request": 525.0,
+      "select_ms_per_request": 1.098
+    },
+    {
+      "kind": "laptop",
+      "clients": 10,
+      "requests": 26984,
+      "median": {
+        "qps": 1205.989,
+        "p50": 8.106,
+        "p95": 13.207,
+        "p99": 22.23
+      },
+      "qps_range": [
+        938.313,
+        1225.302
+      ],
+      "rows_examined_per_request": 1807.22,
+      "select_ms_per_request": 2.527
+    },
+    {
+      "kind": "laptop",
+      "clients": 50,
+      "requests": 30090,
+      "median": {
+        "qps": 1204.51,
+        "p50": 40.18,
+        "p95": 53.363,
+        "p99": 77.738
+      },
+      "qps_range": [
+        1189.226,
+        1348.277
+      ],
+      "rows_examined_per_request": 1807.23,
+      "select_ms_per_request": 2.279
+    },
+    {
+      "kind": "laptop",
+      "clients": 100,
+      "requests": 28239,
+      "median": {
+        "qps": 1201.196,
+        "p50": 79.669,
+        "p95": 105.269,
+        "p99": 158.897
+      },
+      "qps_range": [
+        1028.04,
+        1265.892
+      ],
+      "rows_examined_per_request": 1807.23,
+      "select_ms_per_request": 2.447
+    },
+    {
+      "kind": "laptop",
+      "clients": 200,
+      "requests": 28164,
+      "median": {
+        "qps": 1221.758,
+        "p50": 152.474,
+        "p95": 228.741,
+        "p99": 330.745
+      },
+      "qps_range": [
+        960.179,
+        1270.34
+      ],
+      "rows_examined_per_request": 1807.24,
+      "select_ms_per_request": 2.474
+    }
+  ]
+}

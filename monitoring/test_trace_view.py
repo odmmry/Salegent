@@ -28,6 +28,15 @@ class TraceTest(unittest.TestCase):
                                                   {"event":"software_checked","verdict":"BLOCKED","cited":True}])
             self.assertNotIn("private", json.dumps(result))
 
+    def test_stream_timing_without_draft_or_tool_parameters(self):
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp)/"log"
+            records = [dict(event="chat_started"),dict(event="model_first_text", elapsed_ms=10),
+                       dict(event="stream_latency", stage="feedback", elapsed_ms=23)]
+            file.write_text("".join(json.dumps(dict(row, trace_id="a"*32, text="private", arguments="private"))
+                                    + "\n" for row in records))
+            self.assertEqual(recent(file)[0]["steps"], records)
+
     def test_read_batch_only_discloses_operational_metadata(self):
         key = "e"*32
         records = [
@@ -35,7 +44,10 @@ class TraceTest(unittest.TestCase):
             dict(event="salegent_account_read_seconds", part="delivery", outcome="success", elapsed_ms=3),
             dict(event="read_batch", count=3, failed=1, parallel=True),
             dict(event="read_checkpoint", count=1),
-            dict(event="read_resumed", count=1),
+            dict(event="read_resumed", count=1, pending=2),
+            dict(event="read_resume_result", count=1, remaining=1, outcome="remaining"),
+            dict(event="output_check", stage="arguments", round=2, reason="invalid_args", outcome="retry", remaining=2),
+            dict(event="repair_result", count=1, round=3, reason="answered", outcome="accepted"),
             dict(event="token_budget", outcome="blocked", spent=4096, reserved=2048, limit=5000),
         ]
         with TemporaryDirectory() as tmp:

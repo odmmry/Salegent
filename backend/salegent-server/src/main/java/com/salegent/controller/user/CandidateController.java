@@ -2,6 +2,8 @@ package com.salegent.controller.user;
 
 import com.salegent.result.Result;
 import com.salegent.dto.ProductSearchDTO;
+import com.salegent.dto.ProductRankingDTO;
+import com.salegent.vo.ProductRankingVO;
 import com.salegent.service.impl.CandidateService;
 import com.salegent.vo.CandidatePageVO;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +30,16 @@ public class CandidateController {
     @GetMapping("/schema")
     public Result<List<CandidateService.CategorySchema>> schema() {
         return Result.success(service.schemas());
+    }
+
+    @PostMapping("/ranking")
+    public Result<ProductRankingVO> rank(@RequestBody ProductRankingDTO query) {
+        if (query.category() == null || query.category().isBlank() || query.category().length() > 48
+                || (query.brand() != null && (query.brand().isBlank() || query.brand().length() > 100))
+                || (query.budgetFen() != null && query.budgetFen() < 0)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+        return Result.success(service.rank(query));
     }
 
     @PostMapping("/search")

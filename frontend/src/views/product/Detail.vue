@@ -17,7 +17,7 @@ const failure = ref('')
 async function add() {
   if (!account.customer) return emit('login')
   failure.value = ''
-  const ok = await cart.run('POST', selected.value.skuId)
+  const ok = await cart.run('POST', selected.value.skuId, selected.value.totalFen, props.group.model.contentVersion)
   if (!dialog.value?.open) return
   if (ok) {
     dialog.value.close()
@@ -32,11 +32,16 @@ const selected = ref(props.first),
 onMounted(() => dialog.value?.showModal())
 
 // 配置按钮只列出有差异的属性，完整规格随选中项更新。
-const differences = computed(() =>
-  props.spec.fields.filter(
-    (f) => new Set(props.group.variants.map((v) => v.attributes[f.key])).size > 1,
-  ),
-)
+const differences = computed(() => {
+  const variants = props.group.variants
+  const changed = props.spec.fields.filter(
+    (f) => new Set(variants.map((v) => v.attributes[f.key])).size > 1,
+  )
+  // 参数足以区分配置时，长料号只在下方的完整规格中显示。
+  const specs = changed.filter((f) => f.key !== 'manufacturer_ref')
+  const labels = variants.map((v) => JSON.stringify(specs.map((f) => v.attributes[f.key])))
+  return new Set(labels).size === variants.length ? specs : changed
+})
 const fields = computed(() => props.spec.fields.filter((f) => selected.value.attributes[f.key]))
 </script>
 <template>

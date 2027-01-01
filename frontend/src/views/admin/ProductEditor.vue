@@ -94,7 +94,7 @@ async function save() {
       <ProductTypeEditor :catalog="catalog" :token="token" :busy="busy" @refresh="emit('refresh',$event)" @logout="emit('logout')" />
       <button class="primary" :disabled="busy" @click="open()">＋ 新增商品</button></div>
     <article v-for="g in groups" :key="g.model.id">
-      <img :src="g.model.images[0]" alt="">
+      <img :src="g.model.images[0]" loading="lazy" decoding="async" alt="">
       <div><strong>{{ g.model.name }}</strong><small>{{ g.model.brand }} · {{ g.model.id }} · {{ g.variants.length }} 个配置</small></div>
       <button :disabled="busy" @click="open(g)">编辑</button>
     </article>

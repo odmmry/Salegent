@@ -1,0 +1,991 @@
+{
+  "model": "deepseek-flash",
+  "started": "2026-12-30T09:53:01.356706+00:00",
+  "scenarios": [
+    {
+      "case": "rank_desktop",
+      "trial": 1,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3418,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 25887,
+            "output_tokens": 524
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "invalid_args"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "get_product_schema",
+            "catalog"
+          ],
+          "stop": "invalid_call",
+          "issues": [
+            "结束状态应为 answered，实际 invalid_call",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据"
+          ]
+        },
+        {
+          "turn": 2,
+          "ms": 8322,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 31243,
+            "output_tokens": 1918
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "catalog",
+              "reason": "invalid_filters"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "missing_cards"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "get_product_schema",
+            "catalog"
+          ],
+          "stop": "clarify",
+          "issues": [
+            "结束状态应为 preview，实际 clarify",
+            "动作应为 purchase，实际 None",
+            "期望 1 张卡片，实际 0 张",
+            "没有生成加购预览",
+            "预览与指定配置不一致"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "rank_laptop",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3604,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19471,
+            "output_tokens": 607
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 1880,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 13809,
+            "output_tokens": 332
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_watch",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 3055,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 20171,
+            "output_tokens": 496
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_soft",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 5926,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 22820,
+            "output_tokens": 1187
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_negative",
+      "trial": 1,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 6165,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 22923,
+            "output_tokens": 1059
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "after_interruption",
+      "trial": 1,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 570,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7491,
+            "output_tokens": 51
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "partial",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 1541,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8414,
+            "output_tokens": 283
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": [
+            "下游读取范围不符",
+            "插话触发了业务动作"
+          ]
+        },
+        {
+          "turn": 3,
+          "ms": 3430,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 17254,
+            "output_tokens": 572
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "recall",
+            "find_purchases"
+          ],
+          "stop": "answered",
+          "issues": [
+            "下游读取范围不符",
+            "未使用保存的剩余任务",
+            "未恢复目标订单的退货资格"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "selective_retry",
+      "trial": 1,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 603,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7491,
+            "output_tokens": 83
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 776,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8426,
+            "output_tokens": 133
+          },
+          "injected": [],
+          "reads": {
+            "delivery": 1,
+            "refunds": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed"
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": [
+            "下游读取范围不符"
+          ]
+        },
+        {
+          "turn": 3,
+          "ms": 2090,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8391,
+            "output_tokens": 396
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "answered",
+          "issues": [
+            "下游读取范围不符",
+            "未使用保存的剩余任务"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fault_arguments_and_cards",
+      "trial": 1,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 78,
+          "http": 200,
+          "attempts": 0,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "injected": [
+            1,
+            2,
+            3
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "invalid_args"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "missing_cards"
+            }
+          ],
+          "tools": [
+            "catalog"
+          ],
+          "stop": "clarify",
+          "issues": [
+            "结束状态应为 answered，实际 clarify",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据",
+            "未完成指定故障注入或发生重复读取"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fault_repeat_catalog",
+      "trial": 1,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 41,
+          "http": 200,
+          "attempts": 0,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "injected": [
+            1,
+            2
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "duplicate",
+              "tool": "catalog"
+            }
+          ],
+          "tools": [
+            "catalog"
+          ],
+          "stop": "repeat",
+          "issues": [
+            "结束状态应为 answered，实际 repeat",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据",
+            "未完成指定故障注入或发生重复读取"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "rank_desktop",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 7828,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 26028,
+            "output_tokens": 1401
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "get_product_schema",
+              "reason": "category_unknown"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "missing_cards"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "get_product_schema",
+            "catalog"
+          ],
+          "stop": "clarify",
+          "issues": [
+            "结束状态应为 answered，实际 clarify",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据"
+          ]
+        },
+        {
+          "turn": 2,
+          "ms": 9058,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 30056,
+            "output_tokens": 2129
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "catalog",
+              "reason": "invalid_filters"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "missing_cards"
+            },
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "invalid_args"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "catalog"
+          ],
+          "stop": "invalid_call",
+          "issues": [
+            "结束状态应为 preview，实际 invalid_call",
+            "动作应为 purchase，实际 None",
+            "期望 1 张卡片，实际 0 张",
+            "没有生成加购预览",
+            "预览与指定配置不一致"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "rank_laptop",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 2966,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 19461,
+            "output_tokens": 538
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 2358,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 13801,
+            "output_tokens": 362
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_watch",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 2607,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 20159,
+            "output_tokens": 511
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_soft",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 6786,
+          "http": 200,
+          "attempts": 3,
+          "usage": {
+            "input_tokens": 23169,
+            "output_tokens": 1492
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "rank_negative",
+      "trial": 2,
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 7649,
+          "http": 200,
+          "attempts": 4,
+          "usage": {
+            "input_tokens": 29623,
+            "output_tokens": 1519
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "missing_cards"
+            },
+            {
+              "event": "output_check",
+              "outcome": "filtered",
+              "reason": "unverified_claim"
+            }
+          ],
+          "tools": [
+            "get_product_schema",
+            "catalog",
+            "show_products"
+          ],
+          "stop": "answered",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case": "after_interruption",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 756,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7491,
+            "output_tokens": 110
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "partial",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 2016,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8414,
+            "output_tokens": 311
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [],
+          "stop": "answered",
+          "issues": []
+        },
+        {
+          "turn": 3,
+          "ms": 4190,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8406,
+            "output_tokens": 873
+          },
+          "injected": [],
+          "reads": {},
+          "checks": [],
+          "tools": [],
+          "stop": "answered",
+          "issues": [
+            "下游读取范围不符",
+            "未使用保存的剩余任务",
+            "未恢复目标订单的退货资格"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "selective_retry",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 745,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 7491,
+            "output_tokens": 76
+          },
+          "injected": [],
+          "reads": {
+            "locate": 1,
+            "delivery": 1,
+            "eligibility": 1,
+            "refunds": 1
+          },
+          "checks": [],
+          "tools": [
+            "find_purchases"
+          ],
+          "stop": "refund_preview",
+          "issues": []
+        },
+        {
+          "turn": 2,
+          "ms": 2250,
+          "http": 200,
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 8426,
+            "output_tokens": 471
+          },
+          "injected": [],
+          "reads": {
+            "delivery": 1,
+            "refunds": 1
+          },
+          "checks": [
+            {
+              "event": "read_resumed"
+            }
+          ],
+          "tools": [
+            "retry_order_checks"
+          ],
+          "stop": "answered",
+          "issues": [
+            "下游读取范围不符"
+          ]
+        },
+        {
+          "turn": 3,
+          "ms": 3152,
+          "http": 200,
+          "attempts": 2,
+          "usage": {
+            "input_tokens": 17082,
+            "output_tokens": 464
+          },
+          "injected": [],
+          "reads": {
+            "refunds": 1
+          },
+          "checks": [
+            {
+              "event": "tool_feedback",
+              "tool": "service",
+              "reason": "no_refund_records"
+            }
+          ],
+          "tools": [
+            "service"
+          ],
+          "stop": "empty",
+          "issues": [
+            "未使用保存的剩余任务",
+            "补查结果缺失"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fault_arguments_and_cards",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 62,
+          "http": 200,
+          "attempts": 0,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "injected": [
+            1,
+            2,
+            3
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "invalid_args",
+              "tool": "show_products"
+            },
+            {
+              "event": "output_check",
+              "outcome": "retry",
+              "reason": "invalid_args"
+            },
+            {
+              "event": "output_check",
+              "outcome": "failed",
+              "reason": "missing_cards"
+            }
+          ],
+          "tools": [
+            "catalog"
+          ],
+          "stop": "clarify",
+          "issues": [
+            "结束状态应为 answered，实际 clarify",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据",
+            "未完成指定故障注入或发生重复读取"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fault_repeat_catalog",
+      "trial": 2,
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "ms": 38,
+          "http": 200,
+          "attempts": 0,
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "injected": [
+            1,
+            2
+          ],
+          "reads": {},
+          "checks": [
+            {
+              "event": "tool_rejected",
+              "reason": "duplicate",
+              "tool": "catalog"
+            }
+          ],
+          "tools": [
+            "catalog"
+          ],
+          "stop": "repeat",
+          "issues": [
+            "结束状态应为 answered，实际 repeat",
+            "期望 3 张卡片，实际 0 张",
+            "明确排序请求缺少排名依据",
+            "未完成指定故障注入或发生重复读取"
+          ]
+        }
+      ]
+    }
+  ],
+  "repeated": 2
+}

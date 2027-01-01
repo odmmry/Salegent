@@ -7,13 +7,15 @@ from hashlib import sha256
 from secrets import token_urlsafe
 from time import perf_counter
 from typing import Annotated, Literal
+from uuid import UUID
 from weakref import WeakValueDictionary
 
 import httpx
-from fastapi import APIRouter, Cookie, HTTPException, Response
+from fastapi import APIRouter, Cookie, HTTPException, Query, Request, Response
 from openai import AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.api import streaming
 from app.infrastructure import observability as obs
 from app.infrastructure.service_urls import STORE_URL
 from app.memory import saved_plan
@@ -21,12 +23,17 @@ from app.memory.compression import TurnBudget
 from app.model.availability import BalanceGuard, ModelPaused
 from app.model.client import infer, reported_usage, tool_options
 from app.model.redis_guard import SharedBalanceGuard
+from app.model.stream import collect
 from app.runtime.orchestration import run_agent_turn
+from app.runtime.stream import current
+from app.session.runs import RunJournal
 from app.session.context import ChatContext, ContextStore, OrderContext
 from app.session.lease import LeaseBusy, TurnLease
 from app.session.store import ChatSessions, StalePlan, StaleSession
 from app.shopping import filters, reselection
-from app.shopping.schemas import Page, Search
+from app.shopping.schemas import Page, Purchase, Search
+from app.tools.purchase import purchase
+from app.runtime.tool_result import Stop
 from app.tools.catalog import Shopping
 from app.tools.memory import PlanMemory
 from app.tools.orders import OrderTools
@@ -87,10 +94,16 @@ async def ask_model(question, orders, context=None, shopping=None):
     async with AsyncOpenAI(max_retries=0, timeout=11) as client:
         budget = TurnBudget()
 
+        async def generate(**request):
+            create = client.chat.completions.create
+            if (run := current.get()) and os.getenv("SALEGENT_MODEL_STREAM", "true").lower() == "true":
+                return await collect(create, run, **request)
+            return await create(**request)
+
         async def attempt(**request):
             try:
                 async with balance.admission():
-                    return await budget.invoke(client.chat.completions.create, **request)
+                    return await budget.invoke(generate, **request)
             except ModelPaused:
                 raise paused_response() from None
 
@@ -211,6 +224,7 @@ class Chat(Question):
     expected_revision: int | None = Field(None, ge=1, lt=2**62)
     adjustment_id: str | None = Field(None, min_length=16, max_length=48)
     reprice: reselection.Reprice | None = None
+    refresh_preview: str | None = Field(None, min_length=1, max_length=100)
     plan_version: str | None = Field(None, min_length=1, max_length=64)
     client_request_id: str | None = Field(None, min_length=1, max_length=80)
     event: CartEvent | None = None
@@ -223,6 +237,7 @@ async def remember_event(event, context, shopping):
     if not event or not context.history or event.sku not in context.previews:
         return None
     context.previews.clear()
+    context.preview_snapshot = {}
     note = "加购结果待核实"
     if event.status == "cancelled":
         note = "用户取消了这张加购卡片"
@@ -272,6 +287,7 @@ def selection_response(response, data):
 @router.post("/api/user/agent/chat")
 async def chat(
     body: Chat,
+    request: Request,
     response: Response,
     token: str | None = Cookie(None, alias="SALEGENT_ACCESS"),
     guest: str | None = Cookie(None, alias="SALEGENT_CHAT"),
@@ -286,16 +302,80 @@ async def chat(
     # 首轮还没有会话编号，按身份及请求号合并重试。后续请求按会话串行。
     request_id = body.client_request_id or token_urlsafe(24)
     receipt = sha256(repr((owner, body.continuation, request_id)).encode()).hexdigest()
-    async with serial_turn(body.continuation or receipt):
+    # 新动作未使用时，兼容升级前已有请求的指纹。
+    serialized = body.model_dump_json(exclude={"refresh_preview"} if body.refresh_preview is None else None)
+    fingerprint = sha256(serialized.encode()).hexdigest()
+
+    async def execute():
+        async with serial_turn(body.continuation or receipt):
+            try:
+                return await process_turn(body, token, guest, receipt, account, fingerprint)
+            except StalePlan:
+                obs.event("plan_memory", operation="validate", outcome="stale")
+                raise HTTPException(412, "已保存的方案有变化或已失效，请重新核对。") from None
+
+    if "text/event-stream" in request.headers.get("accept", ""):
         try:
-            result = await process_turn(body, token, guest, receipt, account)
-            return selection_response(response, result)
-        except StalePlan:
-            obs.event("plan_memory", operation="validate", outcome="stale")
-            raise HTTPException(412, "已保存的方案有变化或已失效，请重新核对。") from None
+            if str(UUID(request_id)) != request_id:
+                raise ValueError
+        except ValueError:
+            raise HTTPException(422, "流式请求需要 UUID 格式的 client_request_id。") from None
+        stream = await streaming.start(request, RunJournal(sessions, owner, request_id),
+                                       receipt, fingerprint, execute)
+        if cookie := response.headers.get("set-cookie"):
+            stream.headers["set-cookie"] = cookie
+        return stream
+    return selection_response(response, await execute())
 
 
-async def process_turn(body, token, guest, receipt, account):
+async def _journal(request: Request, run_id: UUID):
+    token = request.cookies.get("SALEGENT_ACCESS")
+    guest = request.cookies.get("SALEGENT_CHAT")
+    if not token and not guest:
+        raise HTTPException(401, "没有可恢复的身份。")
+    binding = "account:" + await plan_owner(token) if token else "guest:" + guest
+    return RunJournal(sessions, binding, str(run_id))
+
+
+@router.get("/api/user/agent/runs/{run_id}/events")
+async def run_events(run_id: UUID, request: Request, after: int = Query(0, ge=0)):
+    return await streaming.subscribe(await _journal(request, run_id), after)
+
+
+@router.post("/api/user/agent/runs/{run_id}/cancel")
+async def cancel_run(run_id: UUID, request: Request):
+    return await streaming.cancel(await _journal(request, run_id))
+
+
+async def refresh_preview(shopping, context):
+    """仅响应顾客对原确认卡的显式点击。复用购买校验，不调模型，不发起交易。"""
+    shopping.context = context
+    result = await purchase(shopping, Purchase(source="page"), previous_preview=context.preview_snapshot)
+    if not isinstance(result, Stop) or result.reason != "preview":
+        reasons = {
+            "delisted": "原配置已经下架，请重新选择商品。",
+            "out_of_stock": "原配置暂时缺货。需要我按之前的要求找替代款吗？",
+            "requirement_mismatch": "最新配置或价格不符合原来的选购条件。需要我按原条件重新找吗？",
+            "software_no_match": "当前配置无法确认满足软件要求，请重新核对。",
+            "software_conflict": "当前配置与软件要求有冲突，请重新选择。",
+            "interface_unverified": "暂时无法核对需要的接口，请重新确认。",
+        }
+        reason = getattr(result, "code", "")
+        obs.event("preview_refresh", outcome="blocked" if reason in reasons else "unavailable")
+        raise HTTPException(412, reasons.get(reason, "暂时无法核对原配置，请稍后再试。"))
+    obs.event("preview_refresh", outcome="confirmed")
+    data = dict(answer=result.answer, action="purchase", products=shopping.cards,
+                tools=["prepare_purchase"], stop_reason="preview", model_calls=0)
+    if shopping.evidence:
+        data["evidence"] = shopping.evidence
+    if shopping.checks:
+        data["constraints"] = shopping.checks
+    return data
+
+
+async def process_turn(body, token, guest, receipt, account, fingerprint):
+    run = current.get()
+
     async def get_owner():
         if not account:
             raise HTTPException(401, "请先登录")
@@ -310,7 +390,6 @@ async def process_turn(body, token, guest, receipt, account):
         recent_count=len(context.recent),
         seen_count=len(context.seen),
     )
-    fingerprint = sha256(body.model_dump_json().encode()).hexdigest()
     if body.client_request_id:
         try:
             cached = await asyncio.to_thread(sessions.replay, binding, receipt, fingerprint)
@@ -319,6 +398,8 @@ async def process_turn(body, token, guest, receipt, account):
         if cached:
             obs.replays.inc()
             obs.event("receipt_hit")
+            if run:  # 复用旧的非流式回执时不会进入本轮 commit。
+                await asyncio.to_thread(run.journal.finish, "done")
             return cached
     # 先检查同一请求的回执，再判断页面是否已落后，避免将旧页面的序号套到新商品上。
     if body.expected_revision is not None and body.expected_revision != revision:
@@ -328,6 +409,15 @@ async def process_turn(body, token, guest, receipt, account):
     orders = OrderTools(token)
     prefix = None
     question = body.question
+    page = body.page
+    if body.refresh_preview:
+        if (not body.continuation or body.expected_revision is None or body.plan_version or body.page
+                or body.event or body.recent or body.adjustment_id or body.reprice):
+            raise HTTPException(422, "请单独核对当前加购卡片。")
+        if context.previews != [body.refresh_preview] or context.preview_snapshot.get("sku") != body.refresh_preview:
+            raise HTTPException(412, "原加购卡片已失效，请重新选择商品。")
+        question = "重新核对这款商品的配置和价格"
+        page = Page(kind="product", sku=context.previews[0])
     change = None
     if body.adjustment_id:
         if (
@@ -368,7 +458,7 @@ async def process_turn(body, token, guest, receipt, account):
         base_url=STORE_URL, cookies=cookies, headers=obs.headers(), trust_env=False, timeout=5
     ) as client:
         shopping = Shopping(
-            client, bool(token), body.page, context.recent if body.continuation else body.recent
+            client, bool(token), page, context.recent if body.continuation else body.recent
         )
         shopping.offer_alternatives = None if prefix else offer_alternatives
         if prefix:
@@ -387,7 +477,10 @@ async def process_turn(body, token, guest, receipt, account):
         memory = PlanMemory(sessions, get_owner, shopping)
         memory.attach()
         note = await remember_event(body.event, context, shopping)
-        result = await ask_model(question, orders, context, shopping)
+        if body.refresh_preview:
+            result = await refresh_preview(shopping, context)
+        else:
+            result = await ask_model(question, orders, context, shopping)
     if prefix:
         result["answer"] = prefix + "\n" + result["answer"]
     if memory.card:
@@ -406,6 +499,11 @@ async def process_turn(body, token, guest, receipt, account):
     result["preview_active"] = bool(context.previews)
     if result["action"] == "purchase":
         selected = result["products"][0]["sku"]
+        # 展示优先级来自本会话的品类约束和偏好。字段值始终使用刚读取的 SKU。
+        priorities = [spec["field"] for kind in ("filters", "preferences")
+                      for spec in context.requirements.get(kind, []) if spec.get("field")]
+        if priorities:
+            result["preview_fields"] = list(dict.fromkeys(priorities))
         unknown = next(
             (
                 card.get("unknown", [])
@@ -448,6 +546,7 @@ async def process_turn(body, token, guest, receipt, account):
             turn,
             receipt=(receipt, fingerprint, result) if body.client_request_id else None,
             plan_guard=memory.guard or guard,
+            run_key=run.journal.key if run else None,
         )
     except StaleSession:
         raise HTTPException(409, "会话已更新，请重新载入。") from None

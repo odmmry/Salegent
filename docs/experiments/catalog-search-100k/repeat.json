@@ -1,0 +1,71 @@
+[
+  {
+    "experiment": "repeat",
+    "windows": 8,
+    "requests": 132851,
+    "errors": 0,
+    "mismatches": 0,
+    "comparisons": [
+      {
+        "kind": "laptop",
+        "clients": 100,
+        "base": {
+          "qps": 762.091,
+          "p50": 125.3355,
+          "p95": 174.336,
+          "p99": 306.4925,
+          "requests": 30710,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1851.53,
+          "sql_ms_per_request": 3.829
+        },
+        "metadata": {
+          "qps": 894.456,
+          "p50": 105.2825,
+          "p95": 145.1805,
+          "p99": 252.0385,
+          "requests": 35964,
+          "selects_per_request": 2.0,
+          "examined_per_request": 1843.53,
+          "sql_ms_per_request": 3.226
+        },
+        "qps_change_pct": 17.37,
+        "qps_wins": 2,
+        "p95_change_pct": -16.72,
+        "p95_wins": 2,
+        "p99_change_pct": -17.77,
+        "p99_wins": 2
+      },
+      {
+        "kind": "laptop",
+        "clients": 200,
+        "base": {
+          "qps": 731.8085,
+          "p50": 255.6925,
+          "p95": 416.719,
+          "p99": 664.8765,
+          "requests": 29640,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1851.53,
+          "sql_ms_per_request": 3.982
+        },
+        "metadata": {
+          "qps": 903.688,
+          "p50": 214.085,
+          "p95": 277.952,
+          "p99": 398.6085,
+          "requests": 36537,
+          "selects_per_request": 2.0,
+          "examined_per_request": 1843.53,
+          "sql_ms_per_request": 3.243
+        },
+        "qps_change_pct": 23.49,
+        "qps_wins": 2,
+        "p95_change_pct": -33.3,
+        "p95_wins": 2,
+        "p99_change_pct": -40.05,
+        "p99_wins": 2
+      }
+    ]
+  }
+]

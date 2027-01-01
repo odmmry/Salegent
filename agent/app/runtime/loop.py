@@ -4,7 +4,7 @@ import json
 from time import perf_counter
 from app.infrastructure import observability as obs
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -15,6 +15,8 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.memory.compression import BudgetExceeded, fit_request
 from app.rag.evidence import evidence_packet
+from app.runtime import stream
+from app.runtime.repair import Repairs
 from app.runtime.tool_result import Feedback, Status, Stop, ToolResult
 
 
@@ -46,6 +48,9 @@ class Tool:
     available: Callable[[], bool] | None = None
     repeat_hint: Callable[[ToolResult], str | None] | None = None
 
+    # 仅供服务端校验原话。不能从拼接页面、摘要和会话数据后的模型消息反推用户请求。
+    validation_context: dict | None = field(default=None, repr=False)
+
     async def invoke(self, args: Arguments) -> ToolResult:
         return ToolResult.from_output(await self.execute(args))
 
@@ -67,7 +72,7 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
     last_key = None
     trace = []
     rounds = 0
-    repaired = False
+    repairs = Repairs(max_rounds)
     next_actions = None
     selecting_evidence = False
     original_tools = tools
@@ -76,18 +81,16 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
 
     def repair(hint, reason):
         """只重做尚未通过校验的模型输出，不重试已执行的业务动作。"""
-        nonlocal repaired
-        allowed = not repaired and rounds < max_rounds
-        obs.event("output_check", outcome="retry" if allowed else "failed", reason=reason)
+        allowed = repairs.request(reason, rounds)
         if allowed:
             messages[0] = dict(role="system", content=current_prompt + "\n上次输出未通过校验。" + hint)
-            repaired = True
         return allowed
 
     def finish(stop):
         result = render(stop)
         direct = stop.reason == "done" and stop.answer and result.answer == stop.answer
         reason = feedback.reason if feedback and direct else result.reason
+        repairs.finish(reason, rounds)
         obs.event("rendered", reason=stop.reason, final_reason=reason,
                   source="model" if direct else "program")
         return dict(answer=result.answer, stop_reason=reason, model_calls=rounds, tools=trace)
@@ -106,7 +109,7 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                     available["load_skill"] = skills.loader()
                 schemas = [tool.schema(name) for name, tool in available.items()]
                 # 临时拼装以免多轮重复叠加，选证阶段只使用独立的核对提示。
-                request = messages
+                request = list(messages)
                 if skills and skills.active and not selecting_evidence:
                     system = dict(role="system", content=messages[0]["content"] + skills.instructions())
                     request = [system, *messages[1:]]
@@ -117,7 +120,21 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                 dropped = len(messages) - len(batch)
                 obs.event("model_input", round=rounds, history_turns=(len(history)-dropped)//2,
                           dropped_turns=dropped//2, available_tools=len(schemas))
-                message = await complete(batch, schemas)
+                run = stream.current.get()
+                if run:
+                    await run.clear()
+                # 摘要、证据选择和工具后的业务结论绝不转发模型片段。
+                gate = stream.preview_check.set(
+                    (lambda text: check_text(text, feedback))
+                    if run and check_text and not trace and not selecting_evidence and not repairs.used else None
+                )
+                try:
+                    message = await complete(batch, schemas)
+                    # 纠正提示只约束这一轮，不能残留到后续工具阶段。
+                    if repairs.used:
+                        messages[0] = dict(role="system", content=current_prompt)
+                finally:
+                    stream.preview_check.reset(gate)
                 calls = message.tool_calls or []
                 if not calls:
                     text = (message.content or "").strip()
@@ -163,7 +180,7 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                     obs.event("tool_rejected", reason="unknown_tool")
                     return finish(Stop("invalid_call"))
                 try:
-                    args = tool.args.model_validate_json(raw)
+                    args = tool.args.model_validate_json(raw, context=tool.validation_context)
                 except ValidationError as exc:
                     # 只反馈注册过的参数名。未知字段名、值和原始校验异常都可能携带私有数据。
                     error = exc.errors(include_input=False, include_url=False)[0]
@@ -171,7 +188,10 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                     field = loc[0] if loc and loc[0] in tool.args.model_fields else "schema"
                     # 数组超长时给出可执行的约束，不能让模型反复猜测类型或字段名。
                     maximum = error.get("ctx", {}).get("max_length")
-                    if error["type"] == "too_long" and type(maximum) is int:
+                    if field == "request_quote":
+                        hint = ("重新找订单缺少本轮原话依据。历史请求已结束。仅用户明确要求补查时用 retry_order_checks，"
+                                "若本轮与订单无关，直接处理新消息，不要主动查询。")
+                    elif error["type"] == "too_long" and type(maximum) is int:
                         hint = f"{name} 的 {field} 超过长度上限 {maximum}。"
                         if selecting_evidence and "ids" in loc:
                             hint += f"只提交最直接回答原问题的 1 到 {maximum} 个编号，去掉仅相关的旁证。若无法完整回答，提交空数组。"
@@ -179,6 +199,9 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                         hint = f"{name} 的 {field} 不符合工具定义。请按定义重新生成参数，只用允许的字段、类型与枚举值。"
                     obs.event("tool_rejected", reason="invalid_args", tool=name, field=field)
                     if tool.repair_args and repair(hint, "invalid_args"):
+                        # 已有候选、待选证或待补查时不能借纠错改换业务目标。
+                        if selecting_evidence or name in {"show_products", "retry_order_checks"}:
+                            next_actions = {name}
                         continue
                     if selecting_evidence:
                         return finish(Stop("clarify", "未能选出足够明确的依据，请先确认最想核对的一项要求。"))
@@ -191,6 +214,12 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                     obs.event("tool_rejected", reason="duplicate", tool=name)
                     if selecting_evidence:
                         return finish(Stop("clarify", "这次找到的资料不足以核实全部要求。能否补充具体的使用环境或厂商说明？"))
+                    # 仅对同一次已成功查询且仍有待交付候选的重复请求复用只读结果。
+                    if last_key == key and name == "catalog" and not feedback and pending_output and repair_actions:
+                        hint = pending_output()
+                        if hint and repair(hint, "duplicate_catalog"):
+                            next_actions = repair_actions()
+                            continue
                     # 已有可展示的观察时，允许工具要求模型直接收尾。复用原回执，不重放调用。
                     if feedback and last_key == key and tool.repeat_hint:
                         hint = tool.repeat_hint(feedback)
@@ -208,12 +237,15 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                 outcome = "error"
                 status = "ERROR"
                 try:
+                    await stream.tool_progress(name)
                     result = await tool.invoke(args)
+                    if name == "catalog" and result.data.get("products"):
+                        await stream.candidates(len(result.data["products"]))
                     status = result.status.value
                     if result.status != Status.UNAVAILABLE:
                         outcome = "success"
                 finally:
-                    obs.observe(obs.tools, start, outcome, details={"result_status": status}, tool=name)
+                    obs.observe(obs.tools, start, outcome, details={"result_status": status, "round": rounds}, tool=name)
                 if result.final:
                     return finish(result.final)
                 if len(calls) != 1:
@@ -223,6 +255,14 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
                 feedback = result if result.issue else None
                 if feedback:
                     obs.event("tool_feedback", tool=name, reason=feedback.issue)
+                    if feedback.issue == "invalid_retry_scope" and name == "retry_order_checks":
+                        if not repair("按工具返回的可选范围核对本次要求。不得扩大查询，范围不符请澄清。", "invalid_retry_scope"):
+                            return finish(Stop("clarify", "请确认要补查的项目。"))
+                        next_actions = {name}
+                    if feedback.issue == "invalid_selection" and name == "show_products" and repair_actions:
+                        if not repair("依照工具反馈修正卡片，只从已核对的候选中选择。", "invalid_selection"):
+                            return finish(Stop("missing_cards", "暂未能核对商品与展示顺序，请重新选择。"))
+                        next_actions = {"show_products"}
                     if selecting_evidence:
                         # 已被选证步骤拒绝的正文不能成为下一步自由回答的材料。保留工具消息配对。
                         # 补查可能有两批资料。退回澄清前同时移除两批原文。
@@ -258,3 +298,5 @@ async def run_readonly(question, prompt, tools: dict[str, Tool], complete, rende
         return finish(Stop("timeout"))
     except OpenAIError:
         return finish(Stop("model_error"))
+    finally:
+        repairs.finish("interrupted", rounds)

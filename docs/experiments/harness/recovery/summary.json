@@ -1,0 +1,98 @@
+{
+  "fault_injection": {
+    "before": {
+      "passed": 0,
+      "total": 4,
+      "turns": 4,
+      "failed_turns": 4,
+      "injected_steps": 10,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "order_reads": {}
+    },
+    "after": {
+      "passed": 4,
+      "total": 4,
+      "turns": 4,
+      "failed_turns": 0,
+      "injected_steps": 10,
+      "usage": {
+        "input_tokens": 11200,
+        "output_tokens": 276
+      },
+      "order_reads": {}
+    },
+    "failures": [],
+    "regressions": []
+  },
+  "order_recovery": {
+    "before": {
+      "passed": 0,
+      "total": 4,
+      "turns": 12,
+      "failed_turns": 7,
+      "injected_steps": 0,
+      "usage": {
+        "input_tokens": 114777,
+        "output_tokens": 3823
+      },
+      "order_reads": {
+        "locate": 7,
+        "delivery": 7,
+        "eligibility": 5,
+        "refunds": 10
+      }
+    },
+    "after": {
+      "passed": 4,
+      "total": 4,
+      "turns": 12,
+      "failed_turns": 0,
+      "injected_steps": 0,
+      "usage": {
+        "input_tokens": 99827,
+        "output_tokens": 1514
+      },
+      "order_reads": {
+        "locate": 4,
+        "delivery": 6,
+        "eligibility": 6,
+        "refunds": 6
+      }
+    },
+    "failures": [],
+    "regressions": []
+  },
+  "shopping": {
+    "before": {
+      "passed": 8,
+      "total": 10,
+      "turns": 14,
+      "failed_turns": 4,
+      "injected_steps": 0,
+      "usage": {
+        "input_tokens": 318621,
+        "output_tokens": 14075
+      },
+      "order_reads": {}
+    },
+    "after": {
+      "passed": 9,
+      "total": 10,
+      "turns": 14,
+      "failed_turns": 1,
+      "injected_steps": 0,
+      "usage": {
+        "input_tokens": 257842,
+        "output_tokens": 9254
+      },
+      "order_reads": {}
+    },
+    "failures": [
+      "rank_desktop#1"
+    ],
+    "regressions": []
+  }
+}

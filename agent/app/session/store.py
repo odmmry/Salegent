@@ -77,6 +77,11 @@ class ChatSessions:
                 expires REAL NOT NULL)""")
             db.execute("CREATE INDEX IF NOT EXISTS receipt_expiry ON receipts(expires)")
             db.execute("CREATE INDEX IF NOT EXISTS chat_owner_expiry ON chats(owner, expires DESC, id DESC)")
+            db.execute("""CREATE TABLE IF NOT EXISTS stream_runs (
+                id TEXT PRIMARY KEY, receipt TEXT NOT NULL, fingerprint TEXT NOT NULL,
+                trace TEXT NOT NULL, created REAL NOT NULL, status TEXT NOT NULL,
+                seq INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL DEFAULT '[]', error TEXT)""")
+            db.execute("CREATE INDEX IF NOT EXISTS run_expiry ON stream_runs(created)")
             yield db
 
     def bind_account(self, token, account):
@@ -147,7 +152,7 @@ class ChatSessions:
             context = _load_context(snapshot) if snapshot else None
             return present_options(context, dict(result, continuation=key))
 
-    def commit(self, key, binding, revision, context, turn, *, receipt=None, plan_guard=None):
+    def commit(self, key, binding, revision, context, turn, *, receipt=None, plan_guard=None, run_key=None):
         """同一版本只能提交一次。登录后接管游客会话，游客凭据立即失效。"""
         owner = sha256(binding.encode()).hexdigest()
         snapshot = json.dumps(asdict(context), ensure_ascii=False)
@@ -155,6 +160,12 @@ class ChatSessions:
         with self.connection() as db:
             db.execute("DELETE FROM receipts WHERE expires<=?", (now,))
             db.execute("DELETE FROM chats WHERE expires<=?", (now,))
+            if run_key:
+                # 与消息、回执一起提交。即便工作线程已启动，停止先落库就不再写会话。
+                updated = db.execute("""UPDATE stream_runs SET status='done', events='[]'
+                    WHERE id=? AND receipt=? AND status='running'""", (run_key, receipt[0]))
+                if updated.rowcount != 1:
+                    raise StaleSession
             # 持有本地 SQLite 写事务后核对版本，防止另一端删除与写回交错。
             check_plan_version(db, plan_guard)
             if not key:

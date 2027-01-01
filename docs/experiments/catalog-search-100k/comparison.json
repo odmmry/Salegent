@@ -1,0 +1,170 @@
+[
+  {
+    "experiment": "pool",
+    "windows": 8,
+    "requests": 46198,
+    "errors": 0,
+    "mismatches": 0,
+    "comparisons": [
+      {
+        "kind": "laptop",
+        "clients": 100,
+        "base": {
+          "qps": 876.4555,
+          "p50": 110.2935,
+          "p95": 135.9885,
+          "p99": 286.1535,
+          "requests": 20606,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1807.23,
+          "sql_ms_per_request": 3.247
+        },
+        "pool8": {
+          "qps": 1060.0975,
+          "p50": 85.798,
+          "p95": 145.9035,
+          "p99": 229.991,
+          "requests": 25592,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1807.22,
+          "sql_ms_per_request": 5.128
+        },
+        "qps_change_pct": 20.95,
+        "qps_wins": 4,
+        "p95_change_pct": 7.29,
+        "p95_wins": 3,
+        "p99_change_pct": -19.63,
+        "p99_wins": 3
+      }
+    ]
+  },
+  {
+    "experiment": "metadata",
+    "windows": 32,
+    "requests": 155994,
+    "errors": 0,
+    "mismatches": 0,
+    "comparisons": [
+      {
+        "kind": "all",
+        "clients": 100,
+        "base": {
+          "qps": 1009.503,
+          "p50": 93.133,
+          "p95": 162.3545,
+          "p99": 211.493,
+          "requests": 24882,
+          "selects_per_request": 3.0,
+          "examined_per_request": 525.0,
+          "sql_ms_per_request": 1.977
+        },
+        "metadata": {
+          "qps": 1265.6375,
+          "p50": 72.23,
+          "p95": 131.03,
+          "p99": 182.744,
+          "requests": 31008,
+          "selects_per_request": 2.0,
+          "examined_per_request": 517.0,
+          "sql_ms_per_request": 1.407
+        },
+        "qps_change_pct": 25.37,
+        "qps_wins": 4,
+        "p95_change_pct": -19.29,
+        "p95_wins": 3,
+        "p99_change_pct": -13.59,
+        "p99_wins": 3
+      },
+      {
+        "kind": "laptop",
+        "clients": 10,
+        "base": {
+          "qps": 660.6985,
+          "p50": 14.5295,
+          "p95": 21.025,
+          "p99": 29.143,
+          "requests": 15625,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1807.24,
+          "sql_ms_per_request": 4.41
+        },
+        "metadata": {
+          "qps": 667.3675,
+          "p50": 13.9795,
+          "p95": 23.467,
+          "p99": 31.201,
+          "requests": 15834,
+          "selects_per_request": 2.0,
+          "examined_per_request": 1799.19,
+          "sql_ms_per_request": 4.153
+        },
+        "qps_change_pct": 1.01,
+        "qps_wins": 1,
+        "p95_change_pct": 11.61,
+        "p95_wins": 2,
+        "p99_change_pct": 7.06,
+        "p99_wins": 2
+      },
+      {
+        "kind": "laptop",
+        "clients": 100,
+        "base": {
+          "qps": 661.602,
+          "p50": 144.344,
+          "p95": 188.5125,
+          "p99": 287.035,
+          "requests": 16190,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1807.18,
+          "sql_ms_per_request": 4.278
+        },
+        "metadata": {
+          "qps": 702.0535,
+          "p50": 134.198,
+          "p95": 215.6185,
+          "p99": 302.8285,
+          "requests": 16937,
+          "selects_per_request": 2.0,
+          "examined_per_request": 1799.24,
+          "sql_ms_per_request": 3.943
+        },
+        "qps_change_pct": 6.11,
+        "qps_wins": 3,
+        "p95_change_pct": 14.38,
+        "p95_wins": 2,
+        "p99_change_pct": 5.5,
+        "p99_wins": 2
+      },
+      {
+        "kind": "laptop",
+        "clients": 200,
+        "base": {
+          "qps": 644.0345,
+          "p50": 295.49,
+          "p95": 421.2615,
+          "p99": 594.5095,
+          "requests": 16431,
+          "selects_per_request": 3.0,
+          "examined_per_request": 1807.18,
+          "sql_ms_per_request": 4.383
+        },
+        "metadata": {
+          "qps": 757.0275,
+          "p50": 248.452,
+          "p95": 321.9535,
+          "p99": 497.1205,
+          "requests": 19087,
+          "selects_per_request": 2.0,
+          "examined_per_request": 1799.24,
+          "sql_ms_per_request": 3.755
+        },
+        "qps_change_pct": 17.54,
+        "qps_wins": 4,
+        "p95_change_pct": -23.57,
+        "p95_wins": 4,
+        "p99_change_pct": -16.38,
+        "p99_wins": 4
+      }
+    ]
+  }
+]

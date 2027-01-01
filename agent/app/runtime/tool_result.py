@@ -50,7 +50,7 @@ _ISSUES = {
                       "empty_cart", "no_refund_records"},
     Status.MISSING_INFORMATION: {"category_unknown", "missing_position", "invalid_position",
                                  "no_selection", "ambiguous_order", "missing_release", "missing_platform", "missing_interface"},
-    Status.CONFLICT: {"invalid_filters", "priority_unbound", "out_of_stock", "requirement_mismatch", "needs_permission", "invalid_selection",
+    Status.CONFLICT: {"invalid_retry_scope", "invalid_filters", "priority_unbound", "out_of_stock", "requirement_mismatch", "needs_permission", "invalid_selection",
                       "product_mismatch", "release_mismatch", "wrong_reference", "software_conflict"},
     Status.UNVERIFIED: {"software_no_match", "interface_unverified", "no_reference", "invalid_citation"},
     Status.UNAVAILABLE: {"store_unavailable", "orders_unavailable", "guide_unavailable"},

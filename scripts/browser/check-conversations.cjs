@@ -1,5 +1,6 @@
 /** 登录态历史切换、多个标签页和删除。只允许对本机临时测试服务运行。 */
 const { chromium } = require(process.env.PW || 'playwright')
+const chatResponse = require('./chat-response.cjs')
 const assert = require('node:assert/strict')
 const replay = process.env.ADJUSTMENTS_REPLAY
 assert.match(replay, /^http:\/\/127\.0\.0\.1:\d+$/)
@@ -11,7 +12,7 @@ async function run() {
     await ctx.addCookies([{name:'SALEGENT_ACCESS',value:'fixture',url}])
     await ctx.route('**/api/user/account/me',route=>route.fulfill({json:{code:1,data:{id:93,username:'测试顾客'}}}))
     await ctx.route('**/api/user/agent/**', async route=>{
-      const response = await route.fetch({url:replay+new URL(route.request().url()).pathname})
+      const response = await chatResponse.fetch(route,{url:replay+new URL(route.request().url()).pathname})
       await route.fulfill({response})
     })
     const errors = []
@@ -30,7 +31,7 @@ async function run() {
       await input(page).fill(text)
       const response = page.waitForResponse(r=>r.url().endsWith('/agent/chat'))
       await input(page).press('Enter')
-      assert.equal((await response).status(),code)
+      assert.equal((await chatResponse(await response)).status(),code)
       await page.locator('.composer input:enabled').waitFor()
     }
     const a = await open()

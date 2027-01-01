@@ -142,3 +142,38 @@ async def test_no_results_cannot_raise_budget(i):
     assert "service" in menus[0] and "request_login" not in menus[0] and "get_fulfillment" not in menus[0]
     assert [o["status"] for o in obs] == ["NO_MATCH", "CONFLICT"]
     assert ctx.budget == 4000+i and not r["products"]
+
+
+async def test_ranked_cards_correct_reversed_tool_call_and_bind_the_next_purchase():
+    ctx = ChatContext()
+    data = catalog(1)
+    for group, weight in zip(data["groups"], (2000, 1250)):
+        group["variants"][0]["attributes"]["weight_g"] = weight
+    result, _, observations = await turn(
+        ctx, data, "我想买笔记本，按重量从轻到重给我两款",
+        call("catalog", category="laptop", display_limit=2, rank_quote="按重量从轻到重",
+             preferences=[dict(field="weight_g", direction="min")]),
+        call("show_products", skus=["mac", "pc"]),
+        call("show_products", skus=["pc", "mac"]),
+    )
+    assert observations[1]["issue"] == "invalid_selection"
+    assert result["ranking"]["comparable"] == 2
+    assert [p["sku"] for p in result["products"]] == ctx.recent == ["pc", "mac"]
+    assert "1250" in result["answer"].replace(",", "")
+    preview, _, _ = await turn(ctx, data, "买第一款", call("prepare_purchase", position=1))
+    assert preview["action"] == "purchase" and preview["products"][0]["sku"] == "pc"
+    assert "ranking" not in preview
+
+
+async def test_same_price_spec_change_is_visible_before_cart_confirmation():
+    ctx = ChatContext()
+    data = catalog(7)
+    data["groups"][0]["model"]["contentVersion"] = 3
+    await turn(ctx, data, "推荐一款笔记本", call("catalog", display_limit=1), call("show_products", skus=["mac"]))
+    data["groups"][0]["model"]["contentVersion"] = 4
+    data["groups"][0]["variants"][0]["attributes"]["ram_gb"] = 8
+    result, _, _ = await turn(ctx, data, "买第一款", call("prepare_purchase", position=1))
+    assert result["action"] == "purchase"
+    assert "内存从 16GB 变为 8GB" in result["answer"]
+    assert result["products"][0]["content_version"] == 4
+    assert "价格已从" not in result["answer"]

@@ -1,4 +1,5 @@
 """本地浏览器回放。沿用商城商品接口和完整 Agent，仅用模拟 HTTP 代替付费模型。"""
+import csv
 import json
 import logging
 import os
@@ -97,6 +98,23 @@ def followup_script():
     yield call("prepare_purchase", position=1)
 
 
+# 选项回放按 catalog-v1 编写。扩容后的其他 SKU 可能使“原条件无结果”场景失效。
+if not conversations and not continuity:
+    with (ROOT / "samples/catalog-v1/catalog.csv").open() as source:
+        original_skus = {row["sku_id"] for row in csv.DictReader(source)}
+    read = chat_api.Shopping.read
+
+    async def baseline(shop, path):
+        data = await read(shop, path)
+        if path == "product/storefront" and isinstance(data, dict):
+            for group in data["groups"]:
+                group["variants"] = [v for v in group["variants"] if v["skuId"] in original_skus]
+            data["groups"] = [g for g in data["groups"] if g["variants"]]
+        return data
+
+    os.environ["SALEGENT_BOUNDED_CATALOG"] = "false"
+    chat_api.Shopping.read = baseline
+
 replies=followup_script() if continuity else script()
 if conversations:
     async def test_identity(token):
@@ -113,6 +131,13 @@ def upstream(req):
         return httpx.Response(402,json={"error":{"code":"insufficient_balance_error","message":"sensitive"}})
     for action in msg.get("tool_calls",[]):
         assert action["function"]["name"] in {t["function"]["name"] for t in payload["tools"]}
+    if payload.get("stream"):
+        for i, action in enumerate(msg.get("tool_calls", [])):
+            action["index"] = i
+        choice = dict(index=0, delta=msg, finish_reason="tool_calls" if "tool_calls" in msg else "stop")
+        chunk = dict(id="offline",object="chat.completion.chunk",created=1,model="offline",choices=[choice])
+        return httpx.Response(200, headers={"content-type":"text/event-stream"},
+                              content="data: "+json.dumps(chunk)+"\n\ndata: [DONE]\n\n")
     choice=dict(index=0,message=msg,finish_reason="tool_calls" if "tool_calls" in msg else "stop")
     return httpx.Response(200,json=dict(id="offline",object="chat.completion",created=1,model="offline",choices=[choice]))
 

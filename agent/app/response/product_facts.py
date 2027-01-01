@@ -27,6 +27,12 @@ class Fact:
     display: str
 
 
+def measurement_note(values, key, unit):
+    base = key.removesuffix("_" + unit.lower()) if unit else key
+    note = values.get(f"{key}_note") or values.get(f"{base}_note")
+    return note.strip() if isinstance(note, str) else ""
+
+
 def product_table(cards, metadata=None):
     """排序、去重和截断之后才分配编号。值与卡片读自同一份 Java 快照。"""
     table = {}
@@ -44,6 +50,10 @@ def product_table(cards, metadata=None):
             if value is not None:
                 number = f"{value:,.2f}" if key == "price" else str(value)
                 display = f"{label} {number}{unit}"
+                # 目录可用字段名或去除单位后缀的字段名附注，例如 weight_g 与 weight_note。
+                note = measurement_note(values, key, unit)
+                if key not in FIELDS and 0 < len(note) <= 80:
+                    display += f"（{note}）"
             table[ref] = Fact(ref, card["sku"], key, display)
     return table
 

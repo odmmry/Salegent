@@ -54,6 +54,46 @@ def _interleave(streams):
         yield from (entry for entry in row if entry is not None)
 
 
+class RankedPool:
+    """明确排序时，按顾客指定的字段依次比较。每页合并后只保留前 K 个组代表。"""
+
+    def __init__(self, fields, preferences, *, limit, diversity: Diversity):
+        if not preferences:
+            raise ValueError("排序必须指定比较依据")
+        self.fields = {**fields, "price": {"label": "价格", "unit": "元"}}
+        self.keys = [(p["field"], p["direction"]) for p in preferences]
+        self.limit, self.diversity = limit, diversity
+        self.matched = self.comparable = 0
+        self.lane = _Lane()
+
+    def add(self, products, models):
+        batch = []
+        for sku, item in products.items():
+            self.matched += 1
+            if group_key(self.diversity, sku, models[sku], item) is None:
+                continue
+            order = []
+            for field, direction in self.keys:
+                value = (item["yuan"] if field == "price"
+                         else numeric(item["specs"].get(field), self.fields[field]["dataType"]))
+                if value is None:
+                    break
+                order.append(value if direction == "min" else -value)
+            else:
+                self.comparable += 1
+                batch.append((tuple(order), sku, models[sku], item))
+        self.lane.merge(batch, self.limit, self.diversity)
+
+    def finish(self):
+        rows = self.lane.variants if self.diversity == "none" else self.lane.groups
+        return ({sku: item for _, sku, _, item in rows}, {sku: model for _, sku, model, _ in rows})
+
+    def receipt(self, pages):
+        return dict(matched=self.matched, comparable=self.comparable, pages=pages,
+                    requested=self.limit, diversity=self.diversity,
+                    by=[dict(field=k, label=self.fields[k]["label"], direction=d) for k, d in self.keys])
+
+
 class CandidatePool:
     """默认从价格和数值属性两端轮取。顾客明确表达偏好时，另保留按偏好顺序比较的候选。"""
     def __init__(self, question, recent, metadata, preferences=(), *, limit=LIMIT, diversity: Diversity="spu"):

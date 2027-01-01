@@ -1,5 +1,6 @@
 /** 本机匿名验收。只查询商品与加购预览，绝不点击交易按钮。 */
 const {chromium} = require(process.env.PW || 'playwright')
+const chatResponse = require('./chat-response.cjs')
 const assert = require('node:assert/strict')
 async function run() {
   const browser = await chromium.launch({channel:'chrome',headless:true})
@@ -14,13 +15,16 @@ async function run() {
       for(const pattern of ['**/api/user/agent/**','http://127.0.0.1:19095/traces/**']) {
         await page.route(pattern,async route=>{
           const path=new URL(route.request().url()).pathname
-          const response=await route.fetch({url:replay+path})
+          const response=await chatResponse.fetch(route,{url:replay+path})
           const headers={...response.headers(),'access-control-allow-origin':'http://127.0.0.1:5173'}
           if(nearExpiry && path.endsWith('/history')) headers['x-salegent-selection-ttl-ms']='400'
           await route.fulfill({response,headers})
         })
       }
     }
+    if(!replay) await page.route('**/api/user/agent/chat', async route=>{
+      await route.fulfill({response:await chatResponse.fetch(route,{timeout:45000})})
+    })
     await page.goto('http://127.0.0.1:5173')
     await page.getByRole('button',{name:'打开 AI 购物助手',exact:true}).click()
     if(replay) {
@@ -28,7 +32,7 @@ async function run() {
       await input.fill('测试上游故障')
       const response=page.waitForResponse(r=>r.url().endsWith('/api/user/agent/chat'))
       await input.press('Enter')
-      const error=await response
+      const error=await chatResponse(await response)
       assert.equal(error.status(),503)
       assert.doesNotMatch(await error.text(),/402|余额|insufficient|sensitive/)
       assert.equal(error.headers()['retry-after'],'2')
@@ -53,7 +57,7 @@ async function run() {
         await page.getByLabel('向购物助手提问').fill(action)
         await page.getByLabel('向购物助手提问').press('Enter')
       }else await action.click()
-      const response=await pending
+      const response=await chatResponse(await pending)
       assert.equal(response.status(),200,'聊天接口异常，轨迹 '+response.headers()['x-trace-id'])
       const data=await response.json()
       console.log(data.stop_reason,data.tools,data.products.map(p=>p.sku))
@@ -91,7 +95,7 @@ async function run() {
     if(replay){
       const failed=page.waitForResponse(r=>r.url().endsWith('/api/user/agent/chat'))
       await button.click()
-      const response=await failed
+      const response=await chatResponse(await failed)
       assert.equal(response.status(),503)
       const original=response.request().postDataJSON()
       assert.ok(original.adjustment_id && original.continuation)
@@ -100,12 +104,14 @@ async function run() {
       assert.equal(await page.locator('.mine').count(),2)
       const nextResponse=page.waitForResponse(r=>r.url().endsWith('/api/user/agent/chat'))
       await page.getByRole('button',{name:'重试这条消息'}).click()
-      assert.deepEqual((await retried).postDataJSON(),original)
-      const result=await nextResponse
+      const retry=(await retried).postDataJSON()
+      assert.deepEqual({...retry,client_request_id:original.client_request_id},original)
+      assert.notEqual(retry.client_request_id,original.client_request_id)
+      const result=await chatResponse(await nextResponse)
       assert.equal(result.status(),200)
       next=await result.json()
       assert.equal(next.products[0].sku,'SP-F16-2')
-      console.log('重试保留会话、调整编号与原请求号')
+      console.log('已明确失败后手动重试保留会话和调整编号，使用新请求号')
     } else next=await turn(button)
     assert.equal(next.products.length,1)
     const [card]=next.products

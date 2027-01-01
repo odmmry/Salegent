@@ -6,11 +6,14 @@ import json
 import re
 from math import ceil
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
+from ranking_cases import RANKING, judge_ranking
+from outcome_checks import shopping_errors, stock_conflict
 from eval_cases import CUSTOMERS, KNOWLEDGE, SOURCE, GUIDE_CASES, JOURNEYS, DECISIONS, CONTINUITY
 
 
@@ -68,7 +71,7 @@ CASES = {**BASE, **CUSTOMERS, **KNOWLEDGE, **GUIDE_CASES, **JOURNEYS, **CHALLENG
 def snapshot(client):
     res = client.get("/api/user/product/storefront")
     res.raise_for_status()
-    return {v["skuId"]: dict(name=g["model"]["name"], model=g["model"].get("id") or g["model"]["name"],
+    return {v["skuId"]: dict(name=g["model"]["name"], brand=g["model"].get("brand"), model=g["model"].get("id") or g["model"]["name"],
                              category=g["model"]["category"], fen=v["totalFen"], stock=v["available"], specs=v["attributes"])
             for g in res.json()["data"]["groups"] for v in g["variants"]}
 
@@ -83,9 +86,34 @@ def eligible(item, expected):
             and (not expected.get("ram") or int(specs.get("ram_gb") or 0) >= expected["ram"]))
 
 
-def judge(data, expected, catalog, previous, seen):
-    """按公开目录复算约束和用户见过的顺序。断言业务边界，允许额外的合理工具调用。"""
-    cards, tools = data["products"], data["tools"]
+@dataclass
+class ShoppingHistory:
+    """以验收标注区分推荐和查看，不用助手自行报告的意图覆盖历史。"""
+
+    recommended: tuple[str, ...] = ()
+    inspected: str | None = None
+    seen: set = field(default_factory=set)
+
+    def judge_turn(self, data, expected, catalog, *, observed_reads=None, diagnostics=None):
+        issues = judge(data, expected, catalog, self.recommended, self.seen,
+                       observed_reads=observed_reads, diagnostics=diagnostics)
+        cards = data["products"]
+        if issues or not cards or data["action"] == "purchase":
+            return issues
+        if expected.get("inspect_position") or expected.get("stock_check"):
+            self.inspected = cards[0]["sku"]
+        else:
+            self.recommended = tuple(c["sku"] for c in cards)
+            self.inspected = None
+            self.seen.update(catalog[sku]["model"] for sku in self.recommended)
+        return issues
+
+
+def judge(data, expected, catalog, previous, seen, *, observed_reads=None, diagnostics=None):
+    """默认严格校验。选购对照由测试端传入 StoreReads，单靠调用次数不能证明商品事实。"""
+    cards = data["products"]
+    strict = observed_reads is None
+    tools = data["tools"] if strict else ()
     answer, stop = data["answer"], data["stop_reason"]
     issues = []
     def check(ok, message):
@@ -125,7 +153,13 @@ def judge(data, expected, catalog, previous, seen):
         check("待核实的必要条件：硬盘" not in answer, "目录已有的硬盘要求被误作未验证要求")
     if expected.get("identity"):
         check("salegent" in answer.lower(), "未说明助手身份")
-    if expected.get("login"):
+    if not strict:
+        if "budget" not in expected:
+            raise ValueError("跨架构商城访问计数只适用于选购场景")
+        check(not (set(observed_reads) - {"catalog", "schema"}), "发生非预期业务访问")
+        check(observed_reads.get("catalog", 0) > 0, "未读取实时商品数据")
+        issues.extend(shopping_errors(data, observed_reads, catalog))
+    elif expected.get("login"):
         allowed = ["request_login"]
         check(len(tools) == 1 and tools[0] in allowed, "个人业务未走预期的受控工具")
         check(answer == "请先登录，我才能查询你的个人信息。" and not data.get("preview_active"),
@@ -134,15 +168,17 @@ def judge(data, expected, catalog, previous, seen):
         check(not {"service", "list_my_orders", "get_fulfillment", "request_login"}.intersection(tools), "误调个人业务工具")
     if expected.get("position"):
         i = expected["position"] - 1
-        check("prepare_purchase" in tools and data.get("preview_active"), "没有生成加购预览")
+        check((not strict or "prepare_purchase" in tools) and data.get("preview_active") is True, "没有生成加购预览")
         check(len(previous) > i and [c["sku"] for c in cards] == [previous[i]], "预览与指定配置不一致")
-    elif "budget" in expected:
+    elif strict and "budget" in expected:
         check("catalog" in tools, "未查询实时目录")
         if cards:
             check("show_products" in tools, "候选未经商品展示工具核实")
     if expected.get("ask_version"):
         check(not data.get("evidence") and re.search("版本|哪一版|哪一年的|哪年", answer)
               and not re.search(r"\d+\s*(?:GB|MB|TB)", answer, re.I), "缺少软件版本时未澄清或给出了数值")
+    if expected.get("inspect_position") or expected.get("stock_check"):
+        check(not stock_conflict(data), "本轮库存引用或数量相互冲突")
     if index := expected.get("inspect_position"):
         check(len(previous) >= index and [c["sku"] for c in cards] == [previous[index-1]],
               "核价卡片指向错误的配置")
@@ -221,6 +257,9 @@ def judge(data, expected, catalog, previous, seen):
                 verb = "支持" if want["status"] == "INTERFACE_SUPPORTED" else "不支持"
                 phrase = f"{want['product']} {want['year']} {verb} {want['feature']}"
                 check(phrase in matched["text"] and matched["text"] in answer, "最终答复未准确呈现证据")
+    if "order" in expected:
+        issues.extend(judge_ranking(data, expected, {k: v for k, v in catalog.items() if eligible(v, expected)},
+                                    require_receipt=strict, diagnostics=diagnostics))
     models = set()
     for card in cards:
         item = catalog.get(card["sku"])
@@ -264,7 +303,7 @@ def run_case(name, turns):
     import httpx
 
     report = dict(case=name, status="pass", turns=[])
-    key, previous, seen = None, [], set()
+    key, history = None, ShoppingHistory()
     with httpx.Client(base_url=URL, timeout=55, trust_env=False) as client:
         try:
             catalog = snapshot(client)
@@ -273,7 +312,7 @@ def run_case(name, turns):
                 if "budget" in expected:
                     options = {c["model"] for c in catalog.values() if eligible(c, expected)}
                     if expected.get("new"):
-                        options -= seen
+                        options -= history.seen
                     if len(options) < expected["count"] or (expected.get("empty") and options):
                         report.update(status="blocked", error="当前在售目录不满足场景前提")
                         break
@@ -289,6 +328,8 @@ def run_case(name, turns):
                 data = res.json()
                 key = data["continuation"]
                 cards = data["products"]
+                if "order" in expected:
+                    row["ranking"] = data.get("ranking")
                 if data.get("adjustments"):
                     from monitoring.trace_view import recent
                     steps = next((t["steps"] for t in recent() if t["id"]==tid), [])
@@ -301,13 +342,10 @@ def run_case(name, turns):
                            tools=data["tools"], stop=data["stop_reason"], action=data["action"],
                            bound_fields=[f["ref"] for f in data.get("fact_refs", [])],
                            skus=[c["sku"] for c in cards], calls=data["model_calls"],
-                           issues=judge(data, expected, catalog, previous, seen))
+                           issues=history.judge_turn(data, expected, catalog, diagnostics=row))
                 if row["issues"]:
                     report.update(status="fail")
                     break
-                if cards and data["action"] != "purchase" and not expected.get("inspect_position"):
-                    previous = row["skus"]
-                    seen.update(catalog[sku]["model"] for sku in previous)
             if any("budget" in expected for _, expected in turns) and snapshot(client) != catalog:
                 report.update(status="blocked", error="评测中目录发生变化，请复测")
         except (httpx.HTTPError, KeyError, TypeError, ValueError, AttributeError) as exc:
@@ -344,13 +382,13 @@ def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, action="append", help="只跑指定场景，可重复传入")
     parser.add_argument("--suite", choices=[*SUITES, "all"], help="选择场景组。默认只跑原来的基础组")
-    parser.add_argument("--audit", choices=["holdout", "blind", "engine_cases"], help="单独运行选证审计集，不并入常规回归")
+    parser.add_argument("--audit", choices=["holdout", "blind", "engine_cases", "ranking"], help="单独运行选证或排序审计集，不并入常规回归")
     parser.add_argument("--jobs", type=int, choices=(1,2,3), default=1, help="并行游客数，同一会话严格串行")
     parser.add_argument("--repeat", type=int, choices=range(1,11), default=1, help="每个案例按独立会话重复运行")
     args = parser.parse_args()
     if sum(map(bool, (args.case, args.suite, args.audit))) > 1:
         parser.error("--suite、--audit 与 --case 只能选一个")
-    cases = guide_cases(args.audit) if args.audit else CASES
+    cases = RANKING if args.audit == "ranking" else guide_cases(args.audit) if args.audit else CASES
     selection = args.case or list(cases if args.audit or args.suite == "all" else SUITES[args.suite or "base"])
     selection = list(dict.fromkeys(selection))
     jobs = [(trial, name) for trial in range(1, args.repeat+1) for name in selection]
