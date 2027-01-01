@@ -15,8 +15,7 @@ public interface OrderMapper {
     List<OrderRow> history(@Param("owner") long owner);
     OrderRow findOwned(@Param("owner") long owner, @Param("id") String id);
     OrderRow lockOrder(@Param("owner") long owner, @Param("id") String id);
-    Integer lockQuantity(@Param("owner") long owner, @Param("sku") String sku);
-    String lockListing(@Param("sku") String sku);
+    Integer lockPurchasableQuantity(@Param("owner") long owner, @Param("sku") String sku);
     int reserve(Line line);
     int release(Line line);
     void insert(OrderRow row);

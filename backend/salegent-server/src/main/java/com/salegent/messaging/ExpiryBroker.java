@@ -1,7 +1,6 @@
 package com.salegent.messaging;
 
 import com.rabbitmq.client.*;
-import com.salegent.mapper.ExpiryMapper;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +22,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Profile("mysql")
 @ConditionalOnProperty(name="salegent.rabbit.enabled", havingValue="true")
 public class ExpiryBroker {
-    private final ExpiryMapper events;
+    private final ExpiryLeases leases;
+    private final int batchSize, pollMs, concurrency, prefetch;
     private final ExpiryProcessor processor;
     private final ExpiryTopology topology;
     private final String delay, ready, parking;
@@ -31,17 +31,29 @@ public class ExpiryBroker {
     private final ScheduledExecutorService worker = Executors.newSingleThreadScheduledExecutor(
             r -> new Thread(r, "salegent-expiry-outbox"));
     private Connection connection;
-    private Channel publisher, consumer;
+    private Channel publisher;
+    private final ArrayList<Channel> consumers = new ArrayList<>();
     private AtomicBoolean returned;
 
-    public ExpiryBroker(ExpiryMapper events, ExpiryProcessor processor,
+    public ExpiryBroker(ExpiryLeases leases, ExpiryProcessor processor,
+                        @Value("${salegent.rabbit.batch:64}") int batchSize,
+                        @Value("${salegent.rabbit.poll-ms:100}") int pollMs,
+                        @Value("${salegent.rabbit.consumers:3}") int concurrency,
+                        @Value("${salegent.rabbit.prefetch:8}") int prefetch,
                         @Value("${salegent.rabbit.password}") String password,
                         @Value("${salegent.rabbit.port:15672}") int port,
                         @Value("${salegent.rabbit.host:127.0.0.1}") String host,
                         @Value("${salegent.rabbit.addresses:}") String addresses,
                         @Value("${salegent.rabbit.quorum:false}") boolean quorum,
                         @Value("${salegent.rabbit.namespace:salegent}") String prefix) {
-        this.events = events;
+        if (batchSize < 1 || batchSize > 256 || pollMs < 10 || pollMs > 60000 ||
+                concurrency < 1 || concurrency > 16 || prefetch < 1 || prefetch > 256)
+            throw new IllegalArgumentException("请检查 RabbitMQ 批次、轮询或消费参数");
+        this.leases = leases;
+        this.batchSize = batchSize;
+        this.pollMs = pollMs;
+        this.concurrency = concurrency;
+        this.prefetch = prefetch;
         this.processor = processor;
         if (password.isBlank()) throw new IllegalStateException("请检查 RabbitMQ 本地配置");
         topology = ExpiryTopology.from(host, port, addresses, prefix, quorum);
@@ -59,11 +71,13 @@ public class ExpiryBroker {
 
     @PostConstruct
     void start() {
-        worker.scheduleWithFixedDelay(this::publish, 0, 1000, TimeUnit.MILLISECONDS);
+        worker.execute(this::publish);
     }
 
-    private void connect() throws Exception {
-        if (publisher != null && publisher.isOpen() && consumer != null && consumer.isOpen()) return;
+    private synchronized void connect() throws Exception {
+        if (worker.isShutdown()) throw new InterruptedException();
+        if (publisher != null && publisher.isOpen() && consumers.size() == concurrency
+                && consumers.stream().allMatch(Channel::isOpen)) return;
         disconnect();
         connection = factory.newConnection(topology.addresses(), "salegent-order-expiry");
         publisher = connection.createChannel();
@@ -74,71 +88,60 @@ public class ExpiryBroker {
         var channelReturned = new AtomicBoolean();
         publisher.addReturnListener(msg -> channelReturned.set(true));
         returned = channelReturned;
-        Channel channel = connection.createChannel();
-        channel.basicQos(8);
-        channel.basicConsume(ready, false, (tag, msg) -> consume(channel, msg),
-                tag -> channel.abort());
-        consumer = channel;
-        log.info("expiry_queue connected");
+        // 每个通道独立串行处理和 ACK。跨通道可并行，不共享 delivery tag。
+        for (int i = 0; i < concurrency; i++) {
+            Channel channel = connection.createChannel();
+            channel.basicQos(prefetch);
+            channel.basicConsume(ready, false, new ExpiryDelivery(channel, processor, Thread::sleep),
+                    tag -> channel.abort());
+            consumers.add(channel);
+        }
+        log.info("expiry_queue connected batch={} consumers={} prefetch={} poll_ms={}",
+                batchSize, concurrency, prefetch, pollMs);
     }
 
-    private record Claim(String id, String token, long deadline) {}
-
-    // 每轮至多 4 批，每批上限由 pending 的 LIMIT 32 决定。网络等待期间没有数据库事务。
-    static boolean publishBatch(ExpiryMapper events, Channel publisher, AtomicBoolean returned,
-                                String delay, String ready) throws Exception {
-        var claims = new ArrayList<Claim>();
+    static boolean publishBatch(ExpiryLeases leases, Channel publisher, AtomicBoolean returned,
+                                String delay, String ready, int size) throws Exception {
+        String token = UUID.randomUUID().toString();
+        var claims = leases.acquire(size, token);
+        if (claims.isEmpty()) return false;
         returned.set(false);
-        for (var row : events.pending()) {
+        for (var row : claims) {
             String id = row.getOrderId();
-            String token = UUID.randomUUID().toString();
-            if (events.claim(id, token) == 0) continue;
             long wait = row.getDeadline()*1000 - System.currentTimeMillis();
             var props = new AMQP.BasicProperties.Builder().deliveryMode(2).messageId(id)
                     .expiration(wait > 0 ? Long.toString(wait) : null).build();
             publisher.basicPublish("", wait > 0 ? delay : ready, true, props, id.getBytes(StandardCharsets.UTF_8));
-            claims.add(new Claim(id, token, row.getDeadline()));
         }
-        if (claims.isEmpty()) return false;
-        // 一个退回或否认使整批保留重投资格。消费端仍按订单号排重。
+        // 退回或否认时整批允许重投。过期重领后旧令牌只能确认尚未被接管的行。
         publisher.waitForConfirmsOrDie(3000);
         if (returned.get()) throw new IOException("到期队列不存在");
-        for (var row : claims) events.confirmed(row.id(), row.token(), row.deadline());
-        return claims.size() == 32;
+        int saved = leases.confirm(claims, token);
+        if (saved != claims.size()) log.warn("expiry_queue stale_claims {}", claims.size() - saved);
+        return claims.size() == size;
     }
 
     private void publish() {
+        int wait = pollMs;
         try {
             connect();
-            for (int batch = 0; batch < 4; batch++) {
-                if (!publishBatch(events, publisher, returned, delay, ready)) break;
-            }
+            if (publishBatch(leases, publisher, returned, delay, ready, batchSize)) wait = 0;
         } catch (Exception e) {
-            // 未确认或确认后未记账的消息允许重投，旧发布者不能覆盖已接手的领取标记。
+            wait = 1000;
             log.warn("expiry_queue publisher_retry ({})", e.getClass().getSimpleName());
-            disconnect();
+            // 数据库不可用时保留健康的消费通道，避免断开连接绕过消费退避、重排所有预取消息。
+            if (!ExpiryDelivery.temporaryDatabaseFailure(e)) disconnect();
+        } finally {
+            // 有积压时立即继续，空闲时短轮询，故障时退避。单线程避免共享发布通道。
+            if (!worker.isShutdown()) worker.schedule(this::publish, wait, TimeUnit.MILLISECONDS);
         }
-    }
-
-    private void consume(Channel channel, Delivery msg) throws IOException {
-        long tag = msg.getEnvelope().getDeliveryTag();
-        try {
-            String id = UUID.fromString(new String(msg.getBody(), StandardCharsets.UTF_8)).toString();
-            if (!id.equals(msg.getProperties().getMessageId())) throw new IllegalArgumentException();
-            boolean changed = processor.handle(id);
-            log.info("expiry_queue {}", changed ? "processed" : "duplicate_or_unknown");
-        } catch (RuntimeException ex) {
-            // 不无限重排故障消息。保留到异常队列供排查，MySQL 定时扫描仍负责遗漏的关单。
-            log.error("expiry_queue parked ({})", ex.getClass().getSimpleName());
-            channel.basicReject(tag, false);
-            return;
-        }
-        channel.basicAck(tag, false);
     }
 
     private synchronized void disconnect() {
         if (connection != null) connection.abort(1000);
-        consumer = publisher = null;
+        consumers.clear();
+        publisher = null;
+        connection = null;
     }
 
     @PreDestroy

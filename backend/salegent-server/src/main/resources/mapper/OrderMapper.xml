@@ -36,13 +36,14 @@
     <select id="lockOrder" resultType="OrderRow">
         <include refid="orders"/> WHERE o.order_id=#{id} AND p.customer_id=#{owner} FOR UPDATE
     </select>
-    <select id="lockQuantity" resultType="int">
-        SELECT quantity FROM cart_item WHERE customer_id=#{owner} AND sku_id=#{sku} FOR UPDATE
-    </select>
-    <select id="lockListing" resultType="string">
-        SELECT s.sku_id FROM product_sku s JOIN product p ON p.spu_id=s.spu_id
-        JOIN sku_price q ON q.sku_id=s.sku_id
-        WHERE s.sku_id=#{sku} AND p.status=1 AND s.status=1 FOR SHARE
+    <!-- 与库存分离。独占购物车行，共享锁固定上下架和报价，仍按调用方的 SKU 顺序执行。 -->
+    <select id="lockPurchasableQuantity" resultType="int">
+        SELECT i.quantity FROM cart_item i
+        STRAIGHT_JOIN product_sku s ON s.sku_id=i.sku_id
+        STRAIGHT_JOIN product p ON p.spu_id=s.spu_id
+        STRAIGHT_JOIN sku_price q ON q.sku_id=s.sku_id
+        WHERE i.customer_id=#{owner} AND i.sku_id=#{sku} AND p.status=1 AND s.status=1
+        FOR UPDATE OF i FOR SHARE OF s,p,q
     </select>
     <!-- 判断可售数量和增加预占在同一条 SQL 内完成。 -->
     <update id="reserve">

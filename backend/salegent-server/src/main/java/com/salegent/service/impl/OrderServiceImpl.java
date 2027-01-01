@@ -10,6 +10,7 @@ import com.salegent.mapper.OrderMapper;
 import com.salegent.mapper.ExpiryMapper;
 import org.springframework.beans.factory.annotation.Value;
 import com.salegent.service.CartService;
+import com.salegent.service.OrderClosure;
 import com.salegent.service.OrderService;
 import com.salegent.vo.CartVO;
 import com.salegent.vo.OrderVO;
@@ -30,6 +31,7 @@ import static org.springframework.http.HttpStatus.*;
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
     private final OrderMapper orders;
+    private final OrderClosure closure;
     private final TrackingClient carrier;
     private final ExpiryMapper expiry;
     @Value("${salegent.rabbit.enabled:false}")
@@ -96,8 +98,7 @@ public class OrderServiceImpl implements OrderService {
         checkExpiry(row, Instant.now().getEpochSecond());
         List<Line> lines = view(row).items();
         for (Line line : lines) {
-            if (!Objects.equals(orders.lockQuantity(owner, line.skuId()), line.quantity())
-                    || orders.lockListing(line.skuId()) == null) throw changed();
+            if (!Objects.equals(orders.lockPurchasableQuantity(owner, line.skuId()), line.quantity())) throw changed();
         }
         Map<String, CartVO.Item> latest = new HashMap<>();
         for (CartVO.Item item : cart.list(owner).items()) latest.put(item.skuId(), item);
@@ -134,20 +135,7 @@ public class OrderServiceImpl implements OrderService {
     public OrderVO close(long owner, String orderId, boolean timeout) {
         OrderRow row = orders.lockOrder(owner, orderId);
         if (row == null) throw new ResponseStatusException(NOT_FOUND, "订单不存在");
-        if ("CLOSED".equals(row.getStatus())) return view(row);
-        if (!"PENDING_PAYMENT".equals(row.getStatus())) {
-            if (timeout) return view(row);
-            throw new ResponseStatusException(CONFLICT, "付款核实中或已付款，无法直接取消");
-        }
-        boolean overdue = row.getDeadline() <= Instant.now().getEpochSecond();
-        if (timeout && !overdue) return view(row);
-        String reason = overdue ? "TIMEOUT" : "CUSTOMER";
-        if (orders.close(orderId, reason) != 1) throw new ResponseStatusException(CONFLICT, "当前订单无法取消");
-        for (Line line : view(row).items()) {
-            if (orders.release(line) != 1) throw new IllegalStateException("预占数据异常 " + orderId);
-        }
-        row.setStatus("CLOSED");
-        row.setCloseReason(reason);
+        closure.closeLocked(row, timeout);
         return view(row);
     }
 

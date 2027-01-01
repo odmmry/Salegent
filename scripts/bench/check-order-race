@@ -29,6 +29,11 @@ rsync -aq --exclude target backend/ "$tmp/backend/"
 service=salegent-server/src/main/java/com/salegent/service/impl/OrderServiceImpl.java
 if [[ ${1:-} = --baseline ]]; then
   git show "3f6ab1f99c9f55e328866b6c7b88fd7cb636cda9:backend/$service" > "$tmp/backend/$service"
+  # 旧服务使用拆分的购物车与在售校验，恢复配套的 Mapper 签名及 SQL。
+  for mapper in java/com/salegent/mapper/OrderMapper.java resources/mapper/OrderMapper.xml; do
+    file=salegent-server/src/main/$mapper
+    git show "f50f36301a56187efea3520132245d6f0ef19ddc:backend/$file" > "$tmp/backend/$file"
+  done
 fi
 read -r db api second < <(python3 - <<'PY'
 import socket
@@ -75,7 +80,7 @@ export SALEGENT_STORE_URL="http://127.0.0.1:$api"
 export SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=4 SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT=4000
 if [[ ${1:-} = --integration ]]; then
   scripts/maven -o -q -f "$tmp/backend/pom.xml" -pl salegent-server -am \
-    -Dtest=OrderIT,CartIT,PaymentIT -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
+    -Dtest=OrderIT,CartIT,PaymentIT,ExpiryLeaseIT -Dsurefire.failIfNoSpecifiedTests=false test >"$tmp/tests.log" 2>&1
   grep -h 'Tests run' "$tmp/backend/salegent-server/target/surefire-reports/"*.txt
   exit 0
 fi

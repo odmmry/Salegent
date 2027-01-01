@@ -48,12 +48,31 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(Result.error(ex.getMessage()));
     }
 
+    // 1290 也可能由其他服务器选项触发，不能把所有 SQL 故障都伪装成切主。
+    @ExceptionHandler(org.springframework.jdbc.UncategorizedSQLException.class)
+    public ResponseEntity<Result<Void>> uncategorized(org.springframework.jdbc.UncategorizedSQLException ex) {
+        if (com.salegent.service.DatabaseRole.writeFenced(ex.getSQLException())) return databaseUnavailable();
+        throw ex;
+    }
+
     // 连接池耗尽可发生在事务开始或身份读取阶段。不要将内部 JDBC 异常直接返回给顾客。
-    @ExceptionHandler({org.springframework.jdbc.CannotGetJdbcConnectionException.class,
+    @ExceptionHandler({org.springframework.dao.DataAccessResourceFailureException.class,
+            org.springframework.dao.TransientDataAccessResourceException.class,
+            org.springframework.dao.PessimisticLockingFailureException.class,
+            java.sql.SQLTransientConnectionException.class, java.sql.SQLRecoverableException.class,
+            java.sql.SQLNonTransientConnectionException.class,
             org.springframework.transaction.CannotCreateTransactionException.class})
     public ResponseEntity<Result<Void>> databaseUnavailable() {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).header("Retry-After", "2")
                 .body(Result.error("商城暂时繁忙。如已提交，请先核对操作结果。"));
+    }
+
+    // 连接在提交或回滚中断开，不能承诺写入成功或失败。由客户端按业务编号核对。
+    @ExceptionHandler(org.springframework.transaction.TransactionSystemException.class)
+    public ResponseEntity<Result<Void>> uncertainCommit(org.springframework.transaction.TransactionSystemException ex) {
+        log.warn("transaction_outcome_unknown ({})", ex.getMostSpecificCause().getClass().getSimpleName());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).header("Retry-After", "2")
+                .body(Result.error("事务结果暂时无法确认，请核对原操作后再继续。"));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
