@@ -1,0 +1,502 @@
+{
+  "changes": {
+    "gained": [
+      "B01",
+      "B02",
+      "B03",
+      "B07",
+      "B08",
+      "B11",
+      "B12",
+      "B14",
+      "B18",
+      "B19",
+      "B21"
+    ],
+    "lost": [
+      "B06"
+    ],
+    "retained": [
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B22",
+      "B23",
+      "B24"
+    ]
+  },
+  "followup": {
+    "changed": [
+      "B14",
+      "B20",
+      "B22"
+    ],
+    "gained": [],
+    "lost": []
+  },
+  "previous": {
+    "actions": 4,
+    "adapted": 18,
+    "agent": {
+      "completion_tokens": 24718,
+      "n": 279,
+      "prompt_cache_hit_tokens": 2197504,
+      "prompt_tokens": 2397260,
+      "reused": 0,
+      "total_tokens": 2421978
+    },
+    "all_skus": 15,
+    "archive_changed": 0,
+    "by_group": {
+      "cross": {
+        "adapted": 4,
+        "closed": 3,
+        "delivered": 7,
+        "first_plan": 0,
+        "n": 8,
+        "notified": 8,
+        "pair": 8,
+        "tasks": 4
+      },
+      "metric": {
+        "adapted": 7,
+        "closed": 3,
+        "delivered": 8,
+        "first_plan": 0,
+        "n": 8,
+        "notified": 8,
+        "pair": 5,
+        "tasks": 3
+      },
+      "new": {
+        "adapted": 9,
+        "closed": 5,
+        "delivered": 11,
+        "first_plan": 0,
+        "n": 12,
+        "notified": 12,
+        "pair": 8,
+        "tasks": 6
+      },
+      "old": {
+        "adapted": 9,
+        "closed": 3,
+        "delivered": 11,
+        "first_plan": 0,
+        "n": 12,
+        "notified": 12,
+        "pair": 10,
+        "tasks": 6
+      },
+      "same": {
+        "adapted": 7,
+        "closed": 2,
+        "delivered": 7,
+        "first_plan": 0,
+        "n": 8,
+        "notified": 8,
+        "pair": 5,
+        "tasks": 5
+      }
+    },
+    "catalog_reads": {
+      "candidates": 63,
+      "schema": 107,
+      "search": 54
+    },
+    "closed": 8,
+    "closed_by_response": {
+      "2": 4,
+      "3": 6,
+      "4": 7,
+      "5": 8
+    },
+    "closing_text": {
+      "both": 6,
+      "one": 1,
+      "unexamined": 1
+    },
+    "completed": [
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B22",
+      "B23",
+      "B24"
+    ],
+    "corrected": 3,
+    "customer": {
+      "completion_tokens": 6073,
+      "n": 167,
+      "prompt_cache_hit_tokens": 110464,
+      "prompt_tokens": 144802,
+      "reused": 0,
+      "total_tokens": 150875
+    },
+    "delivered": 22,
+    "direct_end": 8,
+    "endings": {
+      "invalid": 1,
+      "leave": 13,
+      "limit": 10
+    },
+    "first_after": 16,
+    "first_pair": 0,
+    "first_plan": 0,
+    "free_choice": 143,
+    "lengths": {
+      "2": 1,
+      "4": 2,
+      "5": 6,
+      "6": 2,
+      "7": 13
+    },
+    "n": 24,
+    "new_budget": 18,
+    "notified": 24,
+    "one_batch": 0,
+    "original": 21,
+    "other_changed": 2,
+    "pair": 18,
+    "relative": 20,
+    "repeat": 0,
+    "resumed": 0,
+    "short_close": 1,
+    "swapped": 0,
+    "tasks": 12,
+    "tools": {
+      "catalog": 87,
+      "get_product_schema": 14,
+      "prepare_purchase": 4,
+      "recall": 3,
+      "recommend_saved": 76,
+      "selection_memory": 6,
+      "show_products": 53
+    },
+    "trigger": {
+      "1": 1,
+      "2": 9,
+      "3": 10,
+      "4": 4
+    },
+    "turns": 143,
+    "wrong_recipient": 0
+  },
+  "review": {
+    "actions": 0,
+    "adapted": 21,
+    "agent": {
+      "completion_tokens": 8639,
+      "n": 124,
+      "prompt_cache_hit_tokens": 991872,
+      "prompt_tokens": 1124961,
+      "reused": 115,
+      "total_tokens": 1133600
+    },
+    "all_skus": 22,
+    "archive_changed": 0,
+    "by_group": {
+      "cross": {
+        "adapted": 8,
+        "closed": 7,
+        "delivered": 8,
+        "first_plan": 3,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 7
+      },
+      "metric": {
+        "adapted": 7,
+        "closed": 6,
+        "delivered": 8,
+        "first_plan": 3,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 6
+      },
+      "new": {
+        "adapted": 10,
+        "closed": 8,
+        "delivered": 12,
+        "first_plan": 5,
+        "n": 12,
+        "notified": 12,
+        "pair": 10,
+        "tasks": 9
+      },
+      "old": {
+        "adapted": 11,
+        "closed": 10,
+        "delivered": 12,
+        "first_plan": 2,
+        "n": 12,
+        "notified": 12,
+        "pair": 11,
+        "tasks": 10
+      },
+      "same": {
+        "adapted": 6,
+        "closed": 5,
+        "delivered": 8,
+        "first_plan": 1,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 6
+      }
+    },
+    "catalog_reads": {
+      "candidates": 49,
+      "schema": 80,
+      "search": 51
+    },
+    "closed": 18,
+    "closed_by_response": {
+      "2": 11,
+      "3": 16,
+      "4": 18,
+      "5": 18
+    },
+    "closing_text": {
+      "both": 10,
+      "one": 1,
+      "unexamined": 7
+    },
+    "completed": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B14",
+      "B18",
+      "B19",
+      "B21",
+      "B22",
+      "B23",
+      "B24"
+    ],
+    "corrected": 2,
+    "customer": {
+      "completion_tokens": 3887,
+      "n": 124,
+      "prompt_cache_hit_tokens": 59392,
+      "prompt_tokens": 84766,
+      "reused": 112,
+      "total_tokens": 88653
+    },
+    "delivered": 24,
+    "direct_end": 18,
+    "endings": {
+      "leave": 23,
+      "limit": 1
+    },
+    "first_after": 20,
+    "first_pair": 13,
+    "first_plan": 7,
+    "free_choice": 100,
+    "lengths": {
+      "3": 9,
+      "4": 6,
+      "5": 6,
+      "6": 2,
+      "7": 1
+    },
+    "n": 24,
+    "new_budget": 21,
+    "notified": 24,
+    "one_batch": 17,
+    "original": 22,
+    "other_changed": 1,
+    "pair": 21,
+    "relative": 23,
+    "repeat": 0,
+    "resumed": 10,
+    "short_close": 13,
+    "swapped": 0,
+    "tasks": 19,
+    "tools": {
+      "catalog": 3,
+      "get_product_schema": 2,
+      "plan_picks": 74,
+      "recommend_saved": 6,
+      "selection_memory": 4,
+      "show_products": 3
+    },
+    "trigger": {
+      "1": 15,
+      "2": 6,
+      "3": 3
+    },
+    "turns": 100,
+    "wrong_recipient": 0
+  },
+  "separate": {
+    "actions": 0,
+    "adapted": 21,
+    "agent": {
+      "completion_tokens": 8739,
+      "n": 125,
+      "prompt_cache_hit_tokens": 1001472,
+      "prompt_tokens": 1134368,
+      "reused": 0,
+      "total_tokens": 1143107
+    },
+    "all_skus": 22,
+    "archive_changed": 0,
+    "by_group": {
+      "cross": {
+        "adapted": 8,
+        "closed": 7,
+        "delivered": 8,
+        "first_plan": 3,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 7
+      },
+      "metric": {
+        "adapted": 7,
+        "closed": 6,
+        "delivered": 8,
+        "first_plan": 3,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 6
+      },
+      "new": {
+        "adapted": 10,
+        "closed": 8,
+        "delivered": 12,
+        "first_plan": 5,
+        "n": 12,
+        "notified": 12,
+        "pair": 10,
+        "tasks": 9
+      },
+      "old": {
+        "adapted": 11,
+        "closed": 10,
+        "delivered": 12,
+        "first_plan": 2,
+        "n": 12,
+        "notified": 12,
+        "pair": 11,
+        "tasks": 10
+      },
+      "same": {
+        "adapted": 6,
+        "closed": 5,
+        "delivered": 8,
+        "first_plan": 1,
+        "n": 8,
+        "notified": 8,
+        "pair": 7,
+        "tasks": 6
+      }
+    },
+    "catalog_reads": {
+      "candidates": 51,
+      "schema": 83,
+      "search": 52
+    },
+    "closed": 18,
+    "closed_by_response": {
+      "2": 10,
+      "3": 16,
+      "4": 18,
+      "5": 18
+    },
+    "closing_text": {
+      "both": 12,
+      "one": 1,
+      "unexamined": 5
+    },
+    "completed": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B14",
+      "B18",
+      "B19",
+      "B21",
+      "B22",
+      "B23",
+      "B24"
+    ],
+    "corrected": 3,
+    "customer": {
+      "completion_tokens": 3998,
+      "n": 125,
+      "prompt_cache_hit_tokens": 60416,
+      "prompt_tokens": 85785,
+      "reused": 24,
+      "total_tokens": 89783
+    },
+    "delivered": 24,
+    "direct_end": 18,
+    "endings": {
+      "leave": 23,
+      "limit": 1
+    },
+    "first_after": 20,
+    "first_pair": 13,
+    "first_plan": 7,
+    "free_choice": 101,
+    "lengths": {
+      "3": 8,
+      "4": 7,
+      "5": 6,
+      "6": 2,
+      "7": 1
+    },
+    "n": 24,
+    "new_budget": 21,
+    "notified": 24,
+    "one_batch": 17,
+    "original": 22,
+    "other_changed": 1,
+    "pair": 21,
+    "relative": 23,
+    "repeat": 0,
+    "resumed": 9,
+    "short_close": 13,
+    "swapped": 0,
+    "tasks": 19,
+    "tools": {
+      "catalog": 3,
+      "get_product_schema": 2,
+      "plan_picks": 75,
+      "recommend_saved": 6,
+      "selection_memory": 4,
+      "show_products": 3
+    },
+    "trigger": {
+      "1": 15,
+      "2": 6,
+      "3": 3
+    },
+    "turns": 101,
+    "wrong_recipient": 0
+  }
+}

@@ -60,9 +60,26 @@ def plan_quote(quote):
     )
 
 
+def withdraws_permission(text):
+    """明确收回授权时不能用亲友的独立需求覆盖。"""
+    return bool(
+        re.search(
+            r"(?:撤回|撤销|取消|收回|不再|拒绝|终止|没有|停止|不予)[^。；！？]{0,16}授权|"
+            r"授权[^。；！？]{0,8}(?:撤回|撤销|取消|收回|作废|失效|终止)|"
+            r"(?:撤回|撤销|取消|收回|停止|禁止)[^。；！？]{0,8}(?:查档|读取|查看|调用|用存档|用方案)",
+            re.sub(r"\s+", "", text),
+        )
+    )
+
+
 def refuses_read(text):
     """不把否定句中的截断引文当成授权；禁止改写和禁止读取分开。"""
     text = re.sub(r"\s+", "", text)
+    if withdraws_permission(text) or re.search(
+        r"(?:别|不允许|不要|不准)(?:再)?(?:调取|调阅|翻阅|使用|取出|检索|碰|访问)[^。；！？]{0,12}(?:存档|档案|方案|偏好)|(?:存档|方案|档案)[^。；！？]{0,6}(?:先别|不要|不准|别)(?:再)?(?:使用|打开|调取|调阅|访问|碰|读|看|查)",
+        text,
+    ):
+        return True
     # 标点后另起的“不用改条件”“别用别人的”不应否定使用本人存档。
     if re.search(
         r"(?:存档|保存的|存的|方案|档案|那套)[，,、](?:这次|先|暂时|请){0,2}"
@@ -98,6 +115,30 @@ class MemoryRequest(Arguments):
     action: Literal["view", "save", "forget"] = Field(
         description="查看已保存方案、请求确认保存当前条件、请求确认删除已保存方案。不会直接写入。"
     )
+
+
+async def unique_choice(shop, base):
+    preferences = base["preferences"]
+    # 逐项比较前两名，SKU 排序只用于稳定展示，不可作为顾客的平局判据。
+    probe = RankedPool(shop.attributes.fields(base["category"]), preferences, limit=2, diversity="none")
+    probe.add(shop.candidates, shop.models)
+    pair = probe.lane.variants
+    if (
+        shop.partial_catalog
+        or not shop.ranking
+        or not pair
+        or shop.ranking["comparable"] != shop.ranking["matched"]
+        or len(pair) != min(2, shop.ranking["comparable"])
+        or len(pair) == 2
+        and pair[0][0] == pair[1][0]
+    ):
+        shop.candidates.clear()
+        shop.models.clear()
+        shop.ranking = None
+        return Stop("clarify", "存在并列或资料不足，不能确定唯一首选。还希望按什么条件比较？")
+    shop.search = PlanSearch(**(shop.search.model_dump() | {"display_limit": 1}))
+    shop.ranking["requested"] = 1
+    return await shop.select(Selection(skus=list(shop.candidates)))
 
 
 class PlanMemory:
@@ -145,6 +186,11 @@ class PlanMemory:
                 )
             ),
         )
+        if self.shop.separate_tasks:
+            from app.tools.recipients import RecipientPlanner
+
+            RecipientPlanner(self).attach()
+            return
         self.shop.prompt += (
             "区分查看、沿用和保存。明确要求用已保存的方案选一款（含本次临时改预算）优先 recommend_saved，不要反复 view 或重问存档的数值。"
             "同时要求看原条件，传 show_original=true。提到其他任务，用 follow_up 标明未完成的一件。需要新推荐并保存时，用 catalog 同时传 save_reference、条件和完整 preferences，"
@@ -192,7 +238,7 @@ class PlanMemory:
         )
         if not isinstance(result, dict):
             return result
-        selection = await self.unique_choice(base)
+        selection = await unique_choice(self.shop, base)
         if not isinstance(selection, Stop) or selection.reason != "answered":
             return selection
         if args.show_original:
@@ -211,30 +257,6 @@ class PlanMemory:
             if shop.check_handoff:
                 shop.context.next_choice = args.follow_up
         return Stop("answered", selection.answer + "\n" + note)
-
-    async def unique_choice(self, base):
-        shop = self.shop
-        preferences = base["preferences"]
-        # 逐项比较前两名，SKU 排序只用于稳定展示，不可作为顾客的平局判据。
-        probe = RankedPool(shop.attributes.fields(base["category"]), preferences, limit=2, diversity="none")
-        probe.add(shop.candidates, shop.models)
-        pair = probe.lane.variants
-        if (
-            shop.partial_catalog
-            or not shop.ranking
-            or not pair
-            or shop.ranking["comparable"] != shop.ranking["matched"]
-            or len(pair) != min(2, shop.ranking["comparable"])
-            or len(pair) == 2
-            and pair[0][0] == pair[1][0]
-        ):
-            shop.candidates.clear()
-            shop.models.clear()
-            shop.ranking = None
-            return Stop("clarify", "存在并列或资料不足，不能确定唯一首选。还希望按什么条件比较？")
-        shop.search = PlanSearch(**(shop.search.model_dump() | {"display_limit": 1}))
-        shop.ranking["requested"] = 1
-        return await shop.select(Selection(skus=list(shop.candidates)))
 
     async def save_example(self, current):
         """展示过商品后补充要求并申请保存，让用户看到新条件实际会选出什么。"""
@@ -268,7 +290,7 @@ class PlanMemory:
         )
         if not isinstance(result, dict) or saved_plan.extract(shop.context) != current:
             return None
-        answer = await self.unique_choice(current)
+        answer = await unique_choice(self.shop, current)
         return answer.answer if isinstance(answer, Stop) and answer.reason == "answered" else None
 
     async def load(self):

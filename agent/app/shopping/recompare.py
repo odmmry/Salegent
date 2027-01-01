@@ -19,7 +19,8 @@ _OTHER = re.compile(
 def same_pair(shop):
     ctx, q = shop.context, shop.question
     if (
-        not shop.refresh_existing_pair
+        ctx.recipients
+        or not shop.refresh_existing_pair
         or shop.pair_order
         or shop.confirmed_search
         or shop.page

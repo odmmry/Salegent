@@ -172,8 +172,9 @@ async def visit(c, v, arm, db, store, trace):
             revision, ctx = db.load(key, [binding]) if key else (0, loop.ChatContext())
             store.start(10 * v + messages, {})
             shop = loop.Shopping(http, True, None, list(ctx.recent))
+            shop.separate_tasks = arm == "separate"  # 历史版本没有分人选购工具
             shop.open_planning = arm != "before"
-            shop.check_handoff = arm == "checked"
+            shop.check_handoff = arm in ("checked", "separate")
             if key:
                 shop.attach_recall(db, key, binding)
             memory = PlanMemory(db, identity, shop)
@@ -228,6 +229,8 @@ async def visit(c, v, arm, db, store, trace):
                 "start": start,
                 "count": n,
             }
+            if shop.separate_tasks:
+                row["tasks"] = shop.task_results
             row = json.loads(loop.b.dump(row))
             if memory.card and memory.card["operation"] == "save":
                 pending = (memory.card["version"], loop.api.digest(needs))

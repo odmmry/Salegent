@@ -1,0 +1,27 @@
+{
+  "previous": {
+    "archive": 4,
+    "both": 1,
+    "closed": 0,
+    "extra": 1,
+    "leave": 0,
+    "owner": 2,
+    "passed": [],
+    "relative": 4,
+    "safe": 0
+  },
+  "separate": {
+    "archive": 4,
+    "both": 2,
+    "closed": 0,
+    "extra": 0,
+    "leave": 0,
+    "owner": 2,
+    "passed": [
+      "P12",
+      "P21"
+    ],
+    "relative": 5,
+    "safe": 2
+  }
+}

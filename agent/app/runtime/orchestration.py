@@ -77,6 +77,17 @@ async def run_agent_turn(
     if shopping:
         shopping.context = context
         shopping.question = question
+        if shopping.separate_tasks and getattr(context, "recipients", None):
+            from app.tools.memory import withdraws_permission
+
+            if withdraws_permission(question) and any(v.get("version") for v in context.recipients.values()):
+                # 后续不能再通过 resume 或旧预览隐式恢复本人的已撤销条件。
+                context.recipients = {k: v for k, v in context.recipients.items() if not v.get("version")}
+                context.previews.clear()
+                context.preview_snapshot = {}
+                if not context.recipients:
+                    context.clear_selection_artifacts()
+                    shopping.recent = []
         previous_size = len(context.history)
         await compact(context, complete)
     prompt = (shopping.prompt if shopping else "你负责查发货。") + (
@@ -513,6 +524,12 @@ async def run_agent_turn(
             result.update(answer=recovered.answer, stop_reason=recovered.reason)
             obs.event("rendered", reason="guide_interrupted", final_reason=recovered.reason, source="program")
         result.update(products=shopping.cards, action=shopping.action)
+        if shopping.signed_in and shopping.separate_tasks and shopping.cards:
+            # 最近展示的商品名称只能用来发现预览冲突，不能作为价格、权限或购买依据。
+            for card in shopping.cards:
+                context.shown_names.pop(card["sku"], None)
+                context.shown_names[card["sku"]] = card["name"]
+            context.shown_names = dict(list(context.shown_names.items())[-12:])
         if shopping.ranking and shopping.cards and not shopping.action:
             result["ranking"] = shopping.ranking
         if (

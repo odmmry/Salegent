@@ -43,6 +43,9 @@ class Shopping:
         self.shopping_plans = True
         self.open_planning = True
         self.check_handoff = True
+        self.separate_tasks = True
+        self.check_task_details = True
+        self.task_results = []
         self.choice_lock = None
         self.review_scope = None
         self.pair_order = None
@@ -97,6 +100,15 @@ class Shopping:
     def checking_only(self):
         """核价和询库存不代表购买意愿。只约束这一轮能否展示确认卡，不替模型选择商品。"""
         if self.check_handoff and self.signed_in:
+            if (
+                self.separate_tasks
+                and (self.context.recipients or self.context.shown_names)
+                and not re.search(r"加购|购物车|预览|确认卡|结算|购买|下单|要买|帮我买|就买|买下", self.question)
+                and (self.context.recipients or re.search(
+                    r"谢谢|再见|不变|行了|够了|不用了|可以了|就这样|卡片|商品卡", self.question
+                ))
+            ):
+                return True
             # 单报已展示商品名只能定位对象，未授权发起购买流程。
             subject = re.sub(r"[\s，。！？,.!?]+", "", self.question).casefold()
             if subject and any(subject == re.sub(r"\s+", "", c["name"]).casefold()
@@ -220,6 +232,11 @@ class Shopping:
         """页面和商品标识作为用户侧数据传入，不能覆盖系统指令。"""
         refs = {}
         ctx = self.context
+        if self.separate_tasks and ctx.recipients:
+            refs["分人条件（重查用 plan_picks 的 resume，非购买授权）"] = {
+                name: {"source": "saved" if t["version"] else "new", "shown": t["shown"]}
+                for name, t in ctx.recipients.items()
+            }
         if ctx.guide:
             refs["本次软件咨询范围（缺少版本或平台需澄清，结论需重新检索）"] = ctx.guide
         if ctx.last_event:
