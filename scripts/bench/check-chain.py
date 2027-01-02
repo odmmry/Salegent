@@ -19,6 +19,7 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 import checkout_probe
+import dispatch_probe
 import group_lab
 import replica_lab
 import verify_chain
@@ -83,12 +84,14 @@ def run(args, tmp, stack):
     home = Path(os.environ.get("MYSQL_HOME") or cmd("brew", "--prefix", "mysql@8.4"))
     jar = "salegent-server/target/salegent-server-0.1.0.jar"
     previous = "da75e483b84e852754d05201e774c5985e4881f7"
-    if args.old or args.previous or args.reference:
+    if args.old or args.previous or args.reference or args.cart_baseline:
         revision = (
             previous if args.previous else "f50f36301a56187efea3520132245d6f0ef19ddc"
         )
         if args.reference:
             revision = "0e5b3aae852856c8e54dabd92dd615d3fadddccf"
+        if args.cart_baseline:
+            revision = dispatch_probe.BASELINE
         data = sp.check_output(["git", "archive", revision, "backend"])
         sp.run(["tar", "xf", "-", "-C", tmp], input=data, check=True)
     else:
@@ -98,6 +101,16 @@ def run(args, tmp, stack):
     back = tmp / "backend"
     if args.partition:
         checkout_probe.instrument(back)
+    if args.dispatch:
+        shutil.copyfile(
+            Path(__file__).with_name("DispatchProbe.java"),
+            back / "salegent-server/src/main/java/com/salegent/DispatchProbe.java",
+        )
+    if args.jit:
+        shutil.copyfile(
+            Path(__file__).with_name("CompilerProbe.java"),
+            back / "salegent-server/src/main/java/com/salegent/CompilerProbe.java",
+        )
     with (tmp / "build").open("w") as out:
         sp.run(
             [
@@ -369,6 +382,7 @@ def run(args, tmp, stack):
                 jdk / "bin/java",
                 "-XX:ActiveProcessorCount=4",
                 "-Xmx384m",
+                *(["-XX:TieredStopAtLevel=1"] if args.jit == "c1" else []),
                 "-jar",
                 back / jar,
                 *(
@@ -385,7 +399,8 @@ def run(args, tmp, stack):
                 SERVER_TOMCAT_ACCESSLOG_DIRECTORY=str(tmp / "timing"),
                 SERVER_TOMCAT_ACCESSLOG_PREFIX=f"jvm{i}",
                 SERVER_TOMCAT_ACCESSLOG_PATTERN="%{X-Chain-Seq}i %{ms}T"
-                + (" %{poolCount}r %{poolNanos}r" if args.partition else ""),
+                + (" %{poolCount}r %{poolNanos}r" if args.partition else "")
+                + (" %{dispatchNs}r %{statements}r" if args.dispatch else ""),
                 SERVER_TOMCAT_ACCESSLOG_ROTATE="false",
             ),
         )
@@ -417,6 +432,11 @@ def run(args, tmp, stack):
         "    listen 80;",
         "    listen 80;\n    access_log off;\n    add_header X-Chain-Node $upstream_addr always;\n    add_header X-Chain-Header $upstream_header_time always;\n    add_header X-Chain-Connect $upstream_connect_time always;",
     )
+    if args.dispatch:
+        config = config.replace(
+            "    access_log off;",
+            "    access_log off;\n    add_header X-Chain-Proxy $request_time always;",
+        )
     (tmp / "default.conf").write_text(config)
     gateway, wp = docker(
         "nginx:alpine",
@@ -437,15 +457,23 @@ def run(args, tmp, stack):
     if args.partition:
         io, driver = checkout_probe.driver(tmp, stack, net, gateway, mq, redis)
     load = launch(
-        [*driver, str(args.width), str(args.seconds), args.mode, str(args.rate)],
+        [
+            *driver,
+            str(args.width),
+            str(args.seconds),
+            args.mode,
+            str(args.rate),
+            *(["dispatch"] if args.dispatch else []),
+        ],
         "driver.log",
     )
-    until(lambda: load.poll() is not None or (io / "start").exists(), 150)
+    until(lambda: load.poll() is not None or (io / "start").exists(), 300)
     if not (io / "start").exists():
         log((tmp / "driver.log").read_text()[-550:])
         raise RuntimeError("registration failed")
     if args.partition:
         start = clock()
+        epoch_ms = round(time.time() * 1000)
         (io / "go").touch()
         while not (io / "ack").exists():
             if clock() - start > 5:
@@ -600,6 +628,8 @@ def run(args, tmp, stack):
     result = json.loads((tmp / "client").read_text())
     if args.partition:
         result["probe"] = checkout_probe.report(tmp, sync, result)
+    if args.dispatch:
+        result["dispatch"] = dispatch_probe.report(tmp, result, sql, args.cart_baseline)
     result["tail"] = match_timings(tmp)
     counts = {}
     for k, v in result["nodes"].items():
@@ -678,6 +708,8 @@ def run(args, tmp, stack):
        WHERE i.reserved<>IFNULL(h.n,0) OR i.on_hand<>1000000""")
     state["badSku"] = int(held)
     logs = "".join((tmp / f"{i}.log").read_text(errors="replace") for i in range(3))
+    if args.jit:
+        result["compiler"] = dispatch_probe.compiler(tmp, epoch_ms, args.jit)
     handlers = {
         k: logs.count("expiry_queue " + k)
         for k in [
@@ -814,7 +846,28 @@ if __name__ == "__main__":
         action="store_true",
         help="Dedicated driver vCPUs in a 10-vCPU Docker lab, with pool and host telemetry",
     )
+    ap.add_argument(
+        "--dispatch",
+        action="store_true",
+        help="Include Tomcat, SQL and socket timing on disposable partitioned builds",
+    )
+    version.add_argument(
+        "--cart-baseline",
+        action="store_true",
+        help="Use 1903db2 before the cart experiment",
+    )
+    ap.add_argument(
+        "--jit",
+        choices=("default", "c1"),
+        help="Measure compilation for either the normal or the limited tier",
+    )
     args = ap.parse_args()
+    if args.jit and (not args.dispatch or args.cart_baseline):
+        ap.error("jit block requires current backend and --dispatch")
+    if args.cart_baseline and not args.dispatch:
+        ap.error("cart baseline needs dispatch")
+    if args.dispatch and (not args.partition or args.reference):
+        ap.error("dispatch requires partitioned current or cart baseline")
     if args.recovery_size != 32 and (not args.partition or args.reference):
         ap.error("batch override requires partitioned current backend")
     if args.partition and (

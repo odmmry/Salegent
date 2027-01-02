@@ -4,7 +4,7 @@ const http = require('node:http'),
   assert = require('node:assert/strict')
 const { randomUUID, randomBytes } = require('node:crypto')
 const { setTimeout: sleep } = require('node:timers/promises')
-const [dir, port, n, seconds, mode, rateArg] = process.argv.slice(2)
+const [dir, port, n, seconds, mode, rateArg, tracing] = process.argv.slice(2)
 const isolated = process.env.CHAIN_DOCKER === "1"
 const rate = Number(rateArg || 0)
 const width = Number(n),
@@ -47,7 +47,7 @@ function track(t, delta) {
 function req(path, u, body, key, stage) {
   const t = tick()
   const number = ++seq
-  let connect, header
+  let connect, header, proxy, socketMs, finishMs
   if (measuring) track(t, 1)
   return new Promise((resolve, reject) => {
     const headers = { 'Content-Type': 'application/json' }
@@ -61,6 +61,7 @@ function req(path, u, body, key, stage) {
         res.on('data', (s) => (b += s))
         res.on('error', reject)
         res.on('end', () => {
+          if (tracing) proxy = Number(res.headers['x-chain-proxy']) * 1000
           connect = Number(res.headers['x-chain-connect']) * 1000
           header = Number(res.headers['x-chain-header']) * 1000
           if (measuring) inc(nodes, res.headers['x-chain-node'] || 'none')
@@ -76,6 +77,10 @@ function req(path, u, body, key, stage) {
         })
       },
     )
+    if (tracing) {
+      r.once('socket', () => { socketMs = tick() - t })
+      r.once('finish', () => { finishMs = tick() - t })
+    }
     r.on('error', reject)
     r.setTimeout(20000, () => r.destroy(Object.assign(new Error(), { code: 'timeout' })))
     r.end(body && JSON.stringify(body))
@@ -99,6 +104,7 @@ function req(path, u, body, key, stage) {
           if (stage !== 'browse') {
             const trace = [number, end - t, connect, header]
             if (isolated) trace.push(u.slot, stage)
+            if (tracing) trace.push(socketMs, finishMs, proxy)
             timings.push(trace)
           }
           ;(times[stage] ??= []).push(end - t)

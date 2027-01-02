@@ -37,27 +37,38 @@
     <delete id="remove">
         DELETE FROM cart_item WHERE customer_id = #{customerId} AND sku_id = #{skuId}
     </delete>
-    <!-- 保留下架行以便顾客移除。只读取当前用户所选的配置。 -->
-    <select id="list" resultType="CartRow">
+    <!-- 查询只涉及一个用户，购物车主键的剩余部分 sku_id 唯一标识一行。 -->
+    <resultMap id="cartWithTemplate" type="CartRow" autoMapping="false">
+        <id column="sku_id" property="skuId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="name" property="name"/>
+        <result column="image" property="image"/>
+        <result column="attributes" property="attributes"/>
+        <result column="listed" property="listed"/>
+        <result column="available" property="available"/>
+        <result column="unit_fen" property="unitFen"/>
+        <collection property="template" ofType="SpecField" autoMapping="false">
+            <id column="field_code" property="key"/>
+            <result column="field_label" property="label"/>
+            <result column="field_unit" property="unit"/>
+            <result column="field_type" property="dataType"/>
+        </collection>
+    </resultMap>
+    <!-- 同一 SKU 的行必须连续。沿用目录的字段顺序及数据库排序规则，不再构造窗口 JSON。 -->
+    <select id="list" resultMap="cartWithTemplate" resultOrdered="true">
         SELECT i.sku_id, i.quantity, p.name, p.images->>'$[0]' AS image,
-               CAST(s.attributes AS CHAR) AS attributes, CAST(t.fields AS CHAR) AS fields,
+               CAST(s.attributes AS CHAR) AS attributes, d.code AS field_code,
+               d.label AS field_label, d.unit AS field_unit, d.data_type AS field_type,
                (p.status = 1 AND s.status = 1) AS listed, v.on_hand - v.reserved AS available,
                q.price_fen + q.shipping_fen AS unit_fen
         FROM cart_item i JOIN product_sku s ON i.sku_id = s.sku_id
         JOIN product p ON s.spu_id = p.spu_id
         JOIN category c ON c.category_id = p.category_id
-        <!-- 购物车只展示当前模板的字段。沿用目录的排序和完整窗口，不计算其他品类或筛选选项。 -->
-        JOIN LATERAL (
-            SELECT JSON_ARRAYAGG(JSON_OBJECT(
-                'key', d.code, 'label', d.label, 'unit', d.unit, 'dataType', d.data_type
-            )) OVER (ORDER BY a.sort_order, d.code
-                ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS fields
-            FROM product_type_attribute a JOIN attribute_definition d ON d.code = a.attribute_code
-            WHERE a.type_id = c.template_id
-            LIMIT 1
-        ) t ON TRUE
         JOIN sku_price q ON q.sku_id = i.sku_id
         JOIN inventory v ON v.sku_id = i.sku_id
-        WHERE i.customer_id = #{customerId} ORDER BY i.added_at DESC, i.sku_id
+        JOIN product_type_attribute a ON a.type_id = c.template_id
+        JOIN attribute_definition d ON d.code = a.attribute_code
+        WHERE i.customer_id = #{customerId}
+        ORDER BY i.added_at DESC, i.sku_id, a.sort_order, d.code
     </select>
 </mapper>

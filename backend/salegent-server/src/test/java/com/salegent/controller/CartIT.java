@@ -147,6 +147,38 @@ class CartIT {
                 i.skuId().equals("SP-AIR13-1") && i.specs().contains("无线") && i.specs().contains("灰")));
     }
 
+    @Test
+    void sharedTemplateDoesNotMergeSkusMultiplyTotalsOrExposeAnotherCart() throws Exception {
+        register("cart_group");
+        register("cart_neighbor");
+        long owner = jdbc.queryForObject("SELECT id FROM customer WHERE username='cart_group'", Long.class);
+        long neighbor = jdbc.queryForObject("SELECT id FROM customer WHERE username='cart_neighbor'", Long.class);
+        jdbc.update("""
+            INSERT INTO cart_item(customer_id,sku_id,quantity,added_at) VALUES
+              (?,'SP-AIR13-2',2,'2025-01-01 10:00:00'),
+              (?,'SP-AIR13-1',1,'2025-01-01 10:00:00'),
+              (?,'SP-AIR13-1',4,'2025-01-01 11:00:00')
+            """, owner, owner, neighbor);
+        compareCart(owner, 2);
+        var cart = carts.list(owner);
+        assertEquals(3, cart.count());
+        assertEquals("SP-AIR13-1", cart.items().getFirst().skuId());
+        assertEquals(2, cart.items().getLast().quantity());
+        assertEquals(4, carts.list(neighbor).count());
+        // 缺失模板时沿用旧查询的内连接语义，保留原购物车记录以便模板修复后恢复。
+        jdbc.update("DELETE FROM product_type_attribute WHERE type_id='laptop'");
+        sqlSession.clearCache();
+        compareCart(owner, 0);
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM cart_item WHERE customer_id=?", Integer.class, owner));
+    }
+
+    private com.fasterxml.jackson.databind.JsonNode displayFields(com.fasterxml.jackson.databind.JsonNode fields) {
+        for (var field : fields) {
+            ((com.fasterxml.jackson.databind.node.ObjectNode) field).retain("key", "label", "unit", "dataType");
+        }
+        return fields;
+    }
+
     private void compareCart(long owner, int count) throws Exception {
         var original = jdbc.query("""
             SELECT i.sku_id, i.quantity, p.name, p.images->>'$[0]' AS image,
@@ -163,11 +195,10 @@ class CartIT {
         assertEquals(count, original.size());
         assertEquals(count, actual.size());
         for (int i=0; i<count; i++) {
-            var expected = json.readTree(original.get(i).getFields());
-            for (var field : expected) {
-                ((com.fasterxml.jackson.databind.node.ObjectNode) field).retain("key", "label", "unit", "dataType");
-            }
-            assertEquals(expected, json.readTree(actual.get(i).getFields()), original.get(i).getSkuId());
+            var expected = displayFields(json.readTree(original.get(i).getFields()));
+            assertEquals(original.get(i).getSkuId(), actual.get(i).getSkuId());
+            assertNotNull(actual.get(i).getTemplate());
+            assertEquals(expected, displayFields(json.valueToTree(actual.get(i).getTemplate())), original.get(i).getSkuId());
         }
         CartMapper oldMapper = mock(CartMapper.class);
         when(oldMapper.list(owner)).thenReturn(original);

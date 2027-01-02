@@ -92,12 +92,12 @@ def report(tmp, sync, result):
     for file in (tmp / "timing").glob("jvm*"):
         for line in file.read_text().splitlines():
             fields = line.split()
-            if len(fields) == 4 and all(x.isdigit() for x in fields):
-                key, tomcat, borrows, nanos = map(int, fields)
+            if len(fields) in (4, 6) and all(x.isdigit() for x in fields[:4]):
+                key, tomcat, borrows, nanos = map(int, fields[:4])
                 assert key not in server
                 server[key] = (tomcat, borrows, nanos / 1e6)
     by_slot = defaultdict(dict)
-    for seq, elapsed, connect, header, slot, stage in json.loads(
+    for seq, elapsed, connect, header, slot, stage, *_ in json.loads(
         (tmp / "timings").read_text()
     ):
         if seq in server and None not in (header, connect):

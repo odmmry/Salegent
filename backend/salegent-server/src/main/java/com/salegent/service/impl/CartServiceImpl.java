@@ -116,7 +116,8 @@ public class CartServiceImpl implements CartService {
     private String specs(CartRow row) {
         try {
             var attributes = json.readValue(row.getAttributes(), new TypeReference<Map<String,String>>() {});
-            var fields = json.readValue(row.getFields(), SpecField[].class);
+            List<SpecField> fields = row.getTemplate();
+            if (fields == null) fields = Arrays.asList(json.readValue(row.getFields(), SpecField[].class));
             StringJoiner summary = new StringJoiner(" · ");
             for (SpecField field : fields) {
                 String value = attributes.get(field.getKey());
